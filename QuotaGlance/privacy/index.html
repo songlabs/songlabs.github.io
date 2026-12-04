@@ -58,6 +58,20 @@
 
     <main>
       <h1>QuotaGlance Privacy Policy</h1>
+<nav aria-label="Languages">
+<a href="#en">English</a>
+<a href="#zh-Hans">简体中文</a>
+<a href="#zh-Hant">繁體中文</a>
+<a href="#ja">日本語</a>
+<a href="#ko">한국어</a>
+<a href="#es">Español</a>
+<a href="#de">Deutsch</a>
+<a href="#fr">Français</a>
+<a href="#pt-BR">Português (Brasil)</a>
+<a href="#it">Italiano</a>
+<a href="#th">ไทย</a>
+</nav>
+<section id="en">
       <p class="updated">Effective date: November 7, 2026</p>
 
       <div class="summary">
@@ -284,7 +298,1636 @@
         This policy is based on the repository implementation as of its effective date.
         Legal review is recommended when required for the publisher's jurisdiction and distribution.
       </p>
-    </main>
+    
+</section>
+<hr>
+<section id="zh-Hans">
+      <p class="updated">生效日期：2026年11月7日</p>
+
+      <div class="summary">
+        <p>
+          QuotaGlance 是一款本地优先的应用，用于显示用户所连接服务返回的用量配额信息。本政策说明当前 iPhone、iPad、WidgetKit、Apple Watch 以及复杂功能实现所处理的数据。
+        </p>
+      </div>
+
+      <h2>独立产品</h2>
+      <p>
+        QuotaGlance 是一款独立应用，与 OpenAI 或 Anthropic 无关联，也未获其认可或赞助。
+      </p>
+      <p>
+        OpenAI、ChatGPT、Codex、Anthropic、Claude、Claude Code 等名称仅用于指代用户可选择连接的第三方服务。QuotaGlance 并不声称任何服务提供方已认可其 OAuth 实现、其对提供方数据的使用，或通过 App Store 的分发。
+      </p>
+
+      <h2>QuotaGlance 处理的数据</h2>
+
+      <h3>服务提供方凭据</h3>
+      <p>
+        当你连接账户时，QuotaGlance 会处理 OAuth 访问令牌、刷新令牌、令牌过期日期、已授予的权限范围，以及在提供方提供时的提供方账户标识符。当前应用将该凭据以通用密码条目的形式保存在 iPhone 或 iPad 的钥匙串中，可访问性为 <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>。这使得该条目在设备首次解锁后可用，并被标记为仅属于该设备，而非可通过备份迁移到其他设备。
+      </p>
+      <p>
+        QuotaGlance 在与所选提供方的授权、令牌与用量服务通信时，直接从 iPhone 或 iPad 使用该凭据。QuotaGlance 不会把提供方凭据发送到 QuotaGlance 自有的服务器。
+      </p>
+      <p>
+        提供方凭据不会写入 QuotaGlance 的任何 App Group，不会包含在 WidgetKit 时间线中，不会通过 WatchConnectivity 发送，不会存储在 Apple Watch 的快照缓存中，也不会暴露给 Watch 应用或复杂功能。
+      </p>
+
+      <h3>账户与显示信息</h3>
+      <p>
+        iPhone 或 iPad 应用将其账户登记表与设置保存在应用本地偏好中。依据提供方返回的内容以及你填写的内容，其中可能包括：
+      </p>
+      <ul>
+        <li>本地生成的账户标识符与账户排序；</li>
+        <li>提供方名称；</li>
+        <li>提供方给出的身份标签，可能是姓名或电子邮箱地址；以及</li>
+        <li>可选的自定义显示名称。</li>
+      </ul>
+      <p>
+        QuotaGlance 使用这些信息区分已保存的账户，并为面板、小组件、Watch 应用和复杂功能生成显示元数据。共享快照中包含的是显示名称，而不是 OAuth 凭据。当提供方身份为电子邮箱地址且未设置自定义名称时，当前的显示名称逻辑会在共享快照中发布该显示名称之前去掉域名部分。
+      </p>
+
+      <h3>用量与刷新信息</h3>
+      <p>QuotaGlance 处理已连接提供方返回的用量窗口。本地快照可能包含：</p>
+      <ul>
+        <li>提供方与本地生成的账户标识符；</li>
+        <li>可用的 5 小时/会话以及每周窗口的用量或剩余配额百分比；</li>
+        <li>提供方给出的重置时间（若存在）；以及</li>
+        <li>最近一次刷新成功的时间。</li>
+      </ul>
+      <p>
+        缺失的用量窗口或重置时间仍为不可用。当提供方未提供重置时间时，QuotaGlance 不会自行创建。
+      </p>
+
+      <h3>本地用量历史</h3>
+      <p>应用把刷新成功的用量样本保存在应用本地偏好中，用于展示近期用量并估算其节奏。单个样本包含提供方、本地账户标识符、可用的会话与每周用量窗口及重置时间，以及其更新时间。历史记录不保存 OAuth 凭据或账户身份标签，也不是由 QuotaGlance 运营的远程历史数据库。</p>
+
+      <p>处理新样本时，应用会移除更新时间超过七天的已存样本，并且总共保留不超过 2,000 个样本。这是在样本处理过程中的清理，不是定时的后台删除服务；若没有新样本被处理，较旧的样本可能仍存在。移除账户的流程会清除该账户的历史。当应用无法确认是同一提供方账户时，重新连接成功也会清除该账户的历史。当提供方账户标识符改变或不可用时可能出现这种情况。</p>
+
+      <h3>偏好与访问信息</h3>
+      <p>
+        应用本地偏好可能包括所选语言、自动刷新间隔、所选提供方或账户、小组件/Watch 的显示数量上限，以及 Apple Watch 的账户选择。
+      </p>
+      <p>
+        共享快照还包含当前的 Free、Trial 或 Lifetime Pro 访问级别，以及处于生效状态的 Trial 的过期日期。这使得小组件与 Watch 界面无需接收 StoreKit 支付信息即可应用正确的功能访问权限。
+      </p>
+      <p>
+        在存在已验证的 Trial 交易之后，QuotaGlance 还会在一个独立的、仅限本设备的钥匙串条目中保存单个已观测到的最大时间戳。该时间戳仅用于减少设备时钟回拨对七日 Trial 的影响。它不包含支付卡数据，也不会创建或重新开始 Trial。
+      </p>
+
+      <h3>用量窗口快捷指令与交接记录</h3>
+      <p>对于可选的用量窗口启动操作，QuotaGlance 在应用本地偏好中为每个本地账户保存一个快捷指令名称、一条交接记录以及最后一次启动时间。记录包含一个随机尝试标识符、本地账户标识符、提供方、开始时间、可获取时的上次重置时间、状态以及是否收到回调。</p>
+
+      <p>当你选择运行已配置的 Claude 快捷指令时，QuotaGlance 会把其名称、固定输入“Hi”，以及包含随机尝试标识符与结果类别的返回 URL 传给 Apple 的“快捷指令”App。你配置的快捷指令决定后续动作以及 Ask Claude 所使用的账户。QuotaGlance 无法验证自定义快捷指令中的每一步操作。在此交接过程中它不会把提供方 OAuth 凭据传给“快捷指令”，也不会直接发送推理请求。对于 Codex，此功能会打开官方 Codex 页面；消息由你发送，而非由 QuotaGlance 发送。</p>
+
+      <p>回调可能携带快捷指令输出或错误文本。QuotaGlance 不会在交接记录中保留或显示这些内容。它会检查尝试标识符与结果类别，然后使用其常规的提供方用量刷新来检查是否出现新的用量窗口。打开某个应用或收到回调并不能证明消息已被发送。</p>
+
+      <p>清除交接记录不会清除已保存的快捷指令名称或最后启动时间，不会停止已在运行的快捷指令，也不会撤销提供方侧的用量。取消或出错可能留下一条未校验的记录，以免意外启动另一次尝试。若重新连接到同一已识别的提供方账户，该记录会被保留。移除账户，或被视作不同或未识别提供方账户的重新连接成功，会清除该账户的交接记录与快捷指令名称。应用级别的最后启动时间会保留用于防止重复启动。应用本地偏好的备份与移除同样取决于操作系统的设置与行为。</p>
+
+      <h2>本地数据的存储与共享位置</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>位置或传输</th><th>当前数据范围</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>iPhone 或 iPad 钥匙串</td><td>提供方 OAuth 凭据；用于保护 Trial 时钟的独立时间戳</td></tr>
+            <tr><td>iPhone 或 iPad 应用偏好</td><td>账户登记表与身份/自定义名称元数据；语言与刷新偏好</td></tr>
+            <tr><td>iPhone/iPad App Group</td><td>不含凭据的 <code>SnapshotEnvelope</code>、小组件选择、显示数量上限与 Watch 账户选择</td></tr>
+            <tr><td>WatchConnectivity</td><td>编码后的不含凭据 <code>SnapshotEnvelope</code>，以及刷新请求/结果消息</td></tr>
+            <tr><td>Apple Watch App Group 缓存</td><td>供 Watch 应用与复杂功能使用的不含凭据 <code>SnapshotEnvelope</code></td></tr>
+            <tr><td>WidgetKit 与复杂功能</td><td>本地缓存快照的展示；不执行提供方 OAuth 或向提供方发起用量请求</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        共享的 <code>SnapshotEnvelope</code> 包含配额窗口、重置与更新时间、账户显示元数据、本地生成的账户标识符、Watch 选择、显示数量上限、访问级别以及生效中 Trial 的过期日期。它不包含访问令牌、刷新令牌、来自凭据的提供方账户标识符、已授予的 OAuth 权限范围或令牌过期日期。
+      </p>
+
+      <h2>QuotaGlance 服务器、分析、广告与追踪</h2>
+      <p>
+        当前 QuotaGlance 实现不运营任何 QuotaGlance 自有的后端。它不包含广告、分析或追踪 SDK，也不维护远程用量历史数据库。
+      </p>
+      <p>
+        应用、iPhone/iPad 小组件、Watch 应用与 Watch 复杂功能的隐私清单声明已停用追踪，且不含任何数据类型条目。它们为应用功能声明了 UserDefaults 访问。这些陈述针对当前 QuotaGlance 代码，并不描述或控制 OpenAI、Anthropic 或 Apple 各自独立的做法。
+      </p>
+
+      <h2>第三方服务</h2>
+      <p>
+        你自行决定连接 OpenAI/ChatGPT/Codex 账户还是 Anthropic/Claude 账户。提供方会收到用于授权连接、刷新凭据以及返回配额数据所需的 OAuth 与用量请求。这些请求以及提供方对你账户和联网信息的处理，受该提供方自身的政策与条款约束。QuotaGlance 不控制这些做法。
+      </p>
+      <p>若使用可选的 Claude 快捷指令交接，Apple 的“快捷指令”App 会收到上文所述的快捷指令名称、固定输入与回调 URL。后续的 Ask Claude 请求以及你放入该快捷指令的其他操作，由这些应用与服务按其自身的设置、政策与条款处理。交接所需的额外设置与记录不会被加入 QuotaGlance 的小组件或 Apple Watch 快照。</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">OpenAI 政策与条款</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Anthropic 政策与条款</a></li>
+      </ul>
+      <p>
+        购买与恢复使用 Apple 的 StoreKit 与 App Store 服务。Apple 按其政策处理支付、账户、购买、退款及相关 App Store 信息。QuotaGlance 不会收到你的支付卡信息。
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">Apple Media Services 条款</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Store 与隐私</a></li>
+      </ul>
+
+      <h2>保留与删除</h2>
+      <p>
+        QuotaGlance 会保留本地账户信息与最近一次成功的快照，直到其被替换、账户被移除、相关应用数据被清除或应用被卸载，并受下文所述平台行为的影响。它还会保留下文所述的本地用量历史样本以及用量窗口交接设置。这些记录各有其清理行为。移除账户会在应用完成移除操作后清除该账户的历史、交接记录与已保存的快捷指令名称；它不会撤销提供方侧的授权，也不会停止已在运行的快捷指令。
+      </p>
+      <p>
+        当你在 QuotaGlance 中移除当前账户时，应用会从 iPhone 或 iPad 钥匙串删除该账户作用域内的 OAuth 凭据，从本地登记表与当前 iPhone/iPad App Group 快照中移除该账户，更新选择项，并为小组件与 Apple Watch 发布新的不含凭据的快照。WatchConnectivity 与 WidgetKit 的投递由 Apple 调度，因此此前缓存的账户信息可能仍会显示在 Watch 或小组件上，直到更新后的快照或时间线送达。从 QuotaGlance 移除账户本身并不会撤销提供方侧的授权；若希望同时在提供方撤销访问，请使用提供方的账户控制项。
+      </p>
+      <p>
+        应用包含针对较旧的、仅按提供方存储的凭据格式的迁移路径。该迁移会在把凭据复制到账户作用域存储之后，有意保留旧的钥匙串条目。当前的账户移除路径会删除账户作用域条目，但不会处理被保留的旧格式条目。使用过执行该迁移的版本的用户应了解，旧条目可能仍留在钥匙串中。
+      </p>
+      <p>
+        卸载 iPhone 或 iPad 应用通常移除其应用容器与 App Group 偏好，而卸载 Watch 应用通常移除其 Watch 本地缓存。钥匙串条目由操作系统另行管理，可能在应用删除以及之后重新安装后仍存在。<code>ThisDeviceOnly</code> 设置可防止这些条目通过备份迁移到其他设备；但并不保证在卸载时被移除。因此，在条件允许时，请先在 QuotaGlance 中移除已连接的账户再卸载，并在必要时使用提供方的控制项撤销授权。
+      </p>
+
+      <h2>安全性</h2>
+      <p>
+        QuotaGlance 依赖 Apple 的钥匙串、应用容器、App Group 与 WatchConnectivity 保护。向提供方发起的网络请求使用 HTTPS；OAuth 流程使用同一设备上的 localhost 回环回调。没有任何存储或传输方式可以被保证绝对安全，第三方账户的安全性仍取决于提供方以及你自己的账户实践。
+      </p>
+
+      <h2>本政策的变更</h2>
+      <p>
+        当 QuotaGlance 的实现、支持的服务提供方、StoreKit 项目或法律义务发生变化时，本政策可能更新。发布修订后的政策时，应当同时更新上方的生效日期。
+      </p>
+
+      <h2>联系方式</h2>
+      <p>
+        如有关于隐私的问题或请求，请联系 <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。问题报告与功能建议也可通过公开的 <a href="https://github.com/songlabs/QuotaGlance/issues">GitHub issue 跟踪页</a>提交。
+      </p>
+      <p>
+        本政策以其生效日期时代码仓库的实现为依据。若发布方所在司法辖区与发行分发要求法律审查，建议进行审查。
+      </p>
+</section>
+
+<hr>
+
+<section id="zh-Hant">
+      <p class="updated">生效日期：2026年11月7日</p>
+
+      <div class="summary">
+        <p>
+          QuotaGlance 是一款本機優先的應用程式，用於顯示使用者所連線服務回傳的用量配額資訊。本政策說明目前 iPhone、iPad、WidgetKit、Apple Watch 以及複雜功能實作所處理的資料。
+        </p>
+      </div>
+
+      <h2>獨立產品</h2>
+      <p>
+        QuotaGlance 是一款獨立應用程式，與 OpenAI 或 Anthropic 無關聯，也未獲其認可或贊助。
+      </p>
+      <p>
+        OpenAI、ChatGPT、Codex、Anthropic、Claude、Claude Code 等名稱僅用於指稱使用者可選擇連線的第三方服務。QuotaGlance 並不宣稱任何服務提供方已認可其 OAuth 實作、其對提供方資料的使用，或透過 App Store 的發行。
+      </p>
+
+      <h2>QuotaGlance 處理的資料</h2>
+
+      <h3>服務提供方憑證</h3>
+      <p>
+        當你連線帳號時，QuotaGlance 會處理 OAuth 存取權杖、重新整理權杖、權杖到期日、已授予的權限範圍，以及在提供方提供時的提供方帳號識別碼。目前的應用程式會將該憑證以一般密碼條目的形式存放在 iPhone 或 iPad 的鑰匙串中，可存取性為 <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>。這使該條目在裝置首次解鎖後可供使用，並被標記為僅屬於該裝置，而非可透過備份轉移到其他裝置。
+      </p>
+      <p>
+        QuotaGlance 與所選提供方的授權、權杖與用量服務通訊時，會直接從 iPhone 或 iPad 使用該憑證。QuotaGlance 不會把提供方憑證傳送到 QuotaGlance 自有的伺服器。
+      </p>
+      <p>
+        提供方憑證不會寫入 QuotaGlance 的任何 App Group，不會包含在 WidgetKit 時間軸中，不會透過 WatchConnectivity 傳送，不會存放在 Apple Watch 的快照快取中，也不會暴露給 Watch 應用程式或複雜功能。
+      </p>
+
+      <h3>帳號與顯示資訊</h3>
+      <p>
+        iPhone 或 iPad 應用程式會將其帳號登記表與設定存放在應用程式的本機偏好中。依提供方回傳的內容以及你填寫的內容，其中可能包含：
+      </p>
+      <ul>
+        <li>本機產生的帳號識別碼與帳號排序；</li>
+        <li>提供方名稱；</li>
+        <li>提供方給定的身分標籤，可能是姓名或電子郵件地址；以及</li>
+        <li>選用的自訂顯示名稱。</li>
+      </ul>
+      <p>
+        QuotaGlance 使用這些資訊區分已儲存的帳號，並為儀表板、小工具、Watch 應用程式和複雜功能產生顯示中繼資料。共享快照中包含的是顯示名稱，而不是 OAuth 憑證。當提供方身分為電子郵件地址且未設定自訂名稱時，目前的顯示名稱邏輯會在共享快照中發布該顯示名稱之前移除網域部分。
+      </p>
+
+      <h3>用量與重新整理資訊</h3>
+      <p>QuotaGlance 處理已連線提供方回傳的用量區間。本機快照可能包含：</p>
+      <ul>
+        <li>提供方與本機產生的帳號識別碼；</li>
+        <li>可用的 5 小時/工作階段以及每週區間的用量或剩餘配額百分比；</li>
+        <li>提供方給定的重設時間（若存在）；以及</li>
+        <li>最近一次重新整理成功的時間。</li>
+      </ul>
+      <p>
+        缺失的用量區間或重設時間仍為不可用。當提供方未提供重設時間時，QuotaGlance 不會自行建立。
+      </p>
+
+      <h3>本機用量紀錄</h3>
+      <p>應用程式會把重新整理成功的用量樣本存放在應用程式的本機偏好中，用於顯示近期用量並估算其節奏。單一樣本包含提供方、本機帳號識別碼、可用的工作階段與每週用量區間及重設時間，以及其更新時間。紀錄不會儲存 OAuth 憑證或帳號身分標籤，也不是由 QuotaGlance 營運的遠端紀錄資料庫。</p>
+
+      <p>處理新樣本時，應用程式會移除更新時間超過七天的已存樣本，並且總計僅保留不超過 2,000 個樣本。這是在樣本處理過程中的清理，不是定時的背景刪除服務；若沒有新樣本被處理，較舊的樣本可能仍存在。移除帳號的流程會清除該帳號的紀錄。當應用程式無法確認是同一提供方帳號時，重新連線成功也會清除該帳號的紀錄。當提供方帳號識別碼改變或無法取得時可能發生這種情況。</p>
+
+      <h3>偏好與存取資訊</h3>
+      <p>
+        應用程式的本機偏好可能包含所選語言、自動重新整理間隔、所選提供方或帳號、小工具/Watch 的顯示數量上限，以及 Apple Watch 的帳號選擇。
+      </p>
+      <p>
+        共享快照也包含目前的 Free、Trial 或 Lifetime Pro 存取等級，以及生效中 Trial 的到期日。這讓小工具與 Watch 介面無須接收 StoreKit 付款資訊即可套用正確的功能存取權。
+      </p>
+      <p>
+        在存在已驗證的 Trial 交易之後，QuotaGlance 也會在一個獨立的、僅限本裝置的鑰匙串條目中儲存單一已觀察到的最大時間戳。該時間戳僅用於減少裝置時鐘回撥對七日 Trial 的影響。它不包含支付卡資料，也不會建立或重新開始 Trial。
+      </p>
+
+      <h3>用量區間快捷指令與交接紀錄</h3>
+      <p>對於選用的用量區間啟動操作，QuotaGlance 會在應用程式的本機偏好中為每個本機帳號儲存一個快捷指令名稱、一筆交接紀錄，以及最後一次啟動時間。紀錄包含一個隨機嘗試識別碼、本機帳號識別碼、提供方、開始時間、可取得時的上次重設時間、狀態，以及是否收到回呼。</p>
+
+      <p>當你選擇執行已設定的 Claude 快捷指令時，QuotaGlance 會將其名稱、固定輸入「Hi」，以及包含隨機嘗試識別碼與結果類別的回傳 URL 傳給 Apple 的「快捷指令」App。你設定的快捷指令決定後續動作以及 Ask Claude 所使用的帳號。QuotaGlance 無法驗證自訂快捷指令中的每一步操作。在此交接過程中它不會把提供方 OAuth 憑證傳給「快捷指令」，也不會直接傳送推論請求。至於 Codex，此功能會開啟官方 Codex 頁面；訊息由你傳送，而非由 QuotaGlance 傳送。</p>
+
+      <p>回呼可能帶有快捷指令輸出或錯誤文字。QuotaGlance 不會在交接紀錄中保留或顯示這些內容。它會檢查嘗試識別碼與結果類別，然後使用其常規的提供方用量重新整理來檢查是否出現新的用量區間。開啟某個應用程式或收到回呼並不能證明訊息已傳出。</p>
+
+      <p>清除交接紀錄不會清除已儲存的快捷指令名稱或最後啟動時間，不會停止已在執行的快捷指令，也不會復原提供方側的用量。取消或發生錯誤時可能留下一筆未經驗證的紀錄，以免意外啟動另一次嘗試。若重新連線到同一已識別的提供方帳號，該紀錄會保留。移除帳號，或被視為不同或未識別提供方帳號的重新連線成功，會清除該帳號的交接紀錄與快捷指令名稱。應用程式層級的最後啟動時間會保留用於防止重複啟動。應用程式本機偏好的備份與移除同樣取決於作業系統的設定與行為。</p>
+
+      <h2>本機資料的存放與共享位置</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>位置或傳輸</th><th>目前資料範圍</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>iPhone 或 iPad 鑰匙串</td><td>提供方 OAuth 憑證；用於保護 Trial 時鐘的獨立時間戳</td></tr>
+            <tr><td>iPhone 或 iPad 應用程式偏好</td><td>帳號登記表與身分/自訂名稱中繼資料；語言與重新整理偏好</td></tr>
+            <tr><td>iPhone/iPad App Group</td><td>不含憑證的 <code>SnapshotEnvelope</code>、小工具選擇、顯示數量上限與 Watch 帳號選擇</td></tr>
+            <tr><td>WatchConnectivity</td><td>編碼後不含憑證的 <code>SnapshotEnvelope</code>，以及重新整理請求/結果訊息</td></tr>
+            <tr><td>Apple Watch App Group 快取</td><td>供 Watch 應用程式與複雜功能使用的不含憑證 <code>SnapshotEnvelope</code></td></tr>
+            <tr><td>WidgetKit 與複雜功能</td><td>本機快取快照的顯示；不執行提供方 OAuth 或向提供方發起用量請求</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        共享的 <code>SnapshotEnvelope</code> 包含配額區間、重設與更新時間、帳號顯示中繼資料、本機產生的帳號識別碼、Watch 選擇、顯示數量上限、存取等級，以及生效中 Trial 的到期日。它不包含存取權杖、重新整理權杖、來自憑證的提供方帳號識別碼、已授予的 OAuth 權限範圍或權杖到期日。
+      </p>
+
+      <h2>QuotaGlance 伺服器、分析、廣告與追蹤</h2>
+      <p>
+        目前的 QuotaGlance 實作不營運任何 QuotaGlance 自有的後端。它不包含廣告、分析或追蹤 SDK，也不維護遠端用量紀錄資料庫。
+      </p>
+      <p>
+        應用程式、iPhone/iPad 小工具、Watch 應用程式與 Watch 複雜功能的隱私清單宣告已停用追蹤，且不含任何蒐集資料的類型條目。它們為應用程式功能宣告了 UserDefaults 存取。這些陳述針對目前的 QuotaGlance 程式碼，並不描述或控制 OpenAI、Anthropic 或 Apple 各自獨立的作法。
+      </p>
+
+      <h2>第三方服務</h2>
+      <p>
+        你自行決定連線 OpenAI/ChatGPT/Codex 帳號或 Anthropic/Claude 帳號。提供方會收到用於授權連線、重新整理憑證以及回傳配額資料所需的 OAuth 與用量請求。這些請求以及提供方對你帳號和網路資訊的處理，受該提供方自身的政策與條款約束。QuotaGlance 不控制這些作法。
+      </p>
+      <p>若使用選用的 Claude 快捷指令交接，Apple 的「快捷指令」App 會收到上文所說的快捷指令名稱、固定輸入與回呼 URL。後續的 Ask Claude 請求以及你放入該快捷指令的其他操作，由這些應用程式與服務依其自身的設定、政策與條款處理。交接所需的額外設定與紀錄不會被加入 QuotaGlance 的小工具或 Apple Watch 快照。</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">OpenAI 政策與條款</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Anthropic 政策與條款</a></li>
+      </ul>
+      <p>
+        購買與復原使用 Apple 的 StoreKit 與 App Store 服務。Apple 依其政策處理付款、帳號、購買、退款及相關 App Store 資訊。QuotaGlance 不會收到你的支付卡資訊。
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">Apple Media Services 條款</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Store 與隱私</a></li>
+      </ul>
+
+      <h2>保留與刪除</h2>
+      <p>
+        QuotaGlance 會保留本機帳號資訊與最近一次成功的快照，直到其被取代、帳號被移除、相關應用程式資料被清除，或應用程式被解除安裝，並受下文所述平台行為的影響。它也會保留下文所述的本機用量紀錄樣本，以及用量區間交接設定。這些紀錄各有其清理行為。移除帳號會在應用程式完成移除作業後清除該帳號的紀錄、交接紀錄與已儲存的快捷指令名稱；它不會撤銷提供方側的授權，也不會停止已在執行的快捷指令。
+      </p>
+      <p>
+        當你在 QuotaGlance 中移除目前的帳號時，應用程式會從 iPhone 或 iPad 鑰匙串刪除該帳號作用域內的 OAuth 憑證，從本機登記表與目前 iPhone/iPad App Group 快照中移除該帳號，更新選擇項目，並為小工具與 Apple Watch 發布新的不含憑證快照。WatchConnectivity 與 WidgetKit 的投遞由 Apple 排程，因此先前快取的帳號資訊可能仍會顯示在 Watch 或小工具上，直到更新後的快照或時間軸送達。從 QuotaGlance 移除帳號本身並不會撤銷提供方側的授權；若希望同時在那裡撤銷存取，請使用提供方的帳號控制項目。
+      </p>
+      <p>
+        應用程式包含針對較舊的、僅按提供方存放的憑證格式的轉移路徑。該轉移會在把憑證複製到帳號作用域存放區之後，刻意保留舊的鑰匙串條目。目前的帳號移除路徑會刪除帳號作用域條目，但不會處理被保留的舊格式條目。使用過執行該轉移的版本的使用者應了解，舊條目可能仍留在鑰匙串中。
+      </p>
+      <p>
+        解除安裝 iPhone 或 iPad 應用程式通常會移除其應用程式容器與 App Group 偏好，而解除安裝 Watch 應用程式通常會移除其 Watch 本機快取。鑰匙串條目由作業系統另行管理，可能在應用程式刪除以及之後重新安裝後仍存在。<code>ThisDeviceOnly</code> 設定可防止這些條目透過備份轉移到其他裝置；但并不保證在解除安裝時被移除。因此，在條件允許時，請先在 QuotaGlance 中移除已連線的帳號再解除安裝，並在必要時使用提供方的控制項目撤銷授權。
+      </p>
+
+      <h2>安全性</h2>
+      <p>
+        QuotaGlance 依賴 Apple 的鑰匙串、應用程式容器、App Group 與 WatchConnectivity 保護。向提供方發起網路請求使用 HTTPS；OAuth 流程使用同一裝置上的 localhost 回呼回環。沒有任何存放或傳輸方式能被保證絕對安全，第三方帳號的安全性仍取決於提供方以及你自己的帳號實務。
+      </p>
+
+      <h2>本政策的變更</h2>
+      <p>
+        當 QuotaGlance 的實作、支援的服務提供方、StoreKit 項目或法律義務發生變化時，本政策可能更新。發布修訂後的政策時，應同時更新上方的生效日期。
+      </p>
+
+      <h2>聯絡方式</h2>
+      <p>
+        如有關於隱私的問題或請求，請聯絡 <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。問題回報與功能建議也可透過公開的 <a href="https://github.com/songlabs/QuotaGlance/issues">GitHub issue 追蹤頁</a>提交。
+      </p>
+      <p>
+        本政策以其生效日期時程式碼庫的實作為依據。若發布方所在司法轄區與發行散佈要求法律審查，建議進行審查。
+      </p>
+</section>
+
+<hr>
+
+<section id="ja">
+      <p class="updated">施行日: 2026年11月7日</p>
+
+      <div class="summary">
+        <p>
+          QuotaGlanceは、ユーザーが接続を選択したサービスが返す使用量クォータの情報を表示する、ローカル優先のアプリです。本ポリシーは、現在のiPhone、iPad、WidgetKit、Apple Watch、コンプリケーションの実装が扱うデータを説明します。
+        </p>
+      </div>
+
+      <h2>独立した製品</h2>
+      <p>
+        QuotaGlanceは独立したアプリであり、OpenAIやAnthropicと提携しておらず、両社から承認や後援を受けていません。
+      </p>
+      <p>
+        OpenAI、ChatGPT、Codex、Anthropic、Claude、Claude Codeという名称は、ユーザーが接続を選択した第三者のサービスを特定するためだけに使用しています。QuotaGlanceは、いずれのプロバイダも自社のOAuth実装、プロバイダデータの利用、App Storeでの配布を承認したとは主張していません。
+      </p>
+
+      <h2>QuotaGlanceが扱うデータ</h2>
+
+      <h3>プロバイダの認証情報</h3>
+      <p>
+        アカウントを接続すると、QuotaGlanceはOAuthアクセストークン、リフレッシュトークン、トークンの有効期限、付与されたスコープ、およびプロバイダが提供する場合はプロバイダのアカウン識別子を扱います。現在のアプリはこの認証情報を、iPhoneまたはiPadのキーチェーンに汎用パスワード項目として、アクセシビリティ<code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>で保存します。これにより項目は端末が初めてロック解除された後に利用可能になり、バックアップ経由で他の端末へ移行されるものではなくこの端末固有のものとマークされます。
+      </p>
+      <p>
+        QuotaGlanceは、選択したプロバイダの認可、トークン、使用量のサービスと通信する際、iPhoneまたはiPadから認証情報を直接使います。QuotaGlanceがプロバイダの認証情報をQuotaGlance所有のサーバーに送ることはありません。
+      </p>
+      <p>
+        プロバイダの認証情報は、QuotaGlanceのいずれのApp Groupにも書き込まれず、WidgetKitのタイムラインに含まれず、WatchConnectivity経由で送られず、Apple Watchのスナップショットキャッシュに保存されず、Watchアプリやコンプリケーションに公開されません。
+      </p>
+
+      <h3>アカウントと表示の情報</h3>
+      <p>
+        iPhoneまたはiPadのアプリは、アカウント登録と設定をアプリのローカル設定に保持します。プロバイダが返す内容とお客様が入力した内容によっては、次が含まれます。
+      </p>
+      <ul>
+        <li>端末内で生成したアカウント識別子とアカウントの並び順;</li>
+        <li>プロバイダ名;</li>
+        <li>プロバイダが提供する識別用のラベル(名前またはメールアドレスの場合があります); および</li>
+        <li>任意のカスタム表示名。</li>
+      </ul>
+      <p>
+        QuotaGlanceはこれらの情報を使って保存済みアカウントを区別し、ダッシュボード、ウィジェット、Watchアプリ、コンプリケーション用の表示メタデータを作成します。共有スナップショットにはOAuthの認証情報ではなく表示名が含まれます。プロバイダの識別情報がメールアドレスでカスタム名が未設定の場合、現在の表示名ロジックは、共有スナップショットでその表示名を公開する前にドメイン部分を除去します。
+      </p>
+
+      <h3>使用量と更新の情報</h3>
+      <p>QuotaGlanceは、接続したプロバイダが返す使用量の範囲を処理します。ローカルのスナップショットには次が含まれます。</p>
+      <ul>
+        <li>プロバイダと端末内で生成したアカウント識別子;</li>
+        <li>利用可能な5時間/セッションと週間の範囲における使用率または残余クォータの割合;</li>
+        <li>プロバイダが提供するリセット日時(ある場合); および</li>
+        <li>最後に更新が完了した時刻。</li>
+      </ul>
+      <p>
+        使用量の範囲やリセット日時が無い場合は、引き続き利用不可のままです。QuotaGlanceは、プロバイダが返さなかったリセット日時を作り出しません。
+      </p>
+
+      <h3>ローカルの使用量履歴</h3>
+      <p>アプリは、直近の使用状況の表示と使用ペースの推定のために、成功した使用量更新のサンプルをアプリのローカル設定に保存します。サンプルには、プロバイダ、ローカルのアカウント識別子、利用可能なセッションと週間の使用量範囲およびリセット日時、更新時刻が含まれます。履歴にはOAuthの認証情報やアカウントの識別ラベルは保存されず、QuotaGlanceが運営するリモートの履歴データベースでもありません。</p>
+
+      <p>新しいサンプルを処理するとき、アプリは更新時刻が7日より古い保存済みサンプルを削除し、合計2,000サンプルを超えて保持しません。これはサンプル処理中の整理であり、時刻指定のバックグラウンド削除サービスではありません。新しいサンプルが処理されないと、より古いサンプルが残ることがあります。アカウント削除の手順ではそのアカウントの履歴を消去します。同じプロバイダアカウントだとアプリが確認できない場合、再接続の成功時にそのアカウントの履歴も消去されます。これはプロバイダのアカウン識別子が変化した場合や取得できない場合に起こり得ます。</p>
+
+      <h3>設定とアクセスの情報</h3>
+      <p>
+        アプリのローカル設定には、選択した言語、自動更新の間隔、選択したプロバイダまたはアカウント、ウィジェット/Watchの表示件数の上限、Apple Watchに表示するアカウントの選択が含まれることがあります。
+      </p>
+      <p>
+        共有スナップショットには、現在のFree、Trial、Lifetime Proのアクセスレベルと、有効なTrialの場合はその有効期限も含まれます。これにより、ウィジェットとWatchの画面は、StoreKitの支払い情報を受け取らずに正しい機能アクセスを適用できます。
+      </p>
+      <p>
+        QuotaGlanceはさらに、検証済みのTrialトランザクションが存在した後、端末専用キーチェーン項目に単一の最大観測タイムスタンプを保存します。このタイムスタンプは、7日間のTrialで端末の時刻が巻き戻される影響を抑えるためにのみ使われます。支払いカードのデータは含まず、Trialの作成や再開も行うものではありません。
+      </p>
+
+      <h3>使用量範囲のショートカットと引き継ぎ記録</h3>
+      <p>任意の使用量範囲開始の操作では、QuotaGlanceはローカルアカウントごとのショートカット名、引き継ぎ記録、最終起動時刻をアプリのローカル設定に保存します。記録には、ランダムな試行識別子、ローカルのアカウント識別子、プロバイダ、開始時刻、確認できる場合は直前のリセット時刻、状態、コールバックを受信したかどうかが含まれます。</p>
+
+      <p>設定済みのClaudeショートカットの実行を選ぶと、QuotaGlanceはその名前、固定入力「Hi」、ランダムな試行識別子と結果カテゴリを含む戻りURLをAppleのショートカットアプリに渡します。後続の動作とAsk Claudeが使うアカウントは、設定されたショートカットが決定します。QuotaGlanceはカスタム化されたショートカット内のすべての動作を検証できません。この引き継ぎの際に、プロバイダのOAuth認証情報をショートカットに渡すことも、推論リクエストを直接送信することもしません。Codexの場合、この機能は公式のCodexページを開くもので、メッセージ送信はQuotaGlanceではなくお客様が行います。</p>
+
+      <p>コールバックにはショートカットの出力やエラーテキストが含まれることがあります。QuotaGlanceはそれらの内容を引き継ぎ記録に保持したり表示したりせず、試行識別子と結果カテゴリを確認したうえで、通常のプロバイダ使用量の更新を行い、新しい使用量範囲があるかを確認します。アプリを開いたことやコールバックの受信は、メッセージが送信された証明にはなりません。</p>
+
+      <p>引き継ぎ記録を消去しても、保存済みのショートカット名や最終起動時刻は消えず、実行中のショートカットを停止せず、プロバイダでの使用量を元に戻すこともできません。キャンセルやエラーでは、誤って別の試行が始まらないよう、未検証の記録が残ることがあります。同じ識別済みのプロバイダアカウントへ再接続した場合、その記録は保持されます。アカウントの削除、または別・未識別のプロバイダアカウントとして扱われる再接続の成功では、そのアカウントの引き継ぎ記録とショートカット名が消去されます。アプリ全体の最終起動時刻は多重起動の防止のため保持されます。アプリのローカル設定のバックアップと削除も、オペレーティングシステムの設定と挙動に左右されます。</p>
+
+      <h2>ローカルデータの保存と共有の相手</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>保存先または転送</th><th>現在のデータの範囲</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>iPhoneまたはiPadのキーチェーン</td><td>プロバイダのOAuth認証情報; Trialの時刻保護用の個別タイムスタンプ</td></tr>
+            <tr><td>iPhoneまたはiPadのアプリ設定</td><td>アカウント登録と識別情報/カスタム名のメタデータ; 言語と更新の設定</td></tr>
+            <tr><td>iPhone/iPad App Group</td><td>認証情報を含まない<code>SnapshotEnvelope</code>、ウィジェットの選択、表示件数の上限、Watchのアカウント選択</td></tr>
+            <tr><td>WatchConnectivity</td><td>エンコードされた認証情報を含まない<code>SnapshotEnvelope</code>と、更新要求/結果のメッセージ</td></tr>
+            <tr><td>Apple WatchのApp Groupキャッシュ</td><td>Watchアプリとコンプリケーションが使う、認証情報を含まない<code>SnapshotEnvelope</code></td></tr>
+            <tr><td>WidgetKitとコンプリケーション</td><td>ローカルにキャッシュしたスナップショットの表示のみ; プロバイダのOAuthや使用量の要求は行いません</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        共有される<code>SnapshotEnvelope</code>には、クォータの範囲、リセットと更新の日時、アカウントの表示メタデータ、端末内で生成したアカウント識別子、Watchの選択、表示件数の上限、アクセスレベル、有効なTrialの有効期限が含まれます。アクセストークン、リフレッシュトークン、認証情報由来のプロバイダのアカウン識別子、付与されたOAuthスコープ、トークンの有効期限は含まれません。
+      </p>
+
+      <h2>QuotaGlanceのサーバー、分析、広告、トラッキング</h2>
+      <p>
+        現在のQuotaGlanceの実装は、QuotaGlance所有のバックエンドを運営していません。広告、分析、トラッキングのSDKも組み込まず、リモートの使用量履歴データベースも保持していません。
+      </p>
+      <p>
+        アプリ、iPhone/iPadウィジェット、Watchアプリ、Watchコンプリケーションのプライバシーマニフェストは、トラッキングが無効であることを宣言し、収集するデータの型を含みません。アプリの機能のためのUserDefaultsアクセスは宣言しています。これらの内容は現在のQuotaGlanceのコードに関するものであり、OpenAI、Anthropic、Appleのそれぞれの別個の慣行を説明したり制御したりするものではありません。
+      </p>
+
+      <h2>第三者のサービス</h2>
+      <p>
+        OpenAI/ChatGPT/CodexのアカウントとAnthropic/Claudeのアカウントのどちらを接続するかはお客様が選びます。プロバイダは、接続の認可、認証情報のリフレッシュ、クォータデータの返却に必要なOAuthおよび使用量の要求を受け取ります。これらの要求と、プロバイダによるアカウントやネットワーク情報の扱いは、そのプロバイダ自身のポリシーと規約に支配されます。QuotaGlanceはそれらの慣行を管理していません。
+      </p>
+      <p>任意のClaudeショートカットへの引き継ぎを使う場合、Appleのショートカットアプリには上記のショートカット名、固定入力、コールバックURLが渡されます。その後のAsk Claudeへのリクエストや、そのショートカットに組み込んだその他の動作は、それらのアプリとサービスが各自の設定、ポリシー、規約に従って扱います。引き継ぎ用の追加の設定や記録は、QuotaGlanceのウィジェットやApple Watchのスナップショットには追加されません。</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">OpenAIのポリシーと規約</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Anthropicのポリシーと規約</a></li>
+      </ul>
+      <p>
+        購入と復元はAppleのStoreKitとApp Storeのサービスを利用します。Appleは、Appleのポリシーに従い、支払い、アカウント、購入、返金およびApp Store関連の情報を処理します。QuotaGlanceは支払いカードの情報を受け取りません。
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">Apple Media Servicesの規約</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Storeとプライバシー</a></li>
+      </ul>
+
+      <h2>保存と削除</h2>
+      <p>
+        QuotaGlanceは、ローカルのアカウント情報と最後に成功したスナップショットを、更新で置き換わるか、アカウントが削除され、該当するアプリデータが消去され、またはアプリが削除されるまで保持します。これは下記のプラットフォームの挙動に影響されます。また下記のローカル使用量履歴のサンプルと、使用量範囲の引き継ぎ設定も保持します。これらの記録にはそれぞれの整理の仕組みがあります。アカウントを削除すると、アプリが削除処理を完了した後、そのアカウントの履歴、引き継ぎ記録、保存済みのショートカット名が消去されますが、プロバイダ側の認可の取り消しや、実行中のショートカットの停止は行われません。
+      </p>
+      <p>
+        QuotaGlanceで現在のアカウントを削除すると、アプリはiPhoneまたはiPadのキーチェーンからそのアカウント用のOAuth認証情報を削除し、ローカル登録と現在のiPhone/iPad App Groupスナップショットからアカウントを除外し、選択内容を更新し、ウィジェットとApple Watch向けに認証情報を含まない新しいスナップショットを公開します。WatchConnectivityとWidgetKitによる配信はAppleがスケジュールするため、以前にキャッシュされたアカウント情報が、更新されたスナップショットまたはタイムラインが届くまでWatchやウィジェットに表示され続けることがあります。QuotaGlanceからアカウントを削除すること自体では、プロバイダ側の認可は取り消されません。そちらも取り消したい場合はプロバイダのアカウント設定をご利用ください。
+      </p>
+      <p>
+        アプリには、古いプロバイダ単位の保存形式で作られた認証情報向けの移行経路があります。この移行では、アカウント単位の保存領域へコピーした後も、古いキーチェーン項目を意図的に保持します。現在のアカウント削除の経路はアカウント単位の項目を削除しますが、保持された旧形式の項目は対象にしません。この移行を実行したビルドを利用していた方は、古い項目がキーチェーンに残る可能性があることにご留意ください。
+      </p>
+      <p>
+        iPhoneまたはiPadのアプリを削除すると、通常、アプリのコンテナとApp Groupの設定は削除されます。Watchアプリを削除すると、通常、Watchローカルのキャッシュは削除されます。キーチェーン項目はオペレーティングシステムが個別に管理し、アプリ削除やその後の再インストール後も残ることがあります。<code>ThisDeviceOnly</code>の設定により、これらの項目がバックアップ経由で他の端末へ移行されることはありませんが、アプリ削除時に消えることは保証されません。そのため、可能であれば削除前にQuotaGlanceで接続したアカウントを削除し、必要に応じてプロバイダの設定で認可を取り消してください。
+      </p>
+
+      <h2>セキュリティ</h2>
+      <p>
+        QuotaGlanceは、Appleのキーチェーン、アプリコンテナ、App Group、WatchConnectivityの保護に依存しています。プロバイダへのネットワーク要求はHTTPSを使い、OAuthフローは同一端末上のlocalhostループバックのコールバックを利用します。完全に安全だと保証できる保存・通信方法はありません。第三者のアカウントの安全性は、プロバイダとお客様自身のアカウント運用に左右されます。
+      </p>
+
+      <h2>本ポリシーの変更</h2>
+      <p>
+        QuotaGlanceの実装、対応プロバイダ、StoreKitプロダクト、法的義務が変化した場合には本ポリシーを更新することがあります。改訂版を公開する際は、上記の施行日も更新するものとします。
+      </p>
+
+      <h2>お問い合わせ</h2>
+      <p>
+        本ポリシーやQuotaGlanceのデータ取り扱いに関するお問い合わせは<a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>までお願いします。バグ報告や機能のご要望は、公開している<a href="https://github.com/songlabs/QuotaGlance/issues">GitHubの課題管理</a>からでも受け付けています。
+      </p>
+      <p>
+        本ポリシーは、施行日時点のリポジトリの実装に基づいています。公開者の属する法域と配布にあたり法律レビューが必要な場合は実施を推奨します。
+      </p>
+</section>
+
+<hr>
+
+<section id="ko">
+      <p class="updated">시행일: 2026년 11월 7일</p>
+
+      <div class="summary">
+        <p>
+          QuotaGlance는 사용자가 연결을 선택한 서비스가 반환하는 사용량 쿼터 정보를 보여주는 로컬 우선 앱입니다. 본 방침은 현재 iPhone, iPad, WidgetKit, Apple Watch, 컴플리케이션 구현이 다루는 데이터를 설명합니다.
+        </p>
+      </div>
+
+      <h2>독립 제품</h2>
+      <p>
+        QuotaGlance는 독립적인 앱으로, OpenAI 또는 Anthropic과 관련이 없으며 양사의 승인이나 후원을 받지 않습니다.
+      </p>
+      <p>
+        OpenAI, ChatGPT, Codex, Anthropic, Claude, Claude Code라는 이름은 사용자가 연결을 선택한 서드파티 서비스를 지칭하기 위해만 사용합니다. QuotaGlance는 어느 제공자도 자사의 OAuth 구현, 제공자 데이터 사용, App Store 배포를 승인했다고 주장하지 않습니다.
+      </p>
+
+      <h2>QuotaGlance가 다루는 데이터</h2>
+
+      <h3>제공자 자격 증명</h3>
+      <p>
+        계정을 연결하면 QuotaGlance는 OAuth 접근 토큰, 갱신 토큰, 토큰 만료일, 허용된 스코프, 그리고 제공자가 제공하는 경우 제공자 계정 식별자를 다룹니다. 현재 앱은 이 자격 증명을 iPhone 또는 iPad 키체인에 일반 암호 항목으로, 접근성 <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code> 설정으로 저장합니다. 이렇게 하면 항목이 기기가 처음으로 잠금 해제된 후 사용 가능해지고, 백업으로 다른 기기에 이전되는 것이 아니라 이 기기에 고유한 것으로 표시됩니다.
+      </p>
+      <p>
+        QuotaGlance는 선택한 제공자의 인증, 토큰, 사용량 서비스와 통신할 때 iPhone 또는 iPad에서 자격 증명을 직접 사용합니다. QuotaGlance는 제공자 자격 증명을 QuotaGlance 소유 서버로 보내지 않습니다.
+      </p>
+      <p>
+        제공자 자격 증명은 QuotaGlance의 어느 App Group에도 기록되지 않고, WidgetKit 타임라인에 포함되지 않으며, WatchConnectivity로 전송되지 않고, Apple Watch 스냅샷 캐시에 저장되지 않고, Watch 앱이나 컴플리케이션에 공개되지 않습니다.
+      </p>
+
+      <h3>계정과 표시 정보</h3>
+      <p>
+        iPhone 또는 iPad 앱은 계정 등록부와 설정을 앱의 로컬 설정에 보관합니다. 제공자가 반환하는 내용과 사용자가 입력한 내용에 따라 다음이 포함될 수 있습니다.
+      </p>
+      <ul>
+        <li>로컬에서 생성한 계정 식별자와 계정 순서;</li>
+        <li>제공자 이름;</li>
+        <li>제공자가 알려준 식별 라벨(이름 또는 이메일 주소일 수 있음); 그리고</li>
+        <li>선택형 사용자 지정 표시 이름.</li>
+      </ul>
+      <p>
+        QuotaGlance는 이 정보로 저장된 계정을 구분하고 대시보드, 위젯, Watch 앱, 컴플리케이션의 표시 메타데이터를 만듭니다. 공유 스냅샷에는 OAuth 자격 증명 대신 표시 이름이 들어 있습니다. 제공자 식별 정보가 이메일 주소이고 사용자 지정 이름을 설정하지 않은 경우, 현재 표시 이름 로직은 공유 스냅샷에 그 이름을 공개하기 전에 도메인 부분을 제거합니다.
+      </p>
+
+      <h3>사용량 및 새로 고침 정보</h3>
+      <p>QuotaGlance는 연결된 제공자가 반환하는 사용량 범위를 처리합니다. 로컬 스냅샷에는 다음이 포함될 수 있습니다.</p>
+      <ul>
+        <li>제공자와 로컬에서 생성한 계정 식별자;</li>
+        <li>사용 가능한 5시간/세션 및 주간 범위의 사용률 또는 남은 쿼터 비율;</li>
+        <li>제공자가 알려준 재설정 일시(있는 경우); 그리고</li>
+        <li>마지막으로 새로 고침에 성공한 시각.</li>
+      </ul>
+      <p>
+        없는 사용량 범위나 재설정 일시는 계속 사용할 수 없음으로 남습니다. QuotaGlance는 제공자가 보내지 않은 재설정 일시를 만들어 내지 않습니다.
+      </p>
+
+      <h3>로컬 사용량 기록</h3>
+      <p>앱은 최근 사용을 보여주고 사용 속도를 추정하기 위해 성공한 사용량 새로 고침 표본을 앱의 로컬 설정에 저장합니다. 표본 하나에는 제공자, 로컬 계정 식별자, 사용 가능한 세션 및 주간 사용량 범위와 재설정 일시, 갱신 시각이 들어 있습니다. 기록에는 OAuth 자격 증명이나 계정 식별 라벨이 저장되지 않으며, QuotaGlance가 운영하는 원격 기록 데이터베이스가 아닙니다.</p>
+
+      <p>새 표본을 처리할 때 앱은 갱신 시각이 7일이 지난 저장된 표본을 삭제하고 전체 2,000개 이하로만 보관합니다. 이는 표본 처리 중의 정리이며 시간을 정해 두는 백그라운드 삭제 서비스가 아닙니다. 새 표본이 처리되지 않으면 더 오래된 표본이 남을 수 있습니다. 계정 제거 절차는 해당 계정의 기록을 지웁니다. 같은 제공자 계정임을 앱이 확인하지 못하는 경우, 다시 연결에 성공해도 해당 계정의 기록이 지워집니다. 제공자 계정 식별자가 바뀌거나 가져올 수 없을 때 그런 일이 생길 수 있습니다.</p>
+
+      <h3>환경설정 및 접근 정보</h3>
+      <p>
+        앱의 로컬 설정에는 선택한 언어, 자동 새로 고침 주기, 선택한 제공자 또는 계정, 위젯/Watch 표시 개수 제한, Apple Watch 계정 선택이 포함될 수 있습니다.
+      </p>
+      <p>
+        공유 스냅샷에는 현재의 Free, Trial, Lifetime Pro 접근 등급과, 활성화된 Trial인 경우 만료일도 들어 있습니다. 이렇게 하면 위젯과 Watch 화면이 StoreKit 결제 정보를 받지 않고도 올바른 기능 접근을 적용할 수 있습니다.
+      </p>
+      <p>
+        QuotaGlance는 확인된 Trial 트랜잭션이 존재한 후, 기기 전용 키체인 항목에 관측된 최대 타임스탬프를 하나로 저장합니다. 이 타임스탬프는 7일 Trial에서 기기 시계가 되돌려지는 영향을 줄이기 위해만 사용됩니다. 결제 카드 데이터를 포함하지 않으며 Trial을 만들거나 다시 시작하지도 않습니다.
+      </p>
+
+      <h3>사용량 범위 단축어 및 인수인계 기록</h3>
+      <p>선택형 사용량 범위 시작 동작에서 QuotaGlance는 로컬 계정별 단축어 이름, 인수인계 기록, 마지막 실행 시각을 앱의 로컬 설정에 저장합니다. 기록에는 무작위 시도 식별자, 로컬 계정 식별자, 제공자, 시작 시각, 확인할 수 있는 경우 직전 재설정 시각, 상태, 콜백 수신 여부가 들어 있습니다.</p>
+
+      <p>설정해 둔 Claude 단축어를 실행하도록 선택하면, QuotaGlance는 그 이름, 고정 입력 “Hi”, 무작위 시도 식별자와 결과 범주를 포함하는 반환 URL을 Apple의 단축어 앱에 전달합니다. 이후 동작과 Ask Claude가 사용하는 계정은 설정한 단축어가 결정합니다. QuotaGlance는 사용자 지정 단축어의 모든 동작을 검증할 수 없습니다. 이 인수인계 과정에서 제공자의 OAuth 자격 증명을 단축어 앱에 전달하지 않고, 추론 요청을 직접 보내지도 않습니다. Codex의 경우 이 기능은 공식 Codex 페이지를 열며, 메시지는 QuotaGlance가 아닌 사용자가 보냅니다.</p>
+
+      <p>콜백에는 단축어 출력이나 오류 텍스트가 담길 수 있습니다. QuotaGlance는 그 내용을 인수인계 기록에 보관하거나 표시하지 않고, 시도 식별자와 결과 범주를 확인한 뒤  일반적인 제공자 사용량 새로 고침으로 새 사용량 범위가 있는지 확인합니다. 앱을 열거나 콜백을 받은 사실만으로 메시지가 보내졌음이 증명되지는 않습니다.</p>
+
+      <p>인수인계 기록을 지워도 저장된 단축어 이름이나 마지막 실행 시각은 지워지지 않고, 이미 실행 중인 단축어를 멈추지 않으며, 제공자의 사용량을 되돌리지 않습니다. 취소나 오류가 발생하면 다른 시도가 실수로 시작되지 않도록 확인되지 않은 기록이 남을 수 있습니다. 동일하게 식별된 제공자 계정으로 다시 연결하면 그 기록은 유지됩니다. 계정을 제거하거나, 다른 계정 또는 식별되지 않은 제공자 계정으로 처리되는 재연결이 성공하면 그 계정의 인수인계 기록과 단축어 이름이 지워집니다. 앱 전역의 마지막 실행 시각은 중복 실행 방지를 위해 남습니다. 앱 로컬 설정의 백업과 제거도 운영 체제의 설정과 동작에 좌우됩니다.</p>
+
+      <h2>로컬 데이터가 저장되고 공유되는 위치</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>저장 위치 또는 전송</th><th>현재 데이터 범위</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>iPhone 또는 iPad 키체인</td><td>제공자 OAuth 자격 증명; Trial 시계 보호용 별도 타임스탬프</td></tr>
+            <tr><td>iPhone 또는 iPad 앱 설정</td><td>계정 등록부와 식별/사용자 지정 이름 메타데이터; 언어 및 새로 고침 설정</td></tr>
+            <tr><td>iPhone/iPad App Group</td><td>자격 증명을 포함하지 않은 <code>SnapshotEnvelope</code>, 위젯 선택, 표시 개수 제한, Watch 계정 선택</td></tr>
+            <tr><td>WatchConnectivity</td><td>인코딩된 자격 증명을 포함하지 않은 <code>SnapshotEnvelope</code> 및 새로 고침 요청/결과 메시지</td></tr>
+            <tr><td>Apple Watch App Group 캐시</td><td>Watch 앱과 컴플리케이션이 사용하는 자격 증명을 포함하지 않은 <code>SnapshotEnvelope</code></td></tr>
+            <tr><td>WidgetKit 및 컴플리케이션</td><td>로컬에 캐시된 스냅샷 표시만 수행; 제공자 OAuth나 사용량 요청을 하지 않음</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        공유되는 <code>SnapshotEnvelope</code>에는 쿼터 범위, 재설정 및 갱신 일시, 계정 표시 메타데이터, 로컬에서 생성한 계정 식별자, Watch 선택, 표시 개수 제한, 접근 등급, 활성화된 Trial의 만료일이 들어 있습니다. 접근 토큰, 갱신 토큰, 자격 증명에서 온 제공자 계정 식별자, 허용된 OAuth 스코프, 토큰 만료일은 포함하지 않습니다.
+      </p>
+
+      <h2>QuotaGlance 서버, 분석, 광고, 추적</h2>
+      <p>
+        현재 QuotaGlance 구현은 QuotaGlance 소유 백엔드를 운영하지 않습니다. 광고, 분석, 추적 SDK를 포함하지 않으며 원격 사용량 기록 데이터베이스도 유지하지 않습니다.
+      </p>
+      <p>
+        앱, iPhone/iPad 위젯, Watch 앱, Watch 컴플리케이션의 개인정보 매니페스트는 추적이 비활성화되었음을 선언하고 수집 데이터 유형을 포함하지 않습니다. 앱 기능을 위한 UserDefaults 접근은 선언합니다. 이러한 내용은 현재 QuotaGlance 코드에 관한 것이며, OpenAI, Anthropic, Apple의 개별 관행을 설명하거나 통제하지 않습니다.
+      </p>
+
+      <h2>서드파티 서비스</h2>
+      <p>
+        OpenAI/ChatGPT/Codex 계정과 Anthropic/Claude 계정 중 무엇을 연결할지는 사용자가 선택합니다. 제공자는 연결 승인, 자격 증명 갱신, 쿼터 데이터 반환에 필요한 OAuth 및 사용량 요청을 받습니다. 이러한 요청과 제공자가 계정 및 네트워크 정보를 다루는 일은 해당 제공자 자신의 정책과 약관의 적용을 받습니다. QuotaGlance는 그 관행을 관리하지 않습니다.
+      </p>
+      <p>선택형 Claude 단축어 인수인계를 사용하는 경우, Apple의 단축어 앱은 위에 설명한 단축어 이름, 고정 입력, 콜백 URL을 받습니다. 이후의 Ask Claude 요청과 그 단축어에 넣어 둔 다른 동작은 각 앱과 서비스가 자신의 설정, 정책, 약관에 따라 처리합니다. 인수인계를 위한 추가 설정과 기록은 QuotaGlance의 위젯 또는 Apple Watch 스냅샷에 추가되지 않습니다.</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">OpenAI 정책 및 약관</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Anthropic 정책 및 약관</a></li>
+      </ul>
+      <p>
+        구매와 복원은 Apple의 StoreKit과 App Store 서비스를 사용합니다. Apple은 자사 정책에 따라 결제, 계정, 구매, 환불 및 App Store 관련 정보를 처리합니다. QuotaGlance는 사용자의 결제 카드 정보를 받지 않습니다.
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">Apple Media Services 약관</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Store와 개인정보</a></li>
+      </ul>
+
+      <h2>보관 및 삭제</h2>
+      <p>
+        QuotaGlance는 로컬 계정 정보와 마지막으로 성공한 스냅샷이 대체되거나, 계정이 제거되거나, 관련 앱 데이터가 지워지거나, 앱이 삭제되기까지 보관합니다. 이는 아래 설명되는 플랫폼 동작의 영향을 받습니다. 또한 아래 설명되는 로컬 사용량 기록 표본과 사용량 범위 인수인계 설정도 보관합니다. 이 기록들은 각자 정리 방식이 있습니다. 계정을 제거하면 앱이 제거 작업을 마친 뒤 그 계정의 기록, 인수인계 기록, 저장된 단축어 이름이 지워지지만, 제공자 쪽 승인이 취소되거나 이미 실행 중인 단축어가 멈추지는 않습니다.
+      </p>
+      <p>
+        QuotaGlance에서 현재 계정을 제거하면 앱은 iPhone 또는 iPad 키체인에서 해당 계정의 OAuth 자격 증명을 삭제하고, 로컬 등록부와 현재 iPhone/iPad App Group 스냅샷에서 계정을 빼고, 선택 항목을 갱신하고, 위젯과 Apple Watch를 위해 자격 증명을 포함하지 않은 새 스냅샷을 게시합니다. WatchConnectivity와 WidgetKit 전달은 Apple이 예약하므로, 이전에 캐시된 계정 정보가 갱신된 스냅샷 또는 타임라인이 전달될 때까지 Watch나 위젯에 계속 보일 수 있습니다. QuotaGlance에서 계정을 제거하는 것 자체로는 제공자 쪽 승인이 취소되지 않습니다. 거기서도 접근을 취소하려면 제공자의 계정 관리 기능을 사용하세요.
+      </p>
+      <p>
+        앱에는 더 과거의 제공자 단위 저장 형식으로 만들어진 자격 증명을 위한 이동 경로가 있습니다. 그 이동은 계정 단위 저장 영역으로 복사한 후에도 과거의 키체인 항목을 의도적으로 유지합니다. 현재 계정 제거 경로는 계정 단위 항목을 삭제하지만 유지된 이전 항목은 대상으로 하지 않습니다. 이 이동을 수행한 빌드를 사용한 사람은 이전 항목이 키체인에 남을 수 있음을 알아야 합니다.
+      </p>
+      <p>
+        iPhone 또는 iPad 앱을 삭제하면 보통 앱 컨테이너와 App Group 설정이 제거되고, Watch 앱을 삭제하면 보통 Watch 로컬 캐시가 제거됩니다. 키체인 항목은 운영 체제가 별도로 관리하며 앱 삭제와 이후 재설치 후에도 남을 수 있습니다. <code>ThisDeviceOnly</code> 설정은 이 항목이 백업으로 다른 기기에 이동하는 것을 막지만, 삭제 시 제거됨을 보장하지는 않습니다. 따라서 가능하면 삭제 전에 QuotaGlance에서 연결된 계정을 제거하고, 필요하면 제공자의 관리 기능으로 승인을 취소하세요.
+      </p>
+
+      <h2>보안</h2>
+      <p>
+        QuotaGlance는 Apple의 키체인, 앱 컨테이너, App Group, WatchConnectivity 보호에 의존합니다. 제공자 네트워크 요청은 HTTPS를 사용하고, OAuth 흐름은 같은 기기의 localhost 루프백 콜백을 사용합니다. 완전히 안전하다고 보장할 수 있는 저장 또는 전송 방식은 없으며, 서드파티 계정 보안은 제공자와 사용자의 계정 관리 방식에 좌우됩니다.
+      </p>
+
+      <h2>본 방침의 변경</h2>
+      <p>
+        QuotaGlance의 구현, 지원 제공자, StoreKit 상품, 법적 의무가 바뀌면 본 방침이 업데이트될 수 있습니다. 개정 방침을 게시할 때는 위의 시행일도 함께 업데이트합니다.
+      </p>
+
+      <h2>연락처</h2>
+      <p>
+        본 방침에 대한 질문이나 요청은 <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>으로 보내 주세요. 오류 보고와 기능 요청은 공개된 <a href="https://github.com/songlabs/QuotaGlance/issues">GitHub 이슈 관리자</a>를 통해서도 제출할 수 있습니다.
+      </p>
+      <p>
+        본 방침은 시행일 시점의 저장소 구현을 근거로 합니다. 게시자의 관할과 배포에 법률 검토가 필요한 경우 검토를 권장합니다.
+      </p>
+</section>
+
+<hr>
+
+<section id="es">
+      <p class="updated">Fecha de entrada en vigor: 7 de noviembre de 2026</p>
+
+      <div class="summary">
+        <p>
+          QuotaGlance es una aplicación local primero, pensada para mostrar la información de cuota de uso que devuelven los servicios que una persona elige conectar. Esta política explica los datos que maneja la implementación actual para iPhone, iPad, WidgetKit, Apple Watch y complicaciones.
+        </p>
+      </div>
+
+      <h2>Producto independiente</h2>
+      <p>
+        QuotaGlance es una aplicación independiente. No está afiliada a OpenAI ni a Anthropic, ni está avalada o patrocinada por ellas.
+      </p>
+      <p>
+        Los nombres OpenAI, ChatGPT, Codex, Anthropic, Claude y Claude Code se usan solo para identificar servicios de terceros que una persona puede elegir conectar. QuotaGlance no afirma que ninguno de esos proveedores haya aprobado su implementación de OAuth, su uso de datos del proveedor ni su distribución a través del App Store.
+      </p>
+
+      <h2>Datos que maneja QuotaGlance</h2>
+
+      <h3>Credenciales del proveedor</h3>
+      <p>
+        Al conectar una cuenta, QuotaGlance maneja un token de acceso OAuth, un token de refresco, la fecha de expiración del token, los ámbitos concedidos y, cuando el proveedor lo suministra, un identificador de cuenta del proveedor. La app actual guarda esta credencial como un elemento de contraseña genérica en el llavero del iPhone o del iPad con la accesibilidad <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>. Esto hace que el elemento esté disponible después de que el dispositivo se haya desbloqueado por primera vez y lo marca como específico de ese dispositivo, en lugar de migrable a otro dispositivo mediante una copia de seguridad.
+      </p>
+      <p>
+        QuotaGlance usa la credencial directamente desde el iPhone o el iPad cuando se comunica con los servicios de autorización, token y uso del proveedor seleccionado. QuotaGlance no envía credenciales del proveedor a ningún servidor propio de QuotaGlance.
+      </p>
+      <p>
+        Las credenciales del proveedor no se escriben en ninguno de los App Group de QuotaGlance, no se incluyen en las líneas de tiempo de WidgetKit, no se envían por WatchConnectivity, no se guardan en la caché de capturas del Apple Watch ni se exponen a la app del Watch o a las complicaciones.
+      </p>
+
+      <h3>Cuenta e información de visualización</h3>
+      <p>
+        La app de iPhone o iPad conserva su registro de cuentas y ajustes en las preferencias locales de la app. Según lo que devuelva el proveedor y lo que tú introduzcas, esto puede incluir:
+      </p>
+      <ul>
+        <li>un identificador de cuenta generado localmente y el orden de las cuentas;</li>
+        <li>el nombre del proveedor;</li>
+        <li>una etiqueta de identidad suministrada por el proveedor, que puede ser un nombre o una dirección de correo; y</li>
+        <li>un nombre para mostrar personalizado opcional.</li>
+      </ul>
+      <p>
+        QuotaGlance usa esta información para distinguir las cuentas guardadas y generar los metadatos de visualización del panel, los widgets, la app del Watch y las complicaciones. La captura compartida contiene un nombre para mostrar, no la credencial de OAuth. Cuando la identidad del proveedor es una dirección de correo y no hay un nombre personalizado, la lógica actual de nombres para mostrar elimina el dominio antes de publicar ese nombre en una captura compartida.
+      </p>
+
+      <h3>Información de uso y de actualización</h3>
+      <p>QuotaGlance procesa las ventanas de uso que devuelve el proveedor conectado. Las capturas locales pueden contener:</p>
+      <ul>
+        <li>el proveedor y el identificador de cuenta generado localmente;</li>
+        <li>porcentajes de uso o de cuota restante para las ventanas disponibles de 5 horas/sesión y semanales;</li>
+        <li>una fecha de reinicio suministrada por el proveedor, si existe; y</li>
+        <li>la hora de la última actualización correcta.</li>
+      </ul>
+      <p>
+        Una ventana de uso o una fecha de reinicio ausentes siguen sin estar disponibles. QuotaGlance no crea una fecha de reinicio cuando el proveedor no la envía.
+      </p>
+
+      <h3>Historial local de uso</h3>
+      <p>La app guarda muestras de actualizaciones de uso correctas en las preferencias locales de la app para mostrar el uso reciente y estimar su ritmo. Una muestra contiene el proveedor, un identificador de cuenta local, las ventanas de uso de sesión y semanales disponibles con sus fechas de reinicio y su hora de actualización. El historial no guarda credenciales de OAuth ni etiquetas de identidad de la cuenta y no es una base de datos remota de historial operada por QuotaGlance.</p>
+
+      <p>Cuando se procesa una nueva muestra, la app elimina las muestras guardadas cuya hora de actualización tiene más de siete días y no conserva más de 2.000 muestras en total. Esta es una limpieza durante el procesamiento de muestras, no un servicio de borrado temporizado en segundo plano; pueden quedar muestras más antiguas si no se procesa ninguna nueva. El flujo de eliminación de cuenta limpia el historial de esa cuenta. Una reconexión correcta también limpia el historial de esa cuenta cuando la app no puede establecer que se trata de la misma cuenta del proveedor. Esto puede ocurrir cuando el identificador de cuenta del proveedor cambia o no está disponible.</p>
+
+      <h3>Preferencias e información de acceso</h3>
+      <p>
+        Las preferencias locales de la app pueden incluir el idioma seleccionado, el intervalo de actualización automática, el proveedor o las cuentas seleccionadas, el límite de visualización del widget/Watch y la selección de cuenta para Apple Watch.
+      </p>
+      <p>
+        La captura compartida también contiene el nivel de acceso actual, Free, Trial o Lifetime Pro y, en un Trial activo, su fecha de expiración. Esto permite que los widgets y las pantallas del Watch apliquen el acceso correcto a las funciones sin recibir datos de pago de StoreKit.
+      </p>
+      <p>
+        QuotaGlance también guarda una única marca de tiempo máxima observada en un elemento aparte del llavero, exclusivo del dispositivo, después de que exista una transacción de Trial verificada. Esta marca de tiempo se usa solo para reducir el retroceso del reloj del dispositivo en el Trial de siete días. No contiene datos de tarjetas de pago y no crea ni reinicia un Trial.
+      </p>
+
+      <h3>Atajos de ventana de uso y registros de traspaso</h3>
+      <p>Para la operación opcional de inicio de ventana de uso, QuotaGlance guarda un nombre de atajo por cada cuenta local, un registro de traspaso y la última hora de apertura en las preferencias locales de la app. El registro incluye un identificador de intento aleatorio, el identificador de cuenta local, el proveedor, la hora de inicio, la hora del reinicio anterior cuando esté disponible, el estado y si se recibió un callback.</p>
+
+      <p>Cuando eliges ejecutar el atajo configurado de Claude, QuotaGlance pasa su nombre, la entrada fija «Hi» y URL de retorno que contienen el identificador de intento aleatorio y la categoría de resultado a la app Atajos de Apple. Tu atajo configurado determina las acciones posteriores y la cuenta que usa Ask Claude. QuotaGlance no puede verificar cada acción de un atajo personalizado. No pasa credenciales OAuth del proveedor a Atajos ni envía directamente una solicitud de inferencia como parte de este traspaso. En el caso de Codex, esta función abre la página oficial de Codex; el mensaje lo envías tú, no QuotaGlance.</p>
+
+      <p>Un callback puede llevar la salida del atajo o texto de error. QuotaGlance no conserva ni muestra esos contenidos en el registro de traspaso. Comprueba el identificador de intento y la categoría de resultado y luego usa su actualización normal de uso del proveedor para buscar una nueva ventana de uso. Abrir una app o recibir un callback no demuestra que se enviara un mensaje.</p>
+
+      <p>Borrar el registro de traspaso no borra el nombre del atajo guardado ni la última hora de apertura, no detiene un atajo que ya se está ejecutando ni revierte el uso del proveedor. Una cancelación o un error pueden dejar un registro sin verificar para que no se inicie otro intento por accidente. Volver a conectar con la misma cuenta identificada del proveedor conserva ese registro. La eliminación de la cuenta, o una reconexión correcta que se trata como una cuenta distinta o no identificada del proveedor, borra el registro de traspaso y el nombre del atajo de esa cuenta. La última hora de apertura a nivel de app se mantiene para evitar aperturas duplicadas. La copia de seguridad y el retiro de las preferencias locales de la app también dependen de la configuración y el comportamiento del sistema operativo.</p>
+
+      <h2>Dónde se almacenan y comparten los datos locales</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Ubicación o transferencia</th><th>Alcance actual de datos</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Llavero del iPhone o del iPad</td><td>Credenciales OAuth del proveedor; marca de tiempo aparte para proteger el reloj del Trial</td></tr>
+            <tr><td>Preferencias de la app en iPhone o iPad</td><td>Registro de cuentas y metadatos de identidad/nombre personalizado; preferencias de idioma y de actualización</td></tr>
+            <tr><td>App Group de iPhone/iPad</td><td><code>SnapshotEnvelope</code> sin credenciales, selección del widget, límite de visualización y selección de cuenta del Watch</td></tr>
+            <tr><td>WatchConnectivity</td><td><code>SnapshotEnvelope</code> codificado sin credenciales y mensajes de solicitud/resultado de actualización</td></tr>
+            <tr><td>Caché del App Group del Apple Watch</td><td><code>SnapshotEnvelope</code> sin credenciales que usan la app del Watch y las complicaciones</td></tr>
+            <tr><td>WidgetKit y complicaciones</td><td>Presentación de una captura almacenada localmente; no realizan OAuth del proveedor ni solicitudes de uso al proveedor</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        El <code>SnapshotEnvelope</code> compartido incluye ventanas de cuota, fechas de reinicio y de actualización, metadatos de visualización de la cuenta, identificadores de cuenta generados localmente, selección del Watch, límite de visualización, nivel de acceso y la fecha de expiración de un Trial activo. No incluye tokens de acceso, tokens de refresco, identificadores de cuenta del proveedor provenientes de la credencial, ámbitos OAuth concedidos ni fechas de expiración de tokens.
+      </p>
+
+      <h2>Servidores de QuotaGlance, analítica, publicidad y seguimiento</h2>
+      <p>
+        La implementación actual de QuotaGlance no opera un backend propio de QuotaGlance. No incluye SDK de publicidad, analítica ni seguimiento, y no mantiene una base de datos remota de historial de uso.
+      </p>
+      <p>
+        Los manifiestos de privacidad de la app, el widget de iPhone/iPad, la app del Watch y la complicación del Watch declaran que el seguimiento está desactivado y no contienen tipos de datos recopilados. Declaran el acceso a UserDefaults para la funcionalidad de la app. Estas afirmaciones conciernen al código actual de QuotaGlance y no describen ni controlan las prácticas, independientes, de OpenAI, Anthropic o Apple.
+      </p>
+
+      <h2>Servicios de terceros</h2>
+      <p>
+        Tú decides si conectas una cuenta de OpenAI/ChatGPT/Codex o una cuenta de Anthropic/Claude. El proveedor recibe las solicitudes de OAuth y de uso necesarias para autorizar la conexión, refrescar las credenciales y devolver los datos de cuota. Esas solicitudes y el tratamiento que el proveedor hace de tu cuenta y de la información de red se rigen por las políticas y los términos del propio proveedor. QuotaGlance no controla esas prácticas.
+      </p>
+      <p>Si usas el traspaso opcional al atajo de Claude, la app Atajos de Apple recibe el nombre del atajo, la entrada fija y las URL de callback descritas arriba. Cualquier solicitud posterior de Ask Claude y las demás acciones que hayas puesto en ese atajo las gestionan esas apps y servicios según su propia configuración, políticas y términos. Los ajustes y el registro adicionales del traspaso no se añaden a la captura del widget ni a la del Apple Watch de QuotaGlance.</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">Políticas y términos de OpenAI</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Políticas y términos de Anthropic</a></li>
+      </ul>
+      <p>
+        Las compras y las restauraciones usan los servicios de StoreKit y del App Store de Apple. Apple procesa el pago, la cuenta, la compra, el reembolso y la información relacionada del App Store según las políticas de Apple. QuotaGlance no recibe tus datos de tarjetas de pago.
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">Términos de Apple Media Services</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Store y privacidad</a></li>
+      </ul>
+
+      <h2>Conservación y eliminación</h2>
+      <p>
+        QuotaGlance conserva la información local de la cuenta y las últimas capturas correctas hasta que son reemplazadas, se elimina la cuenta, se borran los datos correspondientes de la app o se desinstala la app, sujeto al comportamiento de la plataforma descrito más abajo. También conserva las muestras locales del historial de uso y los ajustes de traspaso de ventana de uso descritos más abajo. Estos registros tienen su propio comportamiento de limpieza. Eliminar una cuenta limpia su historial, su registro de traspaso y el nombre del atajo guardado después de que la app complete la operación de eliminación; no revoca la autorización en el lado del proveedor ni detiene un atajo que ya se esté ejecutando.
+      </p>
+      <p>
+        Cuando eliminas una cuenta actual en QuotaGlance, la app borra la credencial de OAuth de esa cuenta (de ámbito por cuenta) del llavero del iPhone o del iPad, retira la cuenta del registro local y de la captura actual del App Group de iPhone/iPad, actualiza las selecciones y publica una nueva captura sin credenciales para los widgets y el Apple Watch. La entrega por WatchConnectivity y WidgetKit la programa Apple, por lo que la información de cuenta previamente almacenada puede seguir visible en el Watch o en un widget hasta que se entregue la captura o la línea de tiempo actualizada. Eliminar una cuenta de QuotaGlance no revoca por sí mismo la autorización en el proveedor; usa los controles de cuenta del proveedor si también quieres revocar allí el acceso.
+      </p>
+      <p>
+        La app contiene una ruta de migración para credenciales creadas por un formato de almacenamiento anterior, solo por proveedor. Esa migración conserva intencionadamente el elemento antiguo del llavero después de copiarlo al almacenamiento por cuenta. La ruta actual de eliminación de cuentas borra el elemento por cuenta pero no apunta a un elemento heredado conservado. Quienes usen una versión que realizó esta migración deben saber que el elemento antiguo puede quedar en el llavero.
+      </p>
+      <p>
+        Desinstalar la app de iPhone o iPad normalmente retira sus preferencias del contenedor de la app y del App Group, mientras que desinstalar la app del Watch normalmente retira su caché local del Watch. Los elementos del llavero los gestiona por separado el sistema operativo y pueden sobrevivir al borrado de la app y a una reinstalación posterior. El ajuste <code>ThisDeviceOnly</code> impide que estos elementos migren a otro dispositivo mediante una copia de seguridad; no garantiza su eliminación al desinstalar. Por esta razón, cuando sea posible, elimina primero las cuentas conectadas en QuotaGlance antes de desinstalar y usa los controles del proveedor para revocar la autorización si es necesario.
+      </p>
+
+      <h2>Seguridad</h2>
+      <p>
+        QuotaGlance se apoya en las protecciones de Keychain, contenedor de la app, App Group y WatchConnectivity de Apple. Las solicitudes de red al proveedor usan HTTPS; el flujo de OAuth usa un callback de loopback en localhost en el mismo dispositivo. Ningún método de almacenamiento o transmisión puede garantizarse como completamente seguro, y la seguridad de las cuentas de terceros sigue dependiendo del proveedor y de tus propias prácticas de cuenta.
+      </p>
+
+      <h2>Cambios en esta política</h2>
+      <p>
+        Esta política puede actualizarse cuando cambien la implementación de QuotaGlance, los proveedores compatibles, los productos de StoreKit o las obligaciones legales. La fecha de entrada en vigor de arriba debería actualizarse cuando se publique una política revisada.
+      </p>
+
+      <h2>Contacto</h2>
+      <p>
+        Para preguntas o solicitudes sobre privacidad, contacta a
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Los informes de errores y las solicitudes de funciones también pueden enviarse a través del
+        <a href="https://github.com/songlabs/QuotaGlance/issues">rastreador público de incidencias de GitHub</a>.
+      </p>
+      <p>
+        Esta política se basa en la implementación del repositorio en su fecha de entrada en vigor. Se recomienda una revisión legal cuando sea necesaria para la jurisdicción y la distribución del editor.
+      </p>
+</section>
+
+<hr>
+
+<section id="de">
+      <p class="updated">Datum des Inkrafttretens: 7. November 2026</p>
+
+      <div class="summary">
+        <p>
+          QuotaGlance ist eine Local-first-Anwendung zur Anzeige von Kontingent-Informationen, die von Diensten zurückgegeben werden, die eine Person zu verbinden wählt. Diese Richtlinie erläutert die Daten, die die aktuelle Umsetzung für iPhone, iPad, WidgetKit, Apple Watch und Komplikationen verarbeitet.
+        </p>
+      </div>
+
+      <h2>Unabhängiges Produkt</h2>
+      <p>
+        QuotaGlance ist eine unabhängige Anwendung. Sie steht in keiner Verbindung zu OpenAI oder Anthropic und wird von diesen weder befürwortet noch gesponsert.
+      </p>
+      <p>
+        Die Namen OpenAI, ChatGPT, Codex, Anthropic, Claude und Claude Code werden nur verwendet, um Drittanbieterdienste zu bezeichnen, die eine Person verbinden kann. QuotaGlance behauptet nicht, dass einer der Anbieter die OAuth-Implementierung, die Nutzung von Anbieterdaten oder die Distribution über den App Store genehmigt hätte.
+      </p>
+
+      <h2>Von QuotaGlance verarbeitete Daten</h2>
+
+      <h3>Zugangsdaten des Anbieters</h3>
+      <p>
+        Wenn Sie ein Konto verbinden, verarbeitet QuotaGlance ein OAuth-Zugriffstoken, ein Aktualisierungstoken, das Ablaufdatum des Tokens, die erteilten Scopes und, sofern vom Anbieter geliefert, eine Anbieter-Kontokennung. Die aktuelle App speichert diese Zugangsdaten im Schlüsselbund des iPhone oder iPad als Eintrag für ein generisches Passwort mit der Zugriffsstufe <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>. Damit ist der Eintrag verfügbar, nachdem das Gerät erstmals entsperrt wurde, und er ist als gerätespezifisch markiert statt über ein Backup auf ein anderes Gerät übertragbar.
+      </p>
+      <p>
+        QuotaGlance verwendet die Zugangsdaten direkt vom iPhone oder iPad, wenn es mit den Autorisierungs-, Token- und Nutzungsdiensten des gewählten Anbieters kommuniziert. QuotaGlance sendet Anbieter-Zugangsdaten nicht an einen eigenen QuotaGlance-Server.
+      </p>
+      <p>
+        Anbieter-Zugangsdaten werden in keinen der QuotaGlance App Group geschrieben, nicht in WidgetKit-Zeitleisten aufgenommen, nicht über WatchConnectivity gesendet, nicht im Snapshot-Cache der Apple Watch gespeichert und weder der Watch-App noch Komplikationen offengelegt.
+      </p>
+
+      <h3>Konto- und Anzeigeinformationen</h3>
+      <p>
+        Die iPhone- oder iPad-App verwahrt ihr Kontoregister und ihre Einstellungen in den lokalen App-Einstellungen. Je nachdem, was der Anbieter zurückgibt und was Sie eingeben, kann das umfassen:
+      </p>
+      <ul>
+        <li>eine lokal erzeugte Kontokennung und die Kontoreihenfolge;</li>
+        <li>den Namen des Anbieters;</li>
+        <li>eine vom Anbieter gelieferte Identitätsbezeichnung, ein Name oder eine E-Mail-Adresse sein; und</li>
+        <li>einen optionalen eigenen Anzeigenamen.</li>
+      </ul>
+      <p>
+        QuotaGlance nutzt diese Informationen, um gespeicherte Konten zu unterscheiden und Anzeige-Metadaten für Dashboard, Widgets, Watch-App und Komplikationen zu erzeugen. Der gemeinsame Snapshot enthält einen Anzeigenamen, nicht die OAuth-Zugangsdaten. Wenn die Anbieter-Identität eine E-Mail-Adresse ist und kein eigener Name gesetzt ist, entfernt die aktuelle Logik für Anzeigenamen die Domain, bevor dieser Name in einem gemeinsamen Snapshot veröffentlicht wird.
+      </p>
+
+      <h3>Nutzungs- und Aktualisierungsinformationen</h3>
+      <p>QuotaGlance verarbeitet die vom verbundenen Anbieter zurückgegebenen Nutzungsfenster. Lokale Snapshots können enthalten:</p>
+      <ul>
+        <li>den Anbieter und die lokal erzeugte Kontokennung;</li>
+        <li>Nutzungs- oder Restkontingent-Prozentsätze für die verfügbaren 5-Stunden-/Sitzungs- und Wochenfenster;</li>
+        <li>einen vom Anbieter gelieferten Reset-Zeitpunkt, sofern vorhanden; und</li>
+        <li>den Zeitpunkt der letzten erfolgreichen Aktualisierung.</li>
+      </ul>
+      <p>
+        Ein fehlendes Nutzungsfenster oder Reset-Datum bleibt nicht verfügbar. QuotaGlance erzeugt kein Reset-Datum, wenn der Anbieter keines liefert.
+      </p>
+
+      <h3>Lokaler Nutzungsverlauf</h3>
+      <p>Die App speichert erfolgreiche Nutzungs-Stichproben in den lokalen App-Einstellungen, um die jüngere Nutzung anzuzeigen und ihr Tempo abzuschätzen. Eine Stichprobe enthält den Anbieter, eine lokale Kontokennung, die verfügbaren Sitzungs- und Wochenfenster mit Reset-Zeiten sowie deren Aktualisierungszeit. Der Verlauf speichert keine OAuth-Zugangsdaten oder Identitätsbezeichnungen von Konten und ist keine von QuotaGlance betriebene ferne Verlaufsdatenbank.</p>
+
+      <p>Bei jeder neuen verarbeiteten Stichprobe entfernt die App gespeicherte Stichproben, deren Aktualisierungszeit mehr als sieben Tage zurückliegt, und behält insgesamt höchstens 2.000 Stichproben. Dies ist eine Bereinigung während der Stichprobenverarbeitung, kein zeitgesteuerter Hintergrundlöschdienst; ältere Stichproben können bleiben, wenn keine neue verarbeitet wird. Der Ablauf zum Entfernen eines Kontos löscht den Verlauf dieses Kontos. Eine erfolgreiche erneute Verbindung löscht den Verlauf dieses Kontos ebenfalls, wenn die App nicht feststellen kann, dass dasselbe Anbieterkonto vorliegt. Das kann vorkommen, wenn sich die Anbieter-Kontokennung ändert oder nicht verfügbar ist.</p>
+
+      <h3>Einstellungen und Zugriffsinformationen</h3>
+      <p>
+        Lokale App-Einstellungen können die gewählte Sprache, das automatische Aktualisierungsintervall, den bzw. die gewählten Anbieter oder Konten, das Anzeigelimit für Widget/Watch und die Kontenauswahl für Apple Watch enthalten.
+      </p>
+      <p>
+        Der gemeinsame Snapshot enthält außerdem die aktuelle Zugriffsstufe Free, Trial oder Lifetime Pro und bei einem aktiven Trial dessen Ablaufdatum. Damit können Widgets und Watch-Flächen den korrekten Funktionsumfang anwenden, ohne StoreKit-Zahlungsdaten zu erhalten.
+      </p>
+      <p>
+        QuotaGlance speichert zudem einen einzelnen höchsten beobachteten Zeitstempel in einem separaten, nur auf diesem Gerät gültigen Schlüsselbundeintrag, sobald eine verifizierte Trial-Transaktion vorliegt. Dieser Zeitstempel dient nur dazu, eine Zurückdrehung der Geräteuhr beim siebentägigen Trial zu erschweren. Er enthält keine Zahlungskartendaten und erstellt oder startet kein Trial.
+      </p>
+
+      <h3>Verknüpfungen für Nutzungsfenster und Übergabedatensätze</h3>
+      <p>Für die optionale Aktion zum Start eines Nutzungsfensters speichert QuotaGlance in den lokalen App-Einstellungen einen Verknüpfungsnamen je lokalem Konto, einen Übergabedatensatz und die letzte Startzeit. Der Datensatz enthält eine zufällige Versuchskennung, die lokale Kontokennung, den Anbieter, die Startzeit, die vorherige Reset-Zeit sofern verfügbar, den Status und ob ein Callback eingegangen ist.</p>
+
+      <p>Wenn Sie die konfigurierte Claude-Verknüpfung ausführen lassen, übergibt QuotaGlance deren Namen, die feste Eingabe „Hi“ und Rückgabe-URLs mit der zufälligen Versuchskennung und der Ergebnis-Kategorie an die App Kurzbefehle von Apple. Ihre konfigurierte Verknüpfung bestimmt die weiteren Aktionen und das von Ask Claude verwendete Konto. QuotaGlance kann nicht jede Aktion in einer angepassten Verknüpfung prüfen. Es übergibt dabei keine OAuth-Zugangsdaten an Kurzbefehle und sendet als Teil dieser Übergabe auch keine Inferenzanfrage direkt. Bei Codex öffnet diese Funktion die offizielle Codex-Seite; die Nachricht senden Sie, nicht QuotaGlance.</p>
+
+      <p>Ein Callback kann die Ausgabe der Verknüpfung oder Fehlertext enthalten. QuotaGlance bewahrt diese Inhalte im Übergabedatensatz nicht auf und zeigt sie nicht an. Es prüft Versuchskennung und Ergebnis-Kategorie und nutzt dann die übliche Aktualisierung der Anbieter-Nutzung, um ein neues Nutzungsfenster zu prüfen. Das Öffnen einer App oder ein empfangener Callback belegt nicht, dass eine Nachricht gesendet wurde.</p>
+
+      <p>Das Löschen des Übergabedatensatzes löscht nicht den gespeicherten Verknüpfungsnamen oder die letzte Startzeit, stoppt keine bereits laufende Verknüpfung und macht keine Anbieter-Nutzung rückgängig. Ein Abbruch oder Fehler kann einen ungeprüften Datensatz hinterlassen, damit nicht versehentlich ein weiterer Versuch gestartet wird. Die erneute Verbindung zu demselben identifizierten Anbieterkonto behält diesen Datensatz bei. Das Entfernen eines Kontos oder eine erfolgreiche erneute Verbindung, die als anderes oder nicht identifiziertes Anbieterkonto behandelt wird, löscht den Übergabedatensatz und den Verknüpfungsnamen des Kontos. Die app-weite letzte Startzeit bleibt zum Schutz vor Mehrfachstarts erhalten. Backup und Entfernung lokaler App-Einstellungen hängen zudem von den Einstellungen und dem Verhalten des Betriebssystems ab.</p>
+
+      <h2>Wo lokale Daten gespeichert und geteilt werden</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Ort oder Übertragung</th><th>Aktueller Datenumfang</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Schlüsselbund des iPhone oder iPad</td><td>OAuth-Zugangsdaten des Anbieters; separater Zeitstempel zum Uhrschutz des Trial</td></tr>
+            <tr><td>App-Einstellungen auf iPhone oder iPad</td><td>Kontoregister und Metadaten zu Identität/eigenem Namen; Sprach- und Aktualisierungseinstellungen</td></tr>
+            <tr><td>iPhone/iPad App Group</td><td><code>SnapshotEnvelope</code> ohne Zugangsdaten, Widget-Auswahl, Anzeigelimit und Watch-Kontenauswahl</td></tr>
+            <tr><td>WatchConnectivity</td><td>Kodierter <code>SnapshotEnvelope</code> ohne Zugangsdaten sowie Nachrichten zur Aktualisierungsanfrage/-ergebnis</td></tr>
+            <tr><td>Apple Watch App Group-Cache</td><td><code>SnapshotEnvelope</code> ohne Zugangsdaten, genutzt von Watch-App und Komplikationen</td></tr>
+            <tr><td>WidgetKit und Komplikationen</td><td>Darstellung eines lokal gespeicherten Snapshots; sie führen weder Anbieter-OAuth noch Anfragen zur Nutzung beim Anbieter aus</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Der gemeinsame <code>SnapshotEnvelope</code> enthält Kontingentfenster, Reset- und Aktualisierungsdaten, Anzeigemetadaten des Kontos, lokal erzeugte Kontokennungen, die Watch-Auswahl, das Anzeigelimit, die Zugriffsstufe und das Ablaufdatum eines aktiven Trial. Er enthält keine Zugriffstoken, keine Aktualisierungstoken, keine aus den Zugangsdaten stammenden Anbieter-Kontokennungen, keine erteilten OAuth-Scopes und keine Token-Ablaufdaten.
+      </p>
+
+      <h2>QuotaGlance-Server, Analytik, Werbung und Tracking</h2>
+      <p>
+        Die aktuelle QuotaGlance-Umsetzung betreibt kein eigenes QuotaGlance-Backend. Sie enthält keine Werbe-, Analyse- oder Tracking-SDKs und führt keine ferne Nutzungsverlaufs-Datenbank.
+      </p>
+      <p>
+        Die Datenschutzmanifeste der App, des iPhone/iPad-Widgets, der Watch-App und der Watch-Komplikation erklären Tracking für deaktiviert und enthalten keine Typen gesammelter Daten. Sie erklären den Zugriff auf UserDefaults für die App-Funktionalität. Diese Aussagen betreffen den aktuellen QuotaGlance-Code und beschreiben oder steuern nicht die eigenständigen Praktiken von OpenAI, Anthropic oder Apple.
+      </p>
+
+      <h2>Drittanbieterdienste</h2>
+      <p>
+        Sie entscheiden, ob Sie ein OpenAI/ChatGPT/Codex-Konto oder ein Anthropic/Claude-Konto verbinden. Der Anbieter erhält die für die Autorisierung der Verbindung, die Erneuerung der Zugangsdaten und die Rückgabe von Kontingentdaten nötigen OAuth- und Nutzungsanfragen. Diese Anfragen und die Behandlung Ihrer Konto- und Netzwerkinformationen durch den Anbieter unterliegen den Richtlinien und Bedingungen des jeweiligen Anbieters. QuotaGlance kontrolliert diese Praktiken nicht.
+      </p>
+      <p>Wenn Sie die optionale Übergabe an die Claude-Verknüpfung nutzen, erhält Apples App Kurzbefehle den Verknüpfungsnamen, die feste Eingabe und die oben beschriebenen Callback-URLs. Jede weitere Ask-Claude-Anfrage und die sonstigen Aktionen, die Sie in diese Verknüpfung gelegt haben, werden von diesen Apps und Diensten nach deren eigenen Einstellungen, Richtlinien und Bedingungen verarbeitet. Die zusätzlichen Einstellungen und der Datensatz der Übergabe werden nicht in die Widget- oder Apple-Watch-Snapshots von QuotaGlance aufgenommen.</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">Richtlinien und Bedingungen von OpenAI</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Richtlinien und Bedingungen von Anthropic</a></li>
+      </ul>
+      <p>
+        Käufe und Wiederherstellungen nutzen Apples StoreKit- und App-Store-Dienste. Apple verarbeitet Zahlung, Konto, Kauf, Erstattung und zugehörige App-Store-Informationen nach den Richtlinien von Apple. QuotaGlance erhält Ihre Zahlungskartendaten nicht.
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">Apple Media Services-Bedingungen</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Store und Privatsphäre</a></li>
+      </ul>
+
+      <h2>Aufbewahrung und Löschung</h2>
+      <p>
+        QuotaGlance behält lokale Kontoinformationen und die letzten erfolgreichen Snapshots, bis sie ersetzt werden, das Konto entfernt wird, die betreffenden App-Daten gelöscht werden oder die App deinstalliert wird, vorbehaltlich des weiter unten beschriebenen Plattformverhaltens. Ebenso behält es lokale Nutzungsverlaufs-Stichproben und die unten beschriebenen Einstellungen zur Übergabe von Nutzungsfenstern. Diese Datensätze habenein je eigenes Bereinigungsverhalten. Das Entfernen eines Kontos löscht dessen Verlauf, Übergabedatensatz und gespeicherten Verknüpfungsnamen, nachdem die App den Vorgang abgeschlossen hat; es widerruft keine Autorisierung auf Anbieterseite und stoppt keine bereits laufende Verknüpfung.
+      </p>
+      <p>
+        Wenn Sie in QuotaGlance ein aktuelles Konto entfernen, löscht die App die kontobezogenen OAuth-Zugangsdaten dieses Kontos aus dem Schlüsselbund des iPhone oder iPad, entfernt das Konto aus dem lokalen Register und dem aktuellen iPhone/iPad App Group-Snapshot, aktualisiert die Auswahlen und veröffentlicht einen neuen Snapshot ohne Zugangsdaten für Widgets und Apple Watch. Die Auslieferung über WatchConnectivity und WidgetKit plant Apple, daher können zuvor zwischengespeicherte Kontoinformationen auf einer Watch oder in einem Widget sichtbar bleiben, bis der aktualisierte Snapshot oder die aktualisierte Zeitleiste zugestellt wird. Das Entfernen eines Kontos aus QuotaGlance widerruft für sich genommen nicht die Autorisierung beim Anbieter; nutzen Sie die Kontoeinstellungen des Anbieters, wenn Sie dort ebenfalls den Zugriff widerrufen möchten.
+      </p>
+      <p>
+        Die App enthält einen Migrationspfad für Zugangsdaten aus einem älteren, nur anbieterbezogenen Speicherformat. Diese Migration behält den älteren Schlüsselbundeintrag nach dem Kopieren in den kontobezogenen Speicher bewusst. Der aktuelle Pfad zum Entfernen eines Kontos löscht den kontobezogenen Eintrag, zielt aber nicht auf einen behaltenen Alt-Eintrag. Personen, die eine Build mit dieser Migration genutzt haben, sollten wissen, dass der ältere Eintrag im Schlüsselbund verbleiben kann.
+      </p>
+      <p>
+        Die Deinstallation der iPhone- oder iPad-App entfernt normalerweise deren App-Container- und App Group-Einstellungen, während die Deinstallation der Watch-App normalerweise deren Watch-lokalen Cache entfernt. Schlüsselbundeinträge werden vom Betriebssystem separat verwaltet und können das Löschen der App und eine spätere Neuinstallation überdauern. Die Einstellung <code>ThisDeviceOnly</code> verhindert, dass diese Einträge über ein Backup auf ein anderes Gerät gelangen; sie garantiert keine Entfernung bei der Deinstallation. Entfernen Sie deshalb verbundene Konten nach Möglichkeit zuerst in QuotaGlance, bevor Sie deinstallieren, und widerrufen Sie die Autorisierung bei Bedarf über die Kontrollelemente des Anbieters.
+      </p>
+
+      <h2>Sicherheit</h2>
+      <p>
+        QuotaGlance stützt sich auf die Schutzmechanismen von Apple: Schlüsselbund, App-Container, App Group und WatchConnectivity. Netzwerkanfragen an Anbieter nutzen HTTPS; der OAuth-Ablauf verwendet einen Localhost-Loopback-Callback auf demselben Gerät. Kein Speicher- oder Übertragungsverfahren kann als vollständig sicher garantiert werden, und die Sicherheit von Drittanbieterkonten bleibt beim Anbieter und bei Ihren eigenen Praktiken im Umgang mit Konten.
+      </p>
+
+      <h2>Änderungen dieser Richtlinie</h2>
+      <p>
+        Diese Richtlinie kann aktualisiert werden, wenn sich die Umsetzung von QuotaGlance, die unterstützten Anbieter, die StoreKit-Produkte oder die rechtlichen Pflichten ändern. Das Datum des Inkrafttretens oben sollte bei Veröffentlichung einer geänderten Richtlinie aktualisiert werden.
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        Bei Fragen oder Anfragen zum Datenschutz wenden Sie sich an
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Fehlermeldungen und Funktionswünsche können auch über das öffentliche
+        <a href="https://github.com/songlabs/QuotaGlance/issues">GitHub-Issue-Tracker</a> eingereicht werden.
+      </p>
+      <p>
+        Diese Richtlinie basiert auf der Implementierung im Repository zum Zeitpunkt ihres Inkrafttretens. Eine rechtliche Prüfung wird empfohlen, wenn sie für die Jurisdiktion und den Vertrieb des Herausgebers erforderlich ist.
+      </p>
+</section>
+
+<hr>
+
+<section id="fr">
+      <p class="updated">Date d’entrée en vigueur : 7 novembre 2026</p>
+
+      <div class="summary">
+        <p>
+          QuotaGlance est une application locale en priorité, destinée à afficher les informations de quota d’utilisation renvoyées par les services qu’une personne choisit de connecter. La présente politique explique les données traitées par l’implémentation actuelle pour iPhone, iPad, WidgetKit, Apple Watch et composlications.
+        </p>
+      </div>
+
+      <h2>Produit indépendant</h2>
+      <p>
+        QuotaGlance est une application indépendante. Elle n’est affiliée à OpenAI ni à Anthropic, et n’est ni approuvée ni sponsorisée par elles.
+      </p>
+      <p>
+        Les noms OpenAI, ChatGPT, Codex, Anthropic, Claude et Claude Code ne servent qu’à désigner des services tiers qu’une personne peut choisir de connecter. QuotaGlance ne prétend pas que l’un de ces fournisseurs ait approuvé son implémentation OAuth, son utilisation des données du fournisseur ou sa distribution via l’App Store.
+      </p>
+
+      <h2>Données traitées par QuotaGlance</h2>
+
+      <h3>Identifiants du fournisseur</h3>
+      <p>
+        Lorsque vous connectez un compte, QuotaGlance manipule un jeton d’accès OAuth, un jeton de rafraîchissement, la date d’expiration du jeton, les domaines d’autorisation accordés et, quand le fournisseur les fournit, un identifiant de compte côté fournisseur. L’application actuelle conserve cet identifiant dans le trousseau d’accessoires de l’iPhone ou de l’iPad comme élément de mot de passe générique, avec l’accessibilité <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>. L’élément est ainsi disponible une fois l’appareil déverrouillé pour la première fois et marqué comme propre à cet appareil, plutôt que migrable vers un autre appareil via une sauvegarde.
+      </p>
+      <p>
+        QuotaGlance utilise cet identifiant directement depuis l’iPhone ou l’iPad lorsqu’il communique avec les services d’autorisation, de jeton et d’utilisation du fournisseur choisi. QuotaGlance n’envoie pas les identifiants du fournisseur à un serveur appartenant à QuotaGlance.
+      </p>
+      <p>
+        Les identifiants du fournisseur ne sont écrits dans aucun des App Group de QuotaGlance, ne figurent pas dans les chronologies WidgetKit, ne sont pas transmis par WatchConnectivity, ne sont pas stockés dans le cache d’instantanés de l’Apple Watch et ne sont pas exposés à l’application Watch ni aux composlications.
+      </p>
+
+      <h3>Compte et informations d’affichage</h3>
+      <p>
+        L’application iPhone ou iPad conserve son registre des comptes et ses réglages dans les préférences locales de l’application. Selon ce que le fournisseur renvoie et ce que vous saisissez, cela peut comprendre :
+      </p>
+      <ul>
+        <li>un identifiant de compte généré localement et l’ordre des comptes ;</li>
+        <li>le nom du fournisseur ;</li>
+        <li>une étiquette d’identité fournie par le fournisseur, qui peut être un nom ou une adresse e-mail ; et</li>
+        <li>un nom d’affichage personnalisé facultatif.</li>
+      </ul>
+      <p>
+        QuotaGlance utilise ces informations pour distinguer les comptes enregistrés et produire les métadonnées d’affichage du tableau de bord, des widgets, de l’application Watch et des composlications. L’instantané partagé contient un nom d’affichage et non l’identifiant OAuth. Lorsque l’identité du fournisseur est une adresse e-mail et qu’aucun nom personnalisé n’est défini, la logique actuelle du nom d’affichage retire le domaine avant de publier ce nom dans un instantané partagé.
+      </p>
+
+      <h3>Informations d’utilisation et d’actualisation</h3>
+      <p>QuotaGlance traite les fenêtres d’utilisation renvoyées par le fournisseur connecté. Les instantanés locaux peuvent contenir :</p>
+      <ul>
+        <li>le fournisseur et l’identifiant de compte généré localement ;</li>
+        <li>les pourcentages d’utilisation ou de quota restant pour les fenêtres disponibles de 5 heures/session et hebdomadaire ;</li>
+        <li>une date de réinitialisation fournie par le fournisseur, le cas échéant ; et</li>
+        <li>l’heure de la dernière actualisation réussie.</li>
+      </ul>
+      <p>
+        Une fenêtre d’utilisation ou une date de réinitialisation absente reste indisponible. QuotaGlance ne crée pas de date de réinitialisation lorsque le fournisseur n’en fournit pas.
+      </p>
+
+      <h3>Historique local d’utilisation</h3>
+      <p>L’application conserve des échantillons d’actualisations d’utilisation réussies dans les préférences locales de l’application afin d’afficher l’utilisation récente et d’estimer son rythme. Un échantillon contient le fournisseur, un identifiant de compte local, les fenêtres d’utilisation de session et hebdomadaire disponibles avec leurs dates de réinitialisation, et leur heure de mise à jour. L’historique ne stocke ni identifiants OAuth ni étiquettes d’identité de compte, et n’est pas une base d’historique distante gérée par QuotaGlance.</p>
+
+      <p>Lorsqu’un nouvel échantillon est traité, l’application supprime les échantillons enregistrés dont l’heure de mise à jour date de plus de sept jours et n’en conserve pas plus de 2 000 au total. Il s’agit d’un nettoyage lors du traitement des échantillons, et non d’un service de suppression planifiée en arrière-plan ; des échantillons plus anciens peuvent rester si aucun nouvel échantillon n’est traité. L’opération de suppression du compte efface l’historique de ce compte. Une reconnexion réussie efface également l’historique du compte lorsque l’application ne peut pas établir qu’il s’agit du même compte fournisseur. Cela peut arriver quand l’identifiant de compte du fournisseur change ou n’est pas disponible.</p>
+
+      <h3>Préférences et informations d’accès</h3>
+      <p>
+        Les préférences locales de l’application peuvent comprendre la langue choisie, l’intervalle d’actualisation automatique, le fournisseur ou les comptes sélectionnés, la limite d’affichage du widget/de la Watch et la sélection de compte pour Apple Watch.
+      </p>
+      <p>
+        L’instantané partagé contient aussi le niveau d’accès actuel, Free, Trial ou Lifetime Pro et, pour un Trial actif, sa date d’expiration. Cela permet aux widgets et aux surfaces de la Watch d’appliquer le bon accès aux fonctions sans recevoir les éléments de paiement StoreKit.
+      </p>
+      <p>
+        QuotaGlance conserve également un unique horodatage maximal observé dans un élément séparé du trousseau, propre à l’appareil, dès qu’une transaction Trial vérifiée existe. Cet horodatage sert uniquement à réduire les risques de recul de l’horloge de l’appareil pour le Trial de sept jours. Il ne contient pas de données de carte bancaire et ne crée ni ne relance de Trial.
+      </p>
+
+      <h3>Raccourcis de fenêtre d’utilisation et enregistrements de relais</h3>
+      <p>Pour l’opération facultative de démarrage de fenêtre d’utilisation, QuotaGlance conserve dans les préférences locales un nom de raccourci par compte local, un enregistrement de relais et la dernière heure de lancement. L’enregistrement comprend un identifiant d’essai aléatoire, l’identifiant du compte local, le fournisseur, l’heure de démarrage, l’heure de réinitialisation précédente le cas échéant, l’état et l’indication qu’un callback a été reçu.</p>
+
+      <p>Lorsque vous choisissez d’exécuter le raccourci Claude configuré, QuotaGlance transmet son nom, la saisie fixe « Hi » et des URL de retour contenant l’identifiant d’essai aléatoire et la catégorie de résultat à l’app Raccourcis d’Apple. Votre raccourci configuré détermine les actions suivantes et le compte utilisé par Ask Claude. QuotaGlance ne peut pas vérifier chacune des actions d’un raccourci personnalisé. Il ne transmet pas les identifiants OAuth du fournisseur à Raccourcis et n’envoie pas directement de requête d’inférence dans le cadre de ce relais. Dans le cas de Codex, cette fonction ouvre la page officielle de Codex ; le message est envoyé par vous, pas par QuotaGlance.</p>
+
+      <p>Un callback peut véhiculer la sortie du raccourci ou un texte d’erreur. QuotaGlance ne conserve ni n’affiche ces contenus dans l’enregistrement de relais. Il vérifie l’identifiant d’essai et la catégorie de résultat, puis utilise son actualisation habituelle de l’utilisation du fournisseur pour rechercher une nouvelle fenêtre d’utilisation. Ouvrir une application ou recevoir un callback ne prouve pas qu’un message a été envoyé.</p>
+
+      <p>Effacer l’enregistrement de relais n’efface pas le nom de raccourci enregistré ni la dernière heure de lancement, n’arrête pas un raccourci déjà en cours et ne revient pas sur l’utilisation du fournisseur. Une annulation ou une erreur peut laisser un enregistrement non vérifié afin qu’un autre essai ne soit pas lancé par inadvertance. Se reconnecter au même compte fournisseur identifié conserve cet enregistrement. La suppression du compte, ou une reconnexion réussie traitée comme un compte fournisseur différent ou non identifié, efface l’enregistrement de relais et le nom de raccourci du compte. L’heure de lancement à l’échelle de l’application reste pour prévenir les lancements en double. La sauvegarde et la suppression des préférences locales dépendent aussi des réglages et du comportement du système d’exploitation.</p>
+
+      <h2>Où les données locales sont stockées et partagées</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Emplacement ou transfert</th><th>Périmètre actuel de données</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Trousseau d’accessoires de l’iPhone ou de l’iPad</td><td>Identifiants OAuth du fournisseur ; horodatage séparé de protection de l’horloge du Trial</td></tr>
+            <tr><td>Préférences de l’app sur iPhone ou iPad</td><td>Registre des comptes et métadonnées d’identité/nom personnalisé ; réglages de langue et d’actualisation</td></tr>
+            <tr><td>App Group iPhone/iPad</td><td><code>SnapshotEnvelope</code> sans identifiants, sélection du widget, limite d’affichage et sélection de compte Watch</td></tr>
+            <tr><td>WatchConnectivity</td><td><code>SnapshotEnvelope</code> encodé sans identifiants et messages de demande/résultat d’actualisation</td></tr>
+            <tr><td>Cache App Group de l’Apple Watch</td><td><code>SnapshotEnvelope</code> sans identifiants, utilisé par l’app Watch et les composlications</td></tr>
+            <tr><td>WidgetKit et composlications</td><td>Présentation d’un instantané mis en cache localement ; elles n’effectuent ni OAuth du fournisseur ni requêtes d’utilisation au fournisseur</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Le <code>SnapshotEnvelope</code> partagé comprend les fenêtres de quota, les dates de réinitialisation et de mise à jour, les métadonnées d’affichage du compte, les identifiants de compte générés localement, la sélection Watch, la limite d’affichage, le niveau d’accès et la date d’expiration d’un Trial actif. Il ne comprend pas les jetons d’accès, les jetons de rafraîchissement, les identifiants de compte fournisseur issus de l’identifiant, les domaines OAuth accordés ni les dates d’expiration des jetons.
+      </p>
+
+      <h2>Serveurs de QuotaGlance, analytique, publicité et suivi</h2>
+      <p>
+        L’implémentation actuelle de QuotaGlance n’exploite aucun backend lui appartenant. Elle n’inclut aucun SDK de publicité, d’analytique ou de suivi, et n’entretient pas de base d’historique d’utilisation à distance.
+      </p>
+      <p>
+        Les manifestes de confidentialité de l’application, du widget iPhone/iPad, de l’application Watch et de la composlication Watch déclarent le suivi désactivé et ne contiennent aucun type de donnée collectée. Ils déclarent l’accès à UserDefaults pour le fonctionnement de l’application. Ces déclarations concernent le code actuel de QuotaGlance et ne décrivent ni ne contrôlent les pratiques distinctes d’OpenAI, d’Anthropic ou d’Apple.
+      </p>
+
+      <h2>Services tiers</h2>
+      <p>
+        Vous choisissez de connecter un compte OpenAI/ChatGPT/Codex ou un compte Anthropic/Claude. Le fournisseur reçoit les requêtes OAuth et d’utilisation nécessaires pour autoriser la connexion, rafraîchir les identifiants et renvoyer les données de quota. Ces requêtes et le traitement de votre compte et de vos informations réseau par le fournisseur sont régis par les politiques et les conditions du fournisseur lui-même. QuotaGlance ne contrôle pas ces pratiques.
+      </p>
+      <p>Si vous utilisez le relais facultatif vers le raccourci Claude, l’app Raccourcis d’Apple reçoit le nom du raccourci, la saisie fixe et les URL de callback décrites ci-dessus. Toute demande Ask Claude ultérieure et les autres actions que vous avez placées dans ce raccourci sont traitées par ces applications et services selon leurs propres réglages, politiques et conditions. Les réglages et l’enregistrement supplémentaires du relais ne sont pas ajoutés à l’instantané du widget ou de l’Apple Watch de QuotaGlance.</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">Politiques et conditions d’OpenAI</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Politiques et conditions d’Anthropic</a></li>
+      </ul>
+      <p>
+        Les achats et les restaurations utilisent les services StoreKit et App Store d’Apple. Apple traite le paiement, le compte, l’achat, le remboursement et les informations App Store associées selon ses propres politiques. QuotaGlance ne reçoit pas vos données de carte bancaire.
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">Conditions Apple Media Services</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Store et confidentialité</a></li>
+      </ul>
+
+      <h2>Conservation et suppression</h2>
+      <p>
+        QuotaGlance conserve les informations locales de compte et les derniers instantanés réussis jusqu’à ce qu’ils soient remplacés, que le compte soit supprimé, que les données concernées de l’application soient effacées ou que l’application soit désinstallée, sous réserve du comportement de la plateforme décrit plus bas. Elle conserve aussi les échantillons locaux de l’historique d’utilisation et les réglages de relais de fenêtre d’utilisation décrits plus bas. Ces enregistrements ont leur propre comportement de nettoyage. Supprimer un compte efface son historique, son enregistrement de relais et son nom de raccourci enregistré une fois que l’application a terminé l’opération de suppression ; cela ne révoque pas l’autorisation côté fournisseur et n’arrête pas un raccourci déjà en cours.
+      </p>
+      <p>
+        Lorsque vous supprimez un compte actuel dans QuotaGlance, l’application supprime l’identifiant OAuth propre à ce compte dans le trousseau de l’iPhone ou de l’iPad, retire le compte du registre local et de l’instantané actuel de l’App Group iPhone/iPad, met à jour les sélections et publie un nouvel instantané sans identifiants pour les widgets et l’Apple Watch. La distribution par WatchConnectivity et WidgetKit est planifiée par Apple, aussi des informations de compte préalablement mises en cache peuvent rester visibles sur une Watch ou un widget jusqu’à la livraison de l’instantané ou la chronologie actualisés. Supprimer un compte de QuotaGlance ne révoque pas en soi l’autorisation côté fournisseur ; utilisez les contrôles du compte du fournisseur si vous souhaitez aussi y révoquer l’accès.
+      </p>
+      <p>
+        L’application contient une voie de migration pour les identifiants créés par un ancien format de stockage uniquement par fournisseur. Cette migration conserve volontiers l’ancien élément de trousseau après l’avoir copié dans le stockage par compte. La voie actuelle de suppression de compte supprime l’élément par compte mais ne cible pas un ancien élément conservé. Les personnes ayant utilisé une version ayant effectué cette migration doivent savoir que l’élément ancien peut rester dans le trousseau.
+      </p>
+      <p>
+        Désinstaller l’application iPhone ou iPad retire normalement ses préférences de conteneur d’application et d’App Group, tandis que désinstaller l’application Watch retire normalement son cache local de la Watch. Les éléments du trousseau sont gérés séparément par le système d’exploitation et peuvent survivre à la suppression de l’application et à une réinstallation ultérieure. Le réglage <code>ThisDeviceOnly</code> empêche la migration de ces éléments vers un autre appareil via une sauvegarde ; il ne garantit pas leur suppression lors d’une désinstallation. Pour cette raison, supprimez si possible les comptes connectés dans QuotaGlance avant de désinstaller, et utilisez les contrôles du fournisseur pour révoquer l’autorisation si nécessaire.
+      </p>
+
+      <h2>Sécurité</h2>
+      <p>
+        QuotaGlance s’appuie sur les protections d’Apple : trousseau d’accessoires, conteneur d’application, App Group et WatchConnectivity. Les requêtes réseau vers le fournisseur utilisent HTTPS ; le flux OAuth utilise un callback de bouclage localhost sur le même appareil. Aucune méthode de stockage ou de transmission ne peut être garantie entièrement sûre, et la sécurité des comptes tiers reste du ressort du fournisseur et de vos propres pratiques en matière de compte.
+      </p>
+
+      <h2>Modifications de la présente politique</h2>
+      <p>
+        Cette politique peut être mise à jour lorsque l’implémentation de QuotaGlance, les fournisseurs pris en charge, les produits StoreKit ou les obligations légales évoluent. La date d’entrée en vigueur ci-dessus devrait être mise à jour lorsqu’une politique révisée est publiée.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Pour toute question ou demande relative à la confidentialité, contactez
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Les rapports de bugs et les demandes de fonctionnalités peuvent aussi être soumis via le
+        <a href="https://github.com/songlabs/QuotaGlance/issues">suivi public des incidents GitHub</a>.
+      </p>
+      <p>
+        La présente politique est fondée sur l’implémentation du dépôt à sa date d’entrée en vigueur. Un examen juridique est recommandé lorsqu’il est requis pour la juridiction et la distribution de l’éditeur.
+      </p>
+</section>
+
+<hr>
+
+<section id="pt-BR">
+      <p class="updated">Data de entrada em vigor: 7 de novembro de 2026</p>
+
+      <div class="summary">
+        <p>
+          O QuotaGlance é um aplicativo local em primeiro lugar, feito para exibir informações de cota de uso devolvidas por serviços que a pessoa escolhe conectar. Esta política explica os dados tratados pela implementação atual para iPhone, iPad, WidgetKit, Apple Watch e complicações.
+        </p>
+      </div>
+
+      <h2>Produto independente</h2>
+      <p>
+        O QuotaGlance é um aplicativo independente. Ele não é afiliado, endossado nem patrocinado pela OpenAI ou pela Anthropic.
+      </p>
+      <p>
+        Os nomes OpenAI, ChatGPT, Codex, Anthropic, Claude e Claude Code são usados apenas para identificar serviços de terceiros que a pessoa pode escolher conectar. O QuotaGlance não afirma que algum desses fornecedores aprovou sua implementação de OAuth, seu uso de dados do fornecedor ou sua distribuição pela App Store.
+      </p>
+
+      <h2>Dados tratados pelo QuotaGlance</h2>
+
+      <h3>Credenciais do provedor</h3>
+      <p>
+        Ao conectar uma conta, o QuotaGlance manuseia um token de acesso OAuth, um token de atualização, a data de expiração do token, os escopos concedidos e, quando o provedor fornece, um identificador de conta do provedor. O aplicativo atual guarda essa credencial no Porta-chaves do iPhone ou do iPad como um item de senha genérica, com acessibilidade <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>. Isso torna o item disponível depois que o dispositivo é desbloqueado pela primeira vez e o marca como específico daquele dispositivo, em vez de migrável para outro dispositivo por meio de backup.
+      </p>
+      <p>
+        O QuotaGlance usa a credencial diretamente do iPhone ou do iPad quando se comunica com os serviços de autorização, token e uso do provedor selecionado. O QuotaGlance não envia credenciais do provedor para um servidor do QuotaGlance.
+      </p>
+      <p>
+        As credenciais do provedor não são escritas em nenhum dos App Group do QuotaGlance, não são incluídas nas linhas do tempo do WidgetKit, não são enviadas pelo WatchConnectivity, não ficam no cache de instantâneos do Apple Watch nem são expostas ao aplicativo do Watch ou às complicações.
+      </p>
+
+      <h3>Conta e informações de exibição</h3>
+      <p>
+        O aplicativo de iPhone ou iPad mantém seu registro de contas e seus ajustes nas preferências locais do aplicativo. Dependendo do que o provedor devolve e do que você informa, isso pode incluir:
+      </p>
+      <ul>
+        <li>um identificador de conta gerado localmente e a ordem das contas;</li>
+        <li>o nome do provedor;</li>
+        <li>uma legenda de identidade fornecida pelo provedor, que pode ser um nome ou um endereço de e-mail; e</li>
+        <li>um nome de exibição personalizado opcional.</li>
+      </ul>
+      <p>
+        O QuotaGlance usa essas informações para distinguir as contas salvas e produzir os metadados de exibição do painel, dos widgets, do aplicativo do Watch e das complicações. O instantâneo compartilhado contém um nome de exibição, e não a credencial de OAuth. Quando a identidade do provedor é um endereço de e-mail e nenhum nome personalizado está definido, a lógica atual de nome de exibição remove o domínio antes de publicar esse nome em um instantâneo compartilhado.
+      </p>
+
+      <h3>Informações de uso e de atualização</h3>
+      <p>O QuotaGlance processa as janelas de uso devolvidas pelo provedor conectado. Os instantâneos locais podem conter:</p>
+      <ul>
+        <li>o provedor e o identificador de conta gerado localmente;</li>
+        <li>percentuais de uso ou de cota restante para as janelas disponíveis de 5 horas/sessão e semanal;</li>
+        <li>uma data de reinício fornecida pelo provedor, quando existir; e</li>
+        <li>o horário da última atualização bem-sucedida.</li>
+      </ul>
+      <p>
+        Uma janela de uso ou uma data de reinício ausentes continuam indisponíveis. O QuotaGlance não cria uma data de reinício quando o provedor não envia uma.
+      </p>
+
+      <h3>Histórico local de uso</h3>
+      <p>O aplicativo guarda amostras de atualizações de uso bem-sucedidas nas preferências locais do aplicativo para exibir o uso recente e estimar seu ritmo. Uma amostra contém o provedor, um identificador de conta local, as janelas de uso de sessão e semanais disponíveis com suas datas de reinício, e o horário da sua atualização. O histórico não guarda credenciais de OAuth nem legendas de identidade da conta e não é um banco de dados remoto de histórico operado pelo QuotaGlance.</p>
+
+      <p>Quando uma nova amostra é processada, o aplicativo remove as amostras guardadas cujo horário de atualização tem mais de sete dias e não mantém mais de 2.000 amostras no total. Isso é uma limpeza durante o processamento de amostras, não um serviço de exclusão agendada em segundo plano; amostras mais antigas podem permanecer se nenhuma nova for processada. O fluxo de remoção da conta limpa o histórico dela. Uma reconexão bem-sucedida também limpa o histórico da conta quando o aplicativo não consegue estabelecer que se trata da mesma conta do provedor. Isso pode acontecer quando o identificador de conta do provedor muda ou fica indisponível.</p>
+
+      <h3>Preferências e informações de acesso</h3>
+      <p>
+        As preferências locais do aplicativo podem incluir o idioma selecionado, o intervalo de atualização automática, o provedor ou as contas escolhidas, o limite de exibição do widget/Watch e a seleção de conta do Apple Watch.
+      </p>
+      <p>
+        O instantâneo compartilhado também contém o nível de acesso atual, Free, Trial ou Lifetime Pro e, em um Trial ativo, sua data de expiração. Isso permite que widgets e telas do Watch apliquem o acesso correto aos recursos sem receber detalhes de pagamento do StoreKit.
+      </p>
+      <p>
+        O QuotaGlance também guarda um único registro de maior horário observado em um item separado do Porta-chaves, exclusivo do dispositivo, depois que existe uma transação de Trial verificada. Esse registro de horário serve apenas para reduzir o retrocesso do relógio do dispositivo no Trial de sete dias. Ele não contém dados de cartão de pagamento e não cria nem reinicia um Trial.
+      </p>
+
+      <h3>Atalhos de janela de uso e registros de transferência</h3>
+      <p>Para a operação opcional de início de janela de uso, o QuotaGlance guarda nas preferências locais um nome de atalho para cada conta local, um registro de transferência e o último horário de abertura. O registro inclui um identificador de tentativa aleatório, o identificador da conta local, o provedor, o horário de início, o horário do reinício anterior quando disponível, o estado e se um callback foi recebido.</p>
+
+      <p>Quando você escolhe executar o atalho do Claude configurado, o QuotaGlance passa o nome dele, a entrada fixa “Hi” e URLs de retorno contendo o identificador de tentativa aleatório e a categoria do resultado para o aplicativo Atalhos da Apple. O atalho configurado determina as ações seguintes e a conta usada pelo Ask Claude. O QuotaGlance não consegue verificar todas as ações de um atalho personalizado. Ele não passa credenciais de OAuth do provedor para o Atalhos nem envia diretamente uma solicitação de inferência como parte dessa transferência. No caso do Codex, esse recurso abre a página oficial do Codex; a mensagem é enviada por você, não pelo QuotaGlance.</p>
+
+      <p>Um callback pode conter a saída do atalho ou texto de erro. O QuotaGlance não retém nem exibe esses conteúdos no registro de transferência. Ele verifica o identificador da tentativa e a categoria do resultado e então usa sua atualização normal de uso do provedor para procurar uma nova janela de uso. Abrir um aplicativo ou receber um callback não prova que uma mensagem foi enviada.</p>
+
+      <p>Limpar o registro de transferência não limpa o nome do atalho salvo nem o último horário de abertura, não interrompe um atalho já em execução nem reverte o uso do provedor. Um cancelamento ou erro pode deixar um registro não verificado para que outra tentativa não seja iniciada inadvertidamente. Reconectar à mesma conta identificada do provedor preserva esse registro. A remoção da conta, ou uma reconexão bem-sucedida tratada como conta diferente ou não identificada do provedor, limpa o registro de transferência e o nome do atalho da conta. O último horário de abertura em nível de aplicativo permanece para evitar aberturas duplicadas. O backup e a remoção das preferências locais do aplicativo também dependem dos ajustes e do comportamento do sistema operacional.</p>
+
+      <h2>Onde os dados locais são armazenados e compartilhados</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Local ou transferência</th><th>Escopo atual de dados</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Porta-chaves do iPhone ou do iPad</td><td>Credenciais OAuth do provedor; registro de horário separado para proteger o relógio do Trial</td></tr>
+            <tr><td>Preferências do app no iPhone ou iPad</td><td>Registro de contas e metadados de identidade/nome personalizado; preferências de idioma e de atualização</td></tr>
+            <tr><td>App Group do iPhone/iPad</td><td><code>SnapshotEnvelope</code> sem credenciais, seleção do widget, limite de exibição e seleção de conta do Watch</td></tr>
+            <tr><td>WatchConnectivity</td><td><code>SnapshotEnvelope</code> codificado sem credenciais e mensagens de solicitação/resultado de atualização</td></tr>
+            <tr><td>Cache do App Group do Apple Watch</td><td><code>SnapshotEnvelope</code> sem credenciais usado pelo aplicativo do Watch e pelas complicações</td></tr>
+            <tr><td>WidgetKit e complicações</td><td>Apresentação de um instantâneo guardado localmente; elas não fazem OAuth do provedor nem solicitações de uso ao provedor</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        O <code>SnapshotEnvelope</code> compartilhado inclui janelas de cota, datas de reinício e de atualização, metadados de exibição da conta, identificadores de conta gerados localmente, a seleção do Watch, o limite de exibição, o nível de acesso e a data de expiração de um Trial ativo. Ele não inclui tokens de acesso, tokens de atualização, identificadores de conta do provedor vindos da credencial, escopos OAuth concedidos nem datas de expiração de tokens.
+      </p>
+
+      <h2>Servidores do QuotaGlance, análise, publicidade e rastreamento</h2>
+      <p>
+        A implementação atual do QuotaGlance não opera um backend do QuotaGlance. Ela não inclui SDKs de publicidade, análise ou rastreamento e não mantém um banco de dados remoto de histórico de uso.
+      </p>
+      <p>
+        Os Manifestos de Privacidade do aplicativo, do widget de iPhone/iPad, do aplicativo do Watch e da complicação do Watch declaram que o rastreamento está desativado e não contêm tipos de dados coletados. Eles declaram acesso ao UserDefaults para a funcionalidade do aplicativo. Essas declarações dizem respeito ao código atual do QuotaGlance e não descrevem nem controlam as práticas próprias da OpenAI, da Anthropic ou da Apple.
+      </p>
+
+      <h2>Serviços de terceiros</h2>
+      <p>
+        Você escolhe se conecta uma conta da OpenAI/ChatGPT/Codex ou da Anthropic/Claude. O provedor recebe as solicitações de OAuth e de uso necessárias para autorizar a conexão, atualizar as credenciais e devolver os dados de cota. Essas solicitações e o tratamento que o provedor faz da sua conta e das informações de rede são regidos pelas políticas e pelos termos do próprio provedor. O QuotaGlance não controla essas práticas.
+      </p>
+      <p>Se você usar a transferência opcional para o atalho do Claude, o aplicativo Atalhos da Apple recebe o nome do atalho, a entrada fixa e as URLs de callback descritas acima. Qualquer solicitação posterior do Ask Claude e as demais ações que você colocou naquele atalho são tratadas por esses aplicativos e serviços conforme seus próprios ajustes, políticas e termos. Os ajustes e o registro adicionais da transferência não são adicionados ao instantâneo do widget ou do Apple Watch do QuotaGlance.</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">Políticas e termos da OpenAI</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Políticas e termos da Anthropic</a></li>
+      </ul>
+      <p>
+        As compras e as restaurações usam os serviços de StoreKit e da App Store da Apple. A Apple processa pagamento, conta, compra, reembolso e informações relacionadas da App Store conforme as políticas da Apple. O QuotaGlance não recebe seus dados de cartão de pagamento.
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">Termos da Apple Media Services</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Store e Privacidade</a></li>
+      </ul>
+
+      <h2>Retenção e exclusão</h2>
+      <p>
+        O QuotaGlance mantém as informações locais da conta e os instantâneos bem-sucedidos mais recentes até que sejam substituídos, a conta seja removida, os dados correspondentes do aplicativo sejam apagados ou o aplicativo seja desinstalado, sujeito ao comportamento da plataforma descrito abaixo. Ele também mantém as amostras locais do histórico de uso e os ajustes de transferência de janela de uso descritos abaixo. Esses registros têm seu próprio comportamento de limpeza. Remover uma conta limpa o histórico dela, o registro de transferência e o nome do atalho salvo depois que o aplicativo conclui a operação de remoção; isso não revoga a autorização no lado do provedor nem interrompe um atalho já em execução.
+      </p>
+      <p>
+        Quando você remove uma conta atual no QuotaGlance, o aplicativo exclui a credencial de OAuth relativa àquela conta do Porta-chaves do iPhone ou do iPad, remove a conta do registro local e do instantâneo atual do App Group do iPhone/iPad, atualiza as seleções e publica um novo instantâneo sem credenciais para os widgets e para o Apple Watch. A entrega pelo WatchConnectivity e pelo WidgetKit é agendada pela Apple, portanto informações de conta antes guardadas em cache podem continuar visíveis no Watch ou em um widget até que o instantâneo ou a linha do tempo atualizados sejam entregues. Remover uma conta do QuotaGlance não revoga, por si só, a autorização no provedor; use os controles de conta do provedor se também quiser revogar o acesso lá.
+      </p>
+      <p>
+        O aplicativo contém um caminho de migração para credenciais criadas por um formato de armazenamento anterior, somente por provedor. Essa migração retém intencionalmente o item antigo do Porta-chaves depois de copiá-lo para o armazenamento por conta. O caminho atual de remoção de conta exclui o item por conta, mas não mira um item legado retido. Quem usou uma versão que realizou essa migração deve saber que o item antigo pode permanecer no Porta-chaves.
+      </p>
+      <p>
+        Desinstalar o aplicativo de iPhone ou iPad normalmente remove suas preferências do contêiner do aplicativo e do App Group, enquanto desinstalar o aplicativo do Watch normalmente remove seu cache local do Watch. Os itens do Porta-chaves são gerenciados separadamente pelo sistema operacional e podem sobreviver à exclusão do aplicativo e a uma reinstalação posterior. O ajuste <code>ThisDeviceOnly</code> impede que esses itens migrem para outro dispositivo por meio de backup; ele não garante a remoção na desinstalação. Por isso, quando possível, remova as contas conectadas no QuotaGlance antes de desinstalar e use os controles do provedor para revogar a autorização se necessário.
+      </p>
+
+      <h2>Segurança</h2>
+      <p>
+        O QuotaGlance se apoia nas proteções de Keychain, contêiner do aplicativo, App Group e WatchConnectivity da Apple. As solicitações de rede ao provedor usam HTTPS; o fluxo de OAuth usa um callback local de loopback no mesmo dispositivo. Nenhum método de armazenamento ou transmissão pode ser garantido como completamente seguro, e a segurança das contas de terceiros continua dependendo do provedor e das suas próprias práticas com contas.
+      </p>
+
+      <h2>Alterações nesta política</h2>
+      <p>
+        Esta política pode ser atualizada quando mudam a implementação do QuotaGlance, os provedores compatíveis, os produtos do StoreKit ou as obrigações legais. A data de entrada em vigor acima deve ser atualizada quando uma política revisada for publicada.
+      </p>
+
+      <h2>Contato</h2>
+      <p>
+        Para dúvidas ou solicitações sobre privacidade, entre em contato com
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Relatórios de erros e solicitações de recursos também podem ser enviados pelo
+        <a href="https://github.com/songlabs/QuotaGlance/issues">rastreador público de issues do GitHub</a>.
+      </p>
+      <p>
+        Esta política baseia-se na implementação do repositório na sua data de entrada em vigor. Recomenda-se uma revisão jurídica quando exigida para a jurisdição e a distribuição do editor.
+      </p>
+</section>
+
+<hr>
+
+<section id="it">
+      <p class="updated">Data di entrata in vigore: 7 novembre 2026</p>
+
+      <div class="summary">
+        <p>
+          QuotaGlance è un’applicazione locale in via prioritaria, pensata per mostrare le informazioni sulla quota di utilizzo restituite dai servizi che una persona sceglie di collegare. La presente informativa spiega i dati trattati dall’implementazione attuale per iPhone, iPad, WidgetKit, Apple Watch e complicazioni.
+        </p>
+      </div>
+
+      <h2>Prodotto indipendente</h2>
+      <p>
+        QuotaGlance è un’applicazione indipendente. Non è affiliata, approvata né sponsorizzata da OpenAI o Anthropic.
+      </p>
+      <p>
+        I nomi OpenAI, ChatGPT, Codex, Anthropic, Claude e Claude Code sono usati solo per identificare servizi di terze parti che una persona può scegliere di collegare. QuotaGlance non afferma che uno di questi provider abbia approvato la sua implementazione OAuth, il suo uso dei dati del provider o la sua distribuzione tramite l’App Store.
+      </p>
+
+      <h2>Dati trattati da QuotaGlance</h2>
+
+      <h3>Credenziali del provider</h3>
+      <p>
+        Quando colleghi un account, QuotaGlance gestisce un token di accesso OAuth, un token di aggiornamento, la data di scadenza del token, gli ambiti concessi e, quando forniti dal provider, un identificatore dell’account del provider. L’app attuale archivia questa credenziale nel Portachiavi dell’iPhone o dell’iPad come elemento di password generica, con accessibilità <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code>. In questo modo l’elemento è disponibile dopo che il dispositivo è stato sbloccato la prima volta ed è marcato come specifico di quel dispositivo anziché migrabile su un altro dispositivo tramite un backup.
+      </p>
+      <p>
+        QuotaGlance usa la credenziale direttamente dall’iPhone o dall’iPad quando comunica con i servizi di autorizzazione, token e utilizzo del provider selezionato. QuotaGlance non invia credenziali del provider a un server di proprietà di QuotaGlance.
+      </p>
+      <p>
+        Le credenziali del provider non sono scritte in nessuno degli App Group di QuotaGlance, non sono incluse nelle sequenze temporali di WidgetKit, non sono inviate tramite WatchConnectivity, non sono archiviate nella cache degli snapshot dell’Apple Watch e non sono esposte all’app per Watch né alle complicazioni.
+      </p>
+
+      <h3>Account e informazioni di visualizzazione</h3>
+      <p>
+        L’app per iPhone o iPad conserva il proprio registro degli account e le proprie impostazioni nelle preferenze locali dell’app. A seconda di ciò che il provider restituisce e di ciò che inserisci, ciò può includere:
+      </p>
+      <ul>
+        <li>un identificatore di account generato localmente e l’ordine degli account;</li>
+        <li>il nome del provider;</li>
+        <li>un’etichetta di identità fornita dal provider, che può essere un nome o un indirizzo e-mail; e</li>
+        <li>un nome visualizzato personalizzato facoltativo.</li>
+      </ul>
+      <p>
+        QuotaGlance usa queste informazioni per distinguere gli account salvati e produrre i metadati di visualizzazione della dashboard, dei widget, dell’app per Watch e delle complicazioni. Lo snapshot condiviso contiene un nome visualizzato, non la credenziale OAuth. Quando l’identità del provider è un indirizzo e-mail e non è impostato un nome personalizzato, la logica attuale del nome visualizzato rimuove il dominio prima di pubblicare quel nome in uno snapshot condiviso.
+      </p>
+
+      <h3>Informazioni di utilizzo e di aggiornamento</h3>
+      <p>QuotaGlance elabora le finestre di utilizzo restituite dal provider collegato. Gli snapshot locali possono contenere:</p>
+      <ul>
+        <li>il provider e l’identificatore di account generato localmente;</li>
+        <li>le percentuali di utilizzo o di quota residua per le finestre disponibili di 5 ore/sessione e settimanale;</li>
+        <li>una data di reimpostazione fornita dal provider, se presente; e</li>
+        <li>l’orario dell’ultimo aggiornamento riuscito.</li>
+      </ul>
+      <p>
+        Una finestra di utilizzo o una data di reimpostazione assenti restano non disponibili. QuotaGlance non crea una data di reimpostazione quando il provider non la invia.
+      </p>
+
+      <h3>Cronologia locale di utilizzo</h3>
+      <p>L’app archivia campioni di aggiornamenti di utilizzo riusciti nelle preferenze locali dell’app per mostrare l’utilizzo recente e stimarne il ritmo. Un campione contiene il provider, un identificatore di account locale, le finestre di utilizzo di sessione e settimanali disponibili con le relative date di reimpostazione, e il loro orario di aggiornamento. La cronologia non archivia credenziali OAuth né etichette di identità dell’account e non è un database remoto di cronologia gestito da QuotaGlance.</p>
+
+      <p>Quando viene elaborato un nuovo campione, l’app rimuove i campioni archiviati il cui orario di aggiornamento risale a più di sette giorni fa e non conserva più di 2.000 campioni in totale. Si tratta di una pulizia durante l’elaborazione dei campioni, non di un servizio di eliminazione pianificata in background; campioni più vecchi possono rimanere se non ne viene elaborato uno nuovo. La procedura di rimozione dell’account cancella la cronologia di quell’account. Anche una riconnessione riuscita cancella la cronologia dell’account quando l’app non può stabilire che si tratta dello stesso account del provider. Può accadere quando l’identificatore dell’account del provider cambia o non è disponibile.</p>
+
+      <h3>Preferenze e informazioni di accesso</h3>
+      <p>
+        Le preferenze locali dell’app possono includere la lingua selezionata, l’intervallo di aggiornamento automatico, il provider o gli account selezionati, il limite di visualizzazione del widget/Watch e la selezione dell’account per Apple Watch.
+      </p>
+      <p>
+        Lo snapshot condiviso contiene anche il livello di accesso corrente, Free, Trial o Lifetime Pro e, per un Trial attivo, la sua data di scadenza. Questo consente a widget e superfici del Watch di applicare l’accesso corretto alle funzioni senza ricevere i dettagli di pagamento di StoreKit.
+      </p>
+      <p>
+        QuotaGlance archivia anche un singolo orario massimo osservato in un elemento separato del Portachiavi, esclusivo del dispositivo, quando esiste una transazione Trial verificata. Quest’orario serve solo a ridurre il ritorno dell’orologio del dispositivo sul Trial di sette giorni. Non contiene dati delle carte di pagamento e non crea né riavvia un Trial.
+      </p>
+
+      <h3>Scorciatoie di finestra di utilizzo e record di passaggio</h3>
+      <p>Per l’operazione facoltativa di avvio della finestra di utilizzo, QuotaGlance archivia nelle preferenze locali un nome di scorciatoia per ogni account locale, un record di passaggio e l’ultimo orario di apertura. Il record include un identificatore casuale del tentativo, l’identificatore dell’account locale, il provider, l’orario di avvio, l’orario della reimpostazione precedente quando disponibile, lo stato e se è stato ricevuto un callback.</p>
+
+      <p>Quando scegli di eseguire la scorciatoia di Claude configurata, QuotaGlance passa il suo nome, l’input fisso “Hi” e gli URL di ritorno contenenti l’identificatore casuale del tentativo e la categoria del risultato all’app Comandi rapidi di Apple. La scorciatoia configurata determina le azioni successive e l’account usato da Ask Claude. QuotaGlance non può verificare ogni azione di una scorciatoia personalizzata. Non passa credenziali OAuth del provider a Comandi rapidi e non invia direttamente una richiesta di inferenza come parte di questo passaggio. Nel caso di Codex, questa funzione apre la pagina ufficiale di Codex; il messaggio lo invii tu, non QuotaGlance.</p>
+
+      <p>Un callback può veicolare l’output della scorciatoia o testo di errore. QuotaGlance non conserva né mostra quei contenuti nel record di passaggio. Verifica l’identificatore del tentativo e la categoria del risultato, poi usa il suo normale aggiornamento dell’utilizzo del provider per cercare una nuova finestra di utilizzo. Aprire un’app o ricevere un callback non dimostra che un messaggio sia stato inviato.</p>
+
+      <p>Cancellare il record di passaggio non cancella il nome della scorciatoia salvata né l’ultimo orario di apertura, non ferma una scorciatoia già in esecuzione e non annulla l’utilizzo del provider. Un annullamento o un errore possono lasciare un record non verificato affinché non venga avviato per errore un altro tentativo. Riconnettersi allo stesso account del provider identificato conserva quel record. La rimozione dell’account, o una riconnessione riuscita trattata come un account del provider diverso o non identificato, cancella il record di passaggio e il nome della scorciatoia dell’account. L’orario di apertura a livello di app resta per prevenire aperture duplicate. Il backup e la rimozione delle preferenze locali dell’app dipendono anche dalle impostazioni e dal comportamento del sistema operativo.</p>
+
+      <h2>Dove sono archiviati e condivisi i dati locali</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Posizione o trasferimento</th><th>Ambito attuale dei dati</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Portachiavi dell’iPhone o dell’iPad</td><td>Credenziali OAuth del provider; orario separato a protezione dell’orologio del Trial</td></tr>
+            <tr><td>Preferenze dell’app su iPhone o iPad</td><td>Registro degli account e metadati di identità/nome personalizzato; preferenze di lingua e di aggiornamento</td></tr>
+            <tr><td>App Group di iPhone/iPad</td><td><code>SnapshotEnvelope</code> senza credenziali, selezione del widget, limite di visualizzazione e selezione dell’account del Watch</td></tr>
+            <tr><td>WatchConnectivity</td><td><code>SnapshotEnvelope</code> codificato senza credenziali e messaggi di richiesta/risultato di aggiornamento</td></tr>
+            <tr><td>Cache App Group dell’Apple Watch</td><td><code>SnapshotEnvelope</code> senza credenziali usato dall’app per Watch e dalle complicazioni</td></tr>
+            <tr><td>WidgetKit e complicazioni</td><td>Presentazione di uno snapshot archiviato localmente; non eseguono OAuth del provider né richieste di utilizzo al provider</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Lo <code>SnapshotEnvelope</code> condiviso include le finestre di quota, le date di reimpostazione e di aggiornamento, i metadati di visualizzazione dell’account, gli identificatori di account generati localmente, la selezione del Watch, il limite di visualizzazione, il livello di accesso e la data di scadenza di un Trial attivo. Non include token di accesso, token di aggiornamento, identificatori dell’account del provider derivati dalla credenziale, ambiti OAuth concessi né date di scadenza dei token.
+      </p>
+
+      <h2>Server di QuotaGlance, analisi, pubblicità e tracciamento</h2>
+      <p>
+        L’implementazione attuale di QuotaGlance non gestisce un backend di proprietà di QuotaGlance. Non include SDK di pubblicità, analisi o tracciamento e non mantiene un database remoto della cronologia di utilizzo.
+      </p>
+      <p>
+        I Manifest sulla privacy dell’applicazione, del widget per iPhone/iPad, dell’app per Watch e della complicazione del Watch dichiarano che il tracciamento è disattivato e non contengono tipi di dati raccolti. Dichiarano l’accesso a UserDefaults per la funzionalità dell’app. Queste dichiarazioni riguardano il codice attuale di QuotaGlance e non descrivono né controllano le pratiche separate di OpenAI, Anthropic o Apple.
+      </p>
+
+      <h2>Servizi di terze parti</h2>
+      <p>
+        Scegli tu se collegare un account OpenAI/ChatGPT/Codex o un account Anthropic/Claude. Il provider riceve le richieste OAuth e di utilizzo necessarie per autorizzare la connessione, aggiornare le credenziali e restituire i dati della quota. Quelle richieste e il modo in cui il provider tratta il tuo account e le informazioni di rete sono regolati dalle politiche e dai termini del provider stesso. QuotaGlance non controlla queste pratiche.
+      </p>
+      <p>Se usi il passaggio facoltativo alla scorciatoia di Claude, l’app Comandi rapidi di Apple riceve il nome della scorciatoia, l’input fisso e gli URL di callback descritti sopra. Qualsiasi richiesta Ask Claude successiva e le altre azioni che hai inserito in quella scorciatoia sono gestite da quelle app e servizi secondo le rispettive impostazioni, politiche e termini. Le impostazioni e il record aggiuntivi del passaggio non vengono aggiunti allo snapshot del widget o dell’Apple Watch di QuotaGlance.</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">Politiche e termini di OpenAI</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Politiche e termini di Anthropic</a></li>
+      </ul>
+      <p>
+        Gli acquisti e i ripristini usano i servizi StoreKit e App Store di Apple. Apple elabora pagamento, account, acquisto, rimborso e informazioni App Store correlate secondo le proprie politiche. QuotaGlance non riceve i dati delle tue carte di pagamento.
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">Termini di Apple Media Services</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Store e privacy</a></li>
+      </ul>
+
+      <h2>Conservazione ed eliminazione</h2>
+      <p>
+        QuotaGlance conserva le informazioni locali dell’account e gli ultimi snapshot riusciti finché non vengono sostituiti, l’account viene rimosso, i dati pertinenti dell’app vengono cancellati o l’app viene disinstallata, in base al comportamento della piattaforma descritto più avanti. Conserva anche i campioni locali della cronologia di utilizzo e le impostazioni del passaggio della finestra di utilizzo descritte più avanti. Questi record hanno un proprio comportamento di pulizia. Rimuovere un account cancella la sua cronologia, il suo record di passaggio e il nome della scorciatoia salvata dopo che l’app ha completato l’operazione di rimozione; non revoca l’autorizzazione lato provider e non ferma una scorciatoia già in esecuzione.
+      </p>
+      <p>
+        Quando rimuovi un account corrente in QuotaGlance, l’app elimina dal Portachiavi dell’iPhone o dell’iPad la credenziale OAuth relativa a quell’account, rimuove l’account dal registro locale e dallo snapshot corrente dell’App Group di iPhone/iPad, aggiorna le selezioni e pubblica un nuovo snapshot senza credenziali per i widget e per l’Apple Watch. La distribuzione tramite WatchConnectivity e WidgetKit è pianificata da Apple, quindi informazioni dell’account precedentemente archiviate nella cache possono restare visibili su un Watch o in un widget finché non viene consegnato lo snapshot o la sequenza temporale aggiornati. Rimuovere un account da QuotaGlance non revoca di per sé l’autorizzazione lato provider; usa i controlli dell’account del provider se vuoi revocare l’accesso anche lì.
+      </p>
+      <p>
+        L’app contiene un percorso di migrazione per credenziali create da un vecchio formato di archiviazione solo per provider. Quella migrazione conserva intenzionalmente il vecchio elemento del Portachiavi dopo averlo copiato nell’archiviazione per account. Il percorso attuale di rimozione dell’account elimina l’elemento per account ma non prende di mira un elemento legacy conservato. Chi ha usato una versione che ha effettuato questa migrazione deve sapere che il vecchio elemento può rimanere nel Portachiavi.
+      </p>
+      <p>
+        Disinstallare l’app per iPhone o iPad in genere rimuove le sue preferenze del contenitore dell’app e dell’App Group, mentre disinstallare l’app per Watch in genere rimuove la sua cache locale del Watch. Gli elementi del Portachiavi sono gestiti separatamente dal sistema operativo e possono sopravvivere alla rimozione dell’app e a una successiva reinstallazione. L’impostazione <code>ThisDeviceOnly</code> impedisce che questi elementi migrino su un altro dispositivo tramite backup; non garantisce la rimozione alla disinstallazione. Per questo motivo, quando possibile, rimuovi gli account connessi in QuotaGlance prima di disinstallare e usa i controlli del provider per revocare l’autorizzazione se necessario.
+      </p>
+
+      <h2>Sicurezza</h2>
+      <p>
+        QuotaGlance si affida alle protezioni di Apple: Portachiavi, contenitore dell’app, App Group e WatchConnectivity. Le richieste di rete al provider usano HTTPS; il flusso OAuth usa un callback di loopback localhost sullo stesso dispositivo. Nessun metodo di archiviazione o trasmissione può essere garantito come completamente sicuro, e la sicurezza degli account di terze parti resta soggetta al provider e alle tue pratiche con gli account.
+      </p>
+
+      <h2>Modifiche alla presente informativa</h2>
+      <p>
+        La presente informativa può essere aggiornata quando cambiano l’implementazione di QuotaGlance, i provider supportati, i prodotti StoreKit o gli obblighi legali. La data di entrata in vigore indicata sopra dovrebbe essere aggiornata quando viene pubblicata un’informativa rivista.
+      </p>
+
+      <h2>Contatto</h2>
+      <p>
+        Per domande o richieste sulla privacy, contatta
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Le segnalazioni di errori e le richieste di funzionalità possono anche essere inviate tramite il
+        <a href="https://github.com/songlabs/QuotaGlance/issues">tracker pubblico dei problemi su GitHub</a>.
+      </p>
+      <p>
+        La presente informativa si basa sull’implementazione del repository alla sua data di entrata in vigore. Si raccomanda una revisione legale quando richiesta per la giurisdizione e la distribuzione dell’editore.
+      </p>
+</section>
+
+<hr>
+
+<section id="th">
+      <p class="updated">วันที่มีผลใช้บังคับ: 7 พฤศจิกายน 2026</p>
+
+      <div class="summary">
+        <p>
+          QuotaGlance เป็นแอปที่ทำงานบนเครื่องเป็นลำดับแรก สำหรับแสดงข้อมูลโควตาการใช้ที่ผู้ให้บริการซึ่งผู้ใช้เลือกเชื่อมต่อส่งกลับมา นโยบายนี้ชี้แจงข้อมูลที่การทำงานปัจจุบันบน iPhone, iPad, WidgetKit, Apple Watch และคอมพลิเคชัน จัดการ
+        </p>
+      </div>
+
+      <h2>ผลิตภัณฑ์ที่เป็นอิสระ</h2>
+      <p>
+        QuotaGlance เป็นแอปพลิเคชันอิสระ ไม่มีความเกี่ยวข้องกับ ไม่ได้รับการรับรอง และไม่ได้รับการสนับสนุนจาก OpenAI หรือ Anthropic
+      </p>
+      <p>
+        ชื่อ OpenAI, ChatGPT, Codex, Anthropic, Claude และ Claude Code ถูกใช้เพื่อระบุชื่อบริการของบุคคลที่สามที่ผู้ใช้เลือกเชื่อมต่อเท่านั้น QuotaGlance ไม่ได้กล่าวอ้างว่าผู้ให้บริการรายใดได้อนุมัติการนำ OAuth ไปใช้ การใช้ข้อมูลของผู้ให้บริการ หรอการจำหน่ายผ่าน App Store ของตน
+      </p>
+
+      <h2>ข้อมูลที่ QuotaGlance จัดการ</h2>
+
+      <h3>ข้อมูลรับรองของผู้ให้บริการ</h3>
+      <p>
+        เมื่อคุณเชื่อมต่อบัญชี QuotaGlance จะจัดการโทเคนเข้าถึง OAuth โทเคนรีเฟรช วันหมดอายุของโทเคน scope ที่ได้รับอนุญาต และถ้าผู้ให้บริการส่งมาด้วย ก็จะมีรหัสบัญชีของผู้ให้บริการด้วย แอปปัจจุบันเก็บข้อมูลรับรองนี้ในพวงกุญแจของ iPhone หรือ iPad เป็นรายการรหัสผ่านทั่วไป พร้อมระดับการเข้าถึง <code>kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly</code> ซึ่งทำให้รายการใช้งานได้หลังจากอุปกรณ์ถูกปลดล็อกครั้งแรก และถูกทำเครื่องหมายว่าเฉพาะกับอุปกรณ์เครื่องนั้น ไม่ใช่สิ่งที่โอนไปอุปกรณ์อื่นผ่านข้อมูลสำรองได้
+      </p>
+      <p>
+        QuotaGlance ใช้ข้อมูลรับรองนี้โดยตรงจาก iPhone หรือ iPad เมื่อติดต่อใช้บริการการอนุญาต โทเคน และการใช้งานของผู้ให้บริการที่เลือก QuotaGlance ไม่ได้ส่งข้อมูลรับรองของผู้ให้บริการไปยังเซิร์ฟเวอร์ที่เป็นของ QuotaGlance
+      </p>
+      <p>
+        ข้อมูลรับรองของผู้ให้บริการไม่ถูกเขียนลง App Group ใด ๆ ของ QuotaGlance ไม่ถูกใส่ในเส้นเวลาของ WidgetKit ไม่ถูกส่งผ่าน WatchConnectivity ไม่ถูกเก็บในแคชข้อมูลภาพนิ่งของ Apple Watch และไม่ถูกเปิดให้แอปบน Watch หรือคอมพลิเคชันเข้าถึง
+      </p>
+
+      <h3>บัญชีและข้อมูลการแสดงผล</h3>
+      <p>
+        แอปบน iPhone หรือ iPad เก็บทะเบียนบัญชีและการตั้งค่าไว้ในค่า preference ในเครื่องของแอป สิ่งที่อาจมีได้ขึ้นอยู่กับว่าผู้ให้บริการส่งอะไรกลับมาและสิ่งที่คุณกรอก ได้แก่
+      </p>
+      <ul>
+        <li>รหัสบัญชีที่สร้างขึ้นในเครื่องและลำดับของบัญชี;</li>
+        <li>ชื่อของผู้ให้บริการ;</li>
+        <li>ป้ายชื่อตัวตนที่ผู้ให้บริการส่งมา ซึ่งอาจเป็นชื่อหรือที่อยู่อีเมล; และ</li>
+        <li>ชื่อที่แสดงผลแบบกำหนดเองแบบสมัครใจ</li>
+      </ul>
+      <p>
+        QuotaGlance ใช้ข้อมูลนี้เพื่อแยกแยะบัญชีที่บันทึกไว้และสร้างข้อมูลกำกับสำหรับการแสดงผลบนแผงควบคุม วิดเจ็ต แอปบน Watch และคอมพลิเคชัน ข้อมูลภาพนิ่งที่ถูกแชร์จะประกอบด้วยชื่อที่แสดงผล ไม่ใช่ข้อมูลรับรอง OAuth เมื่อตัวตนของผู้ให้บริการเป็นที่อยู่อีเมลและไม่ได้ตั้งชื่อกำหนดเอง ตรรกะการตั้งชื่อที่แสดงผลในปัจจุบันจะตัดโดเมนออกก่อนเผยแพร่ชื่อนั้นในข้อมูลภาพนิ่งที่ถูกแชร์
+      </p>
+
+      <h3>ข้อมูลการใช้งานและการปรับปรุงข้อมูล</h3>
+      <p>QuotaGlance ประมวลผลหน้าต่างการใช้งานที่ผู้ให้บริการที่เชื่อมต่อส่งกลับมา ข้อมูลภาพนิ่งในเครื่องอาจประกอบด้วย</p>
+      <ul>
+        <li>ผู้ให้บริการและรหัสบัญชีที่สร้างขึ้นในเครื่อง;</li>
+        <li>เปอร์เซ็นต์การใช้งานหรือโควตาที่เหลือของหน้าต่าง 5 ชั่วโมง/เซสชัน และหน้าต่างรายสัปดาห์ที่มี;</li>
+        <li>วันเวลาที่รีเซ็ตซึ่งผู้ให้บริการส่งมา หากมี; และ</li>
+        <li>เวลาของการปรับปรุงข้อมูลที่สำเร็จล่าสุด</li>
+      </ul>
+      <p>
+        หน้าต่างการใช้งานหรือวันเวลาที่รีเซ็ตที่ไม่มีการส่งมาจะคงไม่พร้อมใช้ต่อไป QuotaGlance ไม่ได้สร้างวันเวลาที่รีเซ็ตขึ้นเองเมื่อผู้ให้บริการไม่ได้ส่งมา
+      </p>
+
+      <h3>ประวัติการใช้งานในเครื่อง</h3>
+      <p>แอปเก็บตัวอย่างการปรับปรุงข้อมูลที่สำเร็จไว้ในค่า preference ในเครื่องของแอป เพื่อแสดงการใช้เมื่อเร็ว ๆ นี้และประมาณจังหวะการใช้ ตัวอย่างหนึ่งชุดประกอบด้วยผู้ให้บริการ รหัสบัญชีในเครื่อง หน้าต่างการใช้แบบเซสชันและแบบรายสัปดาห์ที่มีพร้อมวันเวลาที่รีเซ็ต และเวลาอัปเดตของมัน ประวัติไม่ได้เก็บข้อมูลรับรอง OAuth หรือป้ายชื่อตัวตนของบัญชี และไม่ใช่ฐานข้อมูลประวัติระยะไกลที่ QuotaGlance เป็นผู้ดูแล</p>
+
+      <p>เมื่อมีการประมวลผลตัวอย่างใหม่ แอปจะลบตัวอย่างที่เก็บไว้ซึ่งเวลาอัปเดตเก่าเกินเจ็ดวัน และเก็บไว้ทั้งหมดไม่เกิน 2,000 ตัวอย่าง นี่เป็นการจัดล้างระหว่างประมวลผลตัวอย่าง ไม่ใช่บริการลบงานเบื้องหลังที่จับเวลา ตัวอย่างที่เก่ากว่าอาจคงอยู่หากไม่มีตัวอย่างใหม่ถูกประมวลผล ขั้นตอนการลบบัญชีจะล้างประวัติของบัญชี การเชื่อมต่อใหม่สำเร็จจะล้างประวัติของบัญชีด้วยเมื่อแอปไม่สามารถยืนยันว่าเป็นบัญชีของผู้ให้บริการบัญชีเดียวกัน ซึ่งอาจเกิดขึ้นเมื่อรหัสบัญชีของผู้ให้บริการเปลี่ยนไปหรือไม่พร้อมใช้</p>
+
+      <h3>ค่า preference และข้อมูลสิทธิ์การเข้าถึง</h3>
+      <p>
+        ค่า preference ในเครื่องของแอปอาจประกอบด้วยภาษาที่เลือก ช่วงการปรับปรุงข้อมูลอัตโนมัติ ผู้ให้บริการหรือบัญชีที่เลือก ขีดจำกัดการแสดงผลของวิดเจ็ต/Watch และการเลือกบัญชีสำหรับ Apple Watch
+      </p>
+      <p>
+        ข้อมูลภาพนิ่งที่ถูกแชร์ยังมีระดับการเข้าถึงปัจจุบัน คือ Free, Trial หรือ Lifetime Pro และหากเป็น Trial ที่ยังอยู่ จะมีวันหมดอายุรวมอยู่ด้วย ทำให้วิดเจ็ตและหน้าจอต่าง ๆ บน Watch ใช้สิทธิ์ฟีเจอร์ที่ถูกต้องโดยไม่ต้องได้รับรายละเอียดการชำระเงินของ StoreKit
+      </p>
+      <p>
+        QuotaGlance ยังเก็บเวลาที่เกิดสูงสุดที่เคยพบหนึ่งค่าในรายการแยกต่างหากของพวงกุญแจที่จำกัดเฉพาะอุปกรณ์ หลังมีการธุรกรรมของ Trial ที่ตรวจสอบแล้ว เวลาที่ใช้ (timestamp) นี้ใช้เพื่อลดการถอยนาฬิกาของอุปกรณ์ในการทดลองใช้ Trial เจ็ดวันเท่านั้น ไม่ได้มีข้อมูลบัตรชำระเงิน และไม่ได้สร้างหรือเริ่ม Trial ใหม่
+      </p>
+
+      <h3>ทางลัดหน้าต่างการใช้งานและบันทึกการส่งต่องาน</h3>
+      <p>สำหรับการเริ่มหน้าต่างการใช้งานแบบสมัครใจ QuotaGlance จะเก็บชื่อทางลัดของทุกบัญชีในเครื่อง บันทึกการส่งต่องาน และเวลาที่เปิดแอปล่าสุดไว้ในค่า preference ในเครื่องของแอป บันทึกนี้จะประกอบด้วยรหัสความพยายามแบบสุ่ม รหัสบัญชีในเครื่อง ผู้ให้บริการ เวลาเริ่มต้น เวลาของรีเซ็ตก่อนหน้าเมื่อมี สถานะ และการได้รับ callback หรือไม่</p>
+
+      <p>เมื่อคุณเลือกเรียกใช้ทางลัดของ Claude ที่ตั้งค่าไว้ QuotaGlance จะส่งชื่อของทางลัด ข้อมูลป้อนคงที่ “Hi” และ URL กลับผลที่มีย่อยรหัสความพยายามแบบสุ่มและหมวดหมู่ผลลัพธ์ไปยังแอป Shortcuts ของ Apple ทางลัดที่คุณตั้งค่าจะเป็นผู้กำหนดการกระทำถัดไปและบัญชีที่ Ask Claude ใช้ QuotaGlance ตรวจสอบการกระทำทุกขั้นในทางลัดที่ปรับแต่งเองไม่ได้ แอปไม่ได้ส่งข้อมูลรับรอง OAuth ของผู้ให้บริการไปยัง Shortcuts และไม่ได้ส่งคำขออนุมานโดยตรงเป็นส่วนหนึ่งของการส่งต่อนี้ ส่วนของ Codex ฟีเจอร์นี้จะเปิดหน้าทางการของ Codex ข้อความถูกส่งโดยคุณ ไม่ใช่โดย QuotaGlance</p>
+
+      <p>callback อาจนำผลลัพธ์ของทางลัดหรือข้อความข้อผิดพลาดกลับมา QuotaGlance ไม่ได้เก็บหรือแสดงเนื้อหานั้นในบันทึกการส่งต่องาน แอปจะตรวจสอบรหัสความพยายามและหมวดหมู่ผลลัพธ์ แล้วใช้การปรับปรุงข้อมูลการใช้งานตามปกติของตนเองเพื่อตรวจหาหน้าต่างการใช้งานใหม่ การเปิดแอปหรือการได้รับ callback ไม่ได้พิสูจน์ว่ามีการส่งข้อความ</p>
+
+      <p>การล้างบันทึกการส่งต่องานจะไม่ลบชื่อทางลัดที่บันทึกไว้หรือเวลาที่เปิดแอปล่าสุด ไม่ได้หยุดทางลัดที่ทำงานอยู่แล้ว และไม่ย้อนการใช้งานที่เกิดขึ้นแล้วในฝั่งผู้ให้บริการ การยกเลิกหรือข้อผิดพลาดอาจทิ้งบันทึกที่ยังไม่ได้รับการตรวจสอบไว้ เพื่อไม่ให้ความพยายามใหม่ถูกเริ่มขึ้นโดยไม่ตั้งใจ การเชื่อมต่อกับบัญชีผู้ให้บริการบัญชีเดิมที่ระบุได้จะเก็บบันทึกนั้นไว้ การลบบัญชี หรือการเชื่อมต่อใหม่สำเร็จที่ถือว่า เป็นบัญชีผู้ให้บริการที่ต่างออกไปหรือระบุไม่ได้ จะลบบันทึกการส่งต่องานและชื่อทางลัดของบัญชี เวลาเปิดแอปล่าสุดในระดับทั้งแอปยังคงไว้เพื่อกันการเปิดซ้ำ การจัดเก็บข้อมูลสำรองและการลบค่า preference ในเครื่องของแอปยังขึ้นอยู่กับการตั้งค่าและพฤติกรรมของระบบปฏิบัติการด้วย</p>
+
+      <h2>ตำแหน่งที่เก็บและแชร์ข้อมูลในเครื่อง</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ตำแหน่งหรือการถ่ายโอน</th><th>ขอบเขตข้อมูลปัจจุบัน</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>พวงกุญแจของ iPhone หรือ iPad</td><td>ข้อมูลรับรอง OAuth ของผู้ให้บริการ; เวลาที่ใช้แยกต่างหากเพื่อป้องกันนาฬิกาของ Trial</td></tr>
+            <tr><td>ค่า preference ของแอปบน iPhone หรือ iPad</td><td>ทะเบียนบัญชีและข้อมูลกำกับตัวตน/ชื่อกำหนดเอง; การตั้งค่าภาษาและการปรับปรุงข้อมูล</td></tr>
+            <tr><td>App Group ของ iPhone/iPad</td><td><code>SnapshotEnvelope</code> ที่ไม่มีข้อมูลรับรอง การเลือกวิดเจ็ต ขีดจำกัดการแสดงผล และการเลือกบัญชีของ Watch</td></tr>
+            <tr><td>WatchConnectivity</td><td><code>SnapshotEnvelope</code> แบบเข้ารหัสที่ไม่มีข้อมูลรับรอง และข้อความขอ/ผลการปรับปรุงข้อมูล</td></tr>
+            <tr><td>แคช App Group ของ Apple Watch</td><td><code>SnapshotEnvelope</code> ที่ไม่มีข้อมูลรับรอง ซึ่งแอปบน Watch และคอมพลิเคชันนำไปใช้</td></tr>
+            <tr><td>WidgetKit และคอมพลิเคชัน</td><td>การแสดงผลข้อมูลภาพนิ่งที่เก็บไว้ในเครื่องเท่านั้น ไม่ได้ทำการ OAuth ของผู้ให้บริการหรือขอข้อมูลการใช้งานจากผู้ให้บริการ</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        <code>SnapshotEnvelope</code> ที่ถูกแชร์ประกอบด้วยหน้าต่างโควตา วันเวลาการรีเซ็ตและอัปเดต ข้อมูลกำกับการแสดงผลของบัญชี รหัสบัญชีที่สร้างในเครื่อง การเลือกของ Watch ขีดจำกัดการแสดงผล ระดับการเข้าถึง และวันหมดอายุของ Trial ที่ยังอยู่ ไม่รวมโทเคนเข้าถึง โทเคนรีเฟรช รหัสบัญชีผู้ให้บริการที่มาจากข้อมูลรับรอง scope OAuth ที่ได้รับอนุญาต หรือวันหมดอายุของโทเคน
+      </p>
+
+      <h2>เซิร์ฟเวอร์ของ QuotaGlance ระบบวิเคราะห์ การโฆษณา และการติดตาม</h2>
+      <p>
+        การทำงานปัจจุบันของ QuotaGlance ไม่มีแบ็กเอนด์ที่เป็นของ QuotaGlance เอง ไม่ได้รวม SDK โฆษณา ระบบวิเคราะห์ข้อมูล หรือการติดตาม และไม่รักษาฐานข้อมูลประวัติการใช้งานระยะไกล
+      </p>
+      <p>
+        เอกสารแจ้งแนวปฏิบัติความเป็นส่วนตัวของแอป วิดเจ็ต iPhone/iPad แอปบน Watch และคอมพลิเคชันของ Watch ระบุว่าปิดการติดตามและไม่มีประเภทข้อมูลที่เก็บรวบรวม เอกสารเหล่านี้แจ้งการเข้าถึง UserDefaults เพื่อการทำงานของแอป ข้อความเหล่านี้กล่าวถึงโค้ดปัจจุบันของ QuotaGlance ไม่ได้บรรยายหรือควบคุมแนวปฏิบัติแยกของแต่ละ OpenAI, Anthropic หรือ Apple
+      </p>
+
+      <h2>บริการของบุคคลที่สาม</h2>
+      <p>
+        คุณเป็นผู้เลือกว่าจะเชื่อมต่อบัญชี OpenAI/ChatGPT/Codex หรือบัญชี Anthropic/Claude ผู้ให้บริการจะได้รับคำขอ OAuth และคำขอข้อมูลที่จำเป็นต่อการอนุญาตการเชื่อมต่อ รีเฟรชข้อมูลรับรอง และส่งข้อมูลโควตากลับ คำขอเหล่านั้นและการจัดการข้อมูลบัญชีและข้อมูลเครือข่ายโดยผู้ให้บริการอยู่ใต้ policies และข้อกำหนดของผู้ให้บริการเอง QuotaGlance ไม่ได้ควบคุมแนวปฏิบัตินั้น
+      </p>
+      <p>หากคุณใช้การส่งต่องานไปยังทางลัดของ Claude แบบสมัครใจ แอป Shortcuts ของ Apple จะได้รับชื่อทางลัด ข้อมูลป้อนคงที่ และ URL callback ดังที่อธิบายไว้ด้านบน คำขอ Ask Claude ในภายหลังและการกระทำอื่นที่คุณวางไว้ในทางลัดนั้นถูกดำเนินการโดยแอปและบริการนั้นภายใต้การตั้งค่า นโยบาย และข้อกำหนดของตนเอง การตั้งค่าและบันทึกเพิ่มจากการส่งต่อนี้ไม่ถูกเพิ่มเข้าไปในข้อมูลภาพนิ่งของวิดเจ็ตหรือของ Apple Watch ของ QuotaGlance</p>
+      <ul>
+        <li><a href="https://openai.com/policies/">นโยบายและข้อกำหนดของ OpenAI</a></li>
+        <li><a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">นโยบายและข้อกำหนดของ Anthropic</a></li>
+      </ul>
+      <p>
+        การซื้อและการกู้คืนใช้บริการ StoreKit และ App Store ของ Apple Apple เป็นผู้ดำเนินการการชำระเงิน บัญชี การซื้อ การคืนเงิน และข้อมูลที่เกี่ยวกับ App Store ตามนโยบายของ Apple QuotaGlance ไม่ได้รับข้อมูลบัตรชำระเงินของคุณ
+      </p>
+      <ul>
+        <li><a href="https://www.apple.com/legal/internet-services/">ข้อกำหนดของ Apple Media Services</a></li>
+        <li><a href="https://www.apple.com/legal/privacy/data/en/appstore/">App Store กับความเป็นส่วนตัว</a></li>
+      </ul>
+
+      <h2>การเก็บรักษาและการลบ</h2>
+      <p>
+        QuotaGlance เก็บข้อมูลบัญชีในเครื่องและข้อมูลภาพนิ่งที่สำเร็จล่าสุดไว้จนกว่าจะถูกแทนที่ บัญชีถูกลบ ข้อมูลที่เกี่ยวข้องของแอปถูกล้าง หรือแอปถูกถอนการติดตั้ง ทั้งนี้ขึ้นกับพฤติกรรมของแพลตฟอร์มที่อธิบายด้านล่าง แอปยังเก็บตัวอย่างประวัติการใช้งานในเครื่องและการตั้งค่าการส่งต่องานของหน้าต่างการใช้งานที่อธิบายไว้ด้านล่างด้วย บันทึกเหล่านี้มีพฤติกรรมการจัดล้างของตนเอง การลบบัญชีจะล้างประวัติ บันทึกการส่งต่องาน และชื่อทางลัดที่บันทึกไว้ของบัญชีนั้นหลังจากแอปทำงานเสร็จแล้ว ไม่ได้เพิกถอนการอนุญาตในฝั่งผู้ให้บริการและไม่ได้หยุดทางลัดที่ทำงานอยู่แล้ว
+      </p>
+      <p>
+        เมื่อคุณลบบัญชีปัจจุบันใน QuotaGlance แอปจะลบข้อมูลรับรอง OAuth ของบัญชีนั้นออกจากพวงกุญแจของ iPhone หรือ iPad ถอดบัญชีออกจากทะเบียนในเครื่องและข้อมูลภาพนิ่งปัจจุบันของ App Group บน iPhone/iPad ปรับปรุงการเลือก และเผยแพร่ข้อมูลภาพนิ่งใหม่ที่ไม่ใช่ข้อมูลรับรองไปให้วิดเจ็ตและ Apple Watch การส่งมอบผ่าน WatchConnectivity และ WidgetKit ถูกจัดตารางโดย Apple ข้อมูลบัญชีที่เคยค้างอยู่ในแคชจึงอาจยังแสดงบน Watch หรือวิดเจ็ตจนกว่าข้อมูลภาพนิ่งหรือเส้นเวลาที่อัปเดตจะถูกส่งไปถึง การลบบัญชีออกจาก QuotaGlance ไม่ได้เพิกถอนการอนุญาตในฝั่งผู้ให้บริการในตัวมันเอง หากต้องการเพิกถอนที่นั่นด้วย ให้ใช้การควบคุมบัญชีของผู้ให้บริการ
+      </p>
+      <p>
+        แอปมีเส้นทางโยกย้ายสำหรับข้อมูลรับรองที่ถูกสร้างโดยรูปแบบการจัดเก็บแบบเก่าที่แยกตามผู้ให้บริการเท่านั้น การโยกย้ายนั้นตั้งใจเก็บบันทึกแบบเก่าในพวงกุญแจไว้หลังจากคัดลอกไปยังพื้นที่จัดเก็บรายบัญชีแล้ว เส้นทางลบบัญชีปัจจุบันจะลบรายการรายบัญชี แต่ไม่ได้จัดการกับรายการเก่าที่ยังเก็บไว้ ผู้ที่ใช้เวอร์ชันที่เคยทำการโยกย้ายนี้ควรทราบว่ารายการเก่าอาจยังอยู่ในพวงกุญแจ
+      </p>
+      <p>
+        การถอนการติดตั้งแอปบน iPhone หรือ iPad ปกติจะลบค่า preference ของคอนเทนเนอร์ของแอปและของ App Group ส่วนการถอนการติดตั้งแอปบน Watch ปกติจะลบแคชเฉพาะบน Watch ของมัน รายการในพวงกุญแจถูกจัดการแยกโดยระบบปฏิบัติการ และอาจคงอยู่ได้แม้ลบแอปไปแล้วติดตั้งใหม่ การตั้งค่า <code>ThisDeviceOnly</code> ป้องกันไม่ให้รายการเหล่านี้โอนไปยังอุปกรณ์อื่นผ่านข้อมูลสำรอง แต่ไม่ได้รับประกันว่าจะถูกลบเมื่อถอนการติดตั้ง ด้วยเหตุนี้ เมื่อทำได้ ให้ลบบัญชีที่เชื่อมต่อใน QuotaGlance ก่อนถอนการติดตั้ง และใช้การควบคุมของผู้ให้บริการเพื่อเพิกถอนการอนุญาตหากจำเป็น
+      </p>
+
+      <h2>ความปลอดภัย</h2>
+      <p>
+        QuotaGlance พึ่งพาการป้องกันของ Apple ได้แก่ พวงกุญแจ คอนเทนเนอร์ของแอป App Group และ WatchConnectivity คำขอเครือข่ายไปยังผู้ให้บริการใช้ HTTPS ส่วนขั้นตอน OAuth ใช้ callback แบบ loopback บน localhost ในเครื่องเดียวกัน ไม่มีวิธีจัดเก็บหรือส่งข้อมูลใดที่รับประกันได้ว่าปลอดภัยอย่างสมบูรณ์ และความปลอดภัยของบัญชีบุคคลที่สามยังขึ้นกับผู้ให้บริการและวิธีปฏิบัติของคุณกับบัญชีของตนเอง
+      </p>
+
+      <h2>การเปลี่ยนแปลงนโยบายนี้</h2>
+      <p>
+        นโยบายนี้ได้รับการอัปเดตได้เมื่อการนำ QuotaGlance ไปใช้ ผู้ให้บริการที่รองรับ สินค้า StoreKit หรือข้อผูกพันทางกฎหมายเปลี่ยนแปลงไป ควรอัปเดตวันที่มีผลใช้บังคับด้านบนเมื่อเผยแพร่นโยบายฉบับแก้ไข
+      </p>
+
+      <h2>ติดต่อเรา</h2>
+      <p>
+        หากมีคำถามหรือคำขอเกี่ยวกับความเป็นส่วนตัว ติดต่อ
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>
+        รายงานข้อบกพร่องและข้อเรียกร้องด้านฟังก์ชันยังส่งผ่าน
+        <a href="https://github.com/songlabs/QuotaGlance/issues">ตัวจัดการ issue สาธารณะบน GitHub</a> ได้ด้วย
+      </p>
+      <p>
+        นโยบายนี้ยึดตามการนำโค้ดต้นฉบับของโปรเจ็กต์ไปใช้ ณ วันที่มีผลใช้บังคับ และแนะนำให้ตรวจทานทางกฎหมายเมื่อจำเป็นสำหรับเขตอำนาจและการจำหน่ายของผู้เผยแพร่
+      </p>
+</section>
+
+</main>
 
     <footer>
       <p><a href="/QuotaGlance/">Back to QuotaGlance</a></p>

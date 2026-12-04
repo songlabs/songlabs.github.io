@@ -15,8 +15,17 @@ section{margin-bottom:56px} hr{margin:48px 0;border:0;border-top:1px solid #ddd}
 <h1>PanPan Photos Privacy Policy</h1>
 <p class="effective-date">Effective date: November 7, 2026</p>
 <nav>
-<a href="#ja">日本語</a><a href="#en">English</a><a href="#ko">한국어</a>
-<a href="#zh-hans">简体中文</a><a href="#zh-hant">繁體中文</a>
+<a href="#en">English</a>
+<a href="#zh-hans">简体中文</a>
+<a href="#zh-hant">繁體中文</a>
+<a href="#ja">日本語</a>
+<a href="#ko">한국어</a>
+<a href="#es">Español</a>
+<a href="#de">Deutsch</a>
+<a href="#fr">Français</a>
+<a href="#pt-BR">Português (Brasil)</a>
+<a href="#it">Italiano</a>
+<a href="#th">ไทย</a>
 </nav>
 
 <section id="ja">
@@ -161,6 +170,204 @@ section{margin-bottom:56px} hr{margin:48px 0;border:0;border-top:1px solid #ddd}
 <p>PanPan Photos 不會自動刪除 Apple Photos 中的項目。刪除、系統隱藏狀態修改及 Vault 還原都由使用者主動執行。Pro 購買使用 Apple StoreKit，由 Apple 處理付款。</p>
 <h3>本機資料與聯絡</h3>
 <p>設定、使用額度記錄、相片評分、分析快取和 Vault 中繼資料可能保存在裝置本機，不會傳送至開發者伺服器。照片權限可隨時在 iOS「設定」中修改。</p>
+<p>Email: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a></p>
+</section>
+<hr>
+
+
+<section id="es">
+<h2>Español</h2>
+<p>PanPan Photos es una app para iPhone que sirve para organizar las fotos y los videos de Fotos de Apple, evaluar la calidad de las fotos, revisar las fotos similares o duplicadas y guardar contenido seleccionado en PanPan Vault, una bóveda privada que está en el dispositivo.</p>
+<h3>Procesamiento de datos</h3>
+<p>El análisis de fotos y videos, la generación de miniaturas, la puntuación de calidad, el análisis de similitud y la verificación de duplicados se realizan en el dispositivo del usuario. PanPan Photos no sube fotos ni videos a servidores operados por el desarrollador y no usa IA en la nube. No requiere cuenta de usuario y no usa SDK de publicidad, SDK de análisis ni seguimiento entre apps o entre sitios web.</p>
+<h3>Fototeca e iCloud Photos</h3>
+<p>El acceso de lectura y escritura de PhotoKit se usa para mostrar, organizar y analizar el contenido, y para el borrado iniciado por el usuario, los cambios de estado oculto del sistema y la restauración desde Vault. Con Acceso limitado, solo se procesan los elementos que el usuario permite.</p>
+<p>Si un elemento existe solo en iCloud Photos, los servicios de sistema de Apple pueden obtenerlo del iCloud del propio usuario cuando este lo ve de forma explícita, verifica recursos duplicados o lo importa a Vault. Esos recursos no se envían al desarrollador.</p>
+<h3>Análisis de fotos y datos relacionados con la cara</h3>
+<p>Puede usarse Apple Vision en el dispositivo para procesar señales como las huellas de características de la imagen y la calidad de captura de la cara, para las funciones de calidad, composición y similitud. PanPan Photos no identifica personas, no hace reconocimiento facial para verificar identidades ni crea bases de datos de caras por persona.</p>
+<p>Los datos de análisis y las imágenes relacionados con la cara no se envían al desarrollador ni se venden o comparten con terceros. Los resultados derivados, como las puntuaciones de calidad y de similitud, pueden guardarse localmente para evitar análisis repetidos innecesarios.</p>
+<h3>PanPan Vault</h3>
+<p>Cuando el dispositivo lo admite, el contenido importado a Vault se guarda localmente con los recursos originales de Fotos de Apple, sin recodificar. Los archivos de Vault usan iOS Data Protection y quedan excluidos de la copia de seguridad del sistema.</p>
+<p>La autenticación de Vault usa <code>deviceOwnerAuthentication</code> de iOS. Las credenciales de Face ID, Touch ID y del código del dispositivo las gestiona iOS. PanPan Photos no recibe ni guarda plantillas biométricas.</p>
+<p>El contenido de Vault se conserva en el dispositivo hasta que tú lo eliminas. Los archivos locales de Vault siguen excluidos de la copia de seguridad del sistema del dispositivo. Si activas la copia de seguridad de Vault, la app también puede guardar copias de seguridad cifradas de Vault en tu propio iCloud Drive. Esta copia opcional es independiente de iCloud Fotos y no sube tu contenido multimedia a un servidor operado por el desarrollador.</p>
+
+<p>Las copias de seguridad nuevas usan un secreto de recuperación generado al azar que se guarda como un elemento sincronizable del llavero de iCloud. La app también mantiene una caché de claves aparte, solo del dispositivo, para el uso local. Recuperar en otra instalación depende de tener acceso, a través de tus servicios de Apple, a la copia de seguridad y al secreto de recuperación necesario. Que la clave se pueda leer en este dispositivo no significa que haya llegado a otro. Las copias de seguridad antiguas basadas en contraseña pueden requerir su contraseña original.</p>
+
+<p>Desactivar la copia de seguridad no elimina las versiones ya existentes en iCloud, ni el secreto de recuperación del llavero, ni la caché de claves solo del dispositivo. Quitar un elemento del Vault local no borra las copias que haya en las copias de seguridad en la nube ya creadas. La app no ofrece el borrado automático de esas versiones existentes en la nube. Gestiona el almacenamiento en la nube con los controles que ofrece Apple. Desinstalar la app no es una solicitud para eliminar copias de seguridad en la nube ni elementos del llavero; su conservación también depende de los servicios y ajustes de Apple.</p>
+
+<p>Eliminar la app, perder o dañar el dispositivo, o perder el acceso a la copia de seguridad, a la clave de recuperación necesaria o a la contraseña original puede impedir la recuperación. Guarda aparte los originales importantes. Activar la copia de seguridad no garantiza que todos los cambios locales hayan terminado de subirse.</p>
+<h3>Borrado, estado oculto y restauración</h3>
+<p>PanPan Photos nunca elimina automáticamente elementos de Fotos de Apple. El borrado se solicita por PhotoKit solo tras una acción explícita del usuario y su confirmación. Los cambios de estado oculto del sistema y la restauración de Vault a Fotos también los inicia el usuario.</p>
+<h3>Compras</h3>
+<p>Las compras de Pro usan Apple StoreKit. Apple procesa el pago, mientras que PanPan Photos comprueba en el dispositivo el derecho de uso de la compra. El desarrollador no opera un servidor de pagos aparte que recopile información de pago.</p>
+<h3>Datos locales y borrado</h3>
+<p>Los ajustes, los registros de límite de uso, las valoraciones de fotos, las cachés de análisis y los metadatos de Vault pueden guardarse localmente según lo que necesite el funcionamiento de la app, y no se envían a servidores operados por el desarrollador. El contenido de Fotos de Apple se gestiona en la app Fotos, los elementos de Vault se pueden eliminar en PanPan Photos y el permiso de Fotos se puede cambiar cuando quieras en Ajustes de iOS.</p>
+<h3>Contacto</h3>
+<p>Email: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a></p>
+</section>
+
+<hr>
+
+<section id="de">
+<h2>Deutsch</h2>
+<p>PanPan Photos ist eine iPhone-App zum Organisieren von Fotos und Videos in Apple Fotos, zum Bewerten der Fotoqualität, zum Prüfen ähnlicher oder doppelter Fotos und zum Speichern ausgewählter Medien im privaten, lokalen PanPan Vault.</p>
+<h3>Datenverarbeitung</h3>
+<p>Die Analyse von Fotos und Videos, das Erzeugen von Miniaturbildern, die Qualitätsbewertung, die Ähnlichkeitsanalyse und die Duplikatsprüfung laufen auf dem Gerät des Nutzers. PanPan Photos lädt keine Fotos oder Videos auf vom Entwickler betriebene Server hoch und nutzt keine Cloud-KI. Es ist kein Nutzerkonto erforderlich; es werden keine Werbe-SDKs, keine Analyse-SDKs und kein geräteübergreifendes Tracking über Apps oder Websites hinweg verwendet.</p>
+<h3>Fotomediathek und iCloud Fotos</h3>
+<p>Der Lese- und Schreibzugriff über PhotoKit wird zum Anzeigen, Organisieren und Analysieren der Medien verwendet sowie für das vom Nutzer ausgelöste Löschen, das Ändern des systemseitigen Ausgeblendet-Status und das Wiederherstellen aus dem Vault. Bei eingeschränktem Zugriff werden nur die vom Nutzer erlaubten Objekte verarbeitet.</p>
+<p>Existiert ein Objekt nur in iCloud Fotos, rufen die Apple-Systemdienste es möglicherweise aus dem iCloud-Konto des Nutzers ab, wenn dieser es ausdrücklich anzeigt, Duplikate prüft oder in den Vault importiert. Diese Ressourcen werden nicht an den Entwickler gesendet.</p>
+<h3>Fotoanalyse und gesichtsbezogene Daten</h3>
+<p>Apple Vision kann auf dem Gerät eingesetzt werden, um Signale wie Bild-Merkmalsabdrücke und die Aufnahmequalität von Gesichtern für die Funktionen Fotoqualität, Bildaufbau und Ähnlichkeit zu verarbeiten. PanPan Photos erkennt keine Personen, betreibt keine Gesichtserkennung zur Identitätsprüfung und legt keine Gesichtsdatenbanken pro Person an.</p>
+<p>Gesichtsbezogene Analysedaten und Bilder werden nicht an den Entwickler gesendet und nicht an Dritte verkauft oder weitergegeben. Abgeleitete Ergebnisse wie Qualitäts- und Ähnlichkeitswerte können lokal gespeichert werden, um unnötige Neuanalysen zu vermeiden.</p>
+<h3>PanPan Vault</h3>
+<p>Soweit unterstützt, werden die in den Vault importierten Medien lokal mit den Originalressourcen aus Apple Fotos und ohne Neukodierung gespeichert. Vault-Dateien nutzen den iOS-Datenschutz und sind von der Systemsicherung ausgeschlossen.</p>
+<p>Die Vault-Authentifizierung verwendet <code>deviceOwnerAuthentication</code> von iOS. Face ID, Touch ID und Gerätecode werden von iOS verwaltet. PanPan Photos erhält oder speichert keine biometrischen Vorlagen.</p>
+<p>Der Vault-Inhalt bleibt lokal, bis Sie ihn löschen. Lokale Vault-Dateien bleiben von der Systemsicherung des Geräts ausgeschlossen. Wenn Sie die Vault-Sicherung aktivieren, kann die App verschlüsselte Vault-Sicherungen auch in Ihrem eigenen iCloud Drive ablegen. Diese optionale Sicherung ist getrennt von iCloud Fotos und lädt Ihre Medien nicht auf einen vom Entwickler betriebenen Server.</p>
+
+<p>Neue Sicherungen verwenden ein zufällig erzeugtes Wiederherstellungsgeheimnis, das als synchronisierbarer iCloud-Schlüsselbundeintrag gespeichert wird. Die App hält zudem einen separaten, nur auf dem Gerät liegenden Schlüssel-Cache für die lokale Verwendung bereit. Eine Wiederherstellung in einer anderen Installation setzt voraus, dass Sie über Ihre Apple-Dienste auf die Sicherung und das benötigte Wiederherstellungsgeheimnis zugreifen können. Dass der Schlüssel auf diesem Gerät lesbar ist, bedeutet nicht, dass er auf einem anderen Gerät angekommen ist. Ältere kennwortbasierte Sicherungen benötigen möglicherweise ihr ursprüngliches Kennwort.</p>
+
+<p>Das Deaktivieren der Sicherung löscht keine vorhandenen iCloud-Sicherungsversionen, kein Wiederherstellungsgeheimnis im Schlüsselbund und keinen Schlüssel-Cache auf dem Gerät. Wenn Sie ein Objekt aus dem lokalen Vault entfernen, bleiben die Kopien in zuvor erstellten Cloud-Sicherungen bestehen. Die App bietet kein automatisches Löschen dieser vorhandenen Cloud-Versionen. Verwalten Sie den Cloud-Speicher über die von Apple bereitgestellten Funktionen. Das Deinstallieren der App ist keine Aufforderung, Cloud-Sicherungen oder Schlüsselbundeinträge zu löschen; deren Aufbewahrung hängt auch von Apples Diensten und Einstellungen ab.</p>
+
+<p>Das Löschen der App, der Verlust oder die Beschädigung eines Geräts oder der Verlust des Zugriffs auf die Sicherung, den benötigten Wiederherstellungsschlüssel oder das ursprüngliche Kennwort kann die Wiederherstellung verhindern. Bewahren Sie wichtige Originale separat auf. Eine aktivierte Sicherung garantiert nicht, dass jede lokale Änderung bereits hochgeladen wurde.</p>
+<h3>Löschen, Ausgeblendet-Status und Wiederherstellen</h3>
+<p>PanPan Photos löscht niemals automatisch Objekte aus Apple Fotos. Ein Löschen wird über PhotoKit nur nach ausdrücklicher Nutzeraktion und Bestätigung angefordert. Auch das systemseitige Ausblenden und das Wiederherstellen vom Vault in Fotos werden vom Nutzer ausgelöst.</p>
+<h3>Käufe</h3>
+<p>Pro-Käufe nutzen Apple StoreKit. Apple wickelt die Zahlung ab, während PanPan Photos den Kaufanspruch auf dem Gerät prüft. Der Entwickler betreibt keinen separaten Zahlungsserver, der Zahlungsinformationen sammelt.</p>
+<h3>Lokale Daten und Löschen</h3>
+<p>Einstellungen, Aufzeichnungen über Nutzungsgrenzen, Fotobewertungen, Analyse-Caches und Vault-Metadaten können für die Funktionsweise der App lokal gespeichert werden; sie werden nicht an vom Entwickler betriebene Server gesendet. Apple Fotos-Medien verwalten Sie in der Fotos-App, Vault-Objekte löschen Sie in PanPan Photos, und die Fotos-Berechtigung können Sie jederzeit in den iOS-Einstellungen ändern.</p>
+<h3>Kontakt</h3>
+<p>Email: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a></p>
+</section>
+
+<hr>
+
+<section id="fr">
+<h2>Français</h2>
+<p>PanPan Photos est une application iPhone pour organiser les photos et les vidéos de Photos d’Apple, évaluer la qualité des photos, passer en revue les photos similaires ou en double et conserver certains médias dans PanPan Vault, un coffre privé situé sur l’appareil.</p>
+<h3>Traitement des données</h3>
+<p>L’analyse des photos et vidéos, la génération des vignettes, la notation de qualité, l’analyse de similarité et la vérification des doublons sont effectuées sur l’appareil de l’utilisateur. PanPan Photos ne téléverse pas de photos ni de vidéos sur des serveurs gérés par le développeur et n’utilise pas d’IA dans le nuage. Elle n’exige pas de compte utilisateur et n’utilise ni SDK publicitaire, ni SDK de mesure d’audience, ni suivi entre applications ou entre sites web.</p>
+<h3>Photothèque et iCloud Photos</h3>
+<p>L’accès en lecture/écriture à PhotoKit sert à afficher, organiser et analyser les médias, ainsi qu’aux suppressions déclenchées par l’utilisateur, aux changements d’état masqué système et aux restaurations depuis le coffre. En mode Accès limité, seuls les éléments autorisés par l’utilisateur sont traités.</p>
+<p>Si un élément n’existe que dans iCloud Photos, les services système d’Apple peuvent le récupérer depuis l’iCloud de l’utilisateur lorsque celui-ci l’affiche explicitement, vérifie les doublons ou l’importe dans le coffre. Ces ressources ne sont pas envoyées au développeur.</p>
+<h3>Analyse photo et données liées au visage</h3>
+<p>Apple Vision peut être utilisé sur l’appareil pour traiter des signaux comme les empreintes de caractéristiques d’image et la qualité de capture du visage, pour les fonctions de qualité, de composition et de similarité. PanPan Photos n’identifie pas les personnes, ne fait pas de reconnaissance faciale pour vérifier une identité et ne constitue pas de bases de données de visages par personne.</p>
+<p>Les données d’analyse et les images liées au visage ne sont pas envoyées au développeur, ni vendues ou partagées avec des tiers. Les résultats dérivés, comme les notes de qualité et les résultats de similarité, peuvent être stockés en local pour éviter des analyses inutiles.</p>
+<h3>PanPan Vault</h3>
+<p>Lorsque c’est pris en charge, les médias importés dans le coffre sont stockés localement avec les ressources d’origine de Photos d’Apple, sans ré-encodage. Les fichiers du coffre utilisent la protection des données iOS et sont exclus de la sauvegarde système.</p>
+<p>L’authentification du coffre utilise <code>deviceOwnerAuthentication</code> d’iOS. Face ID, Touch ID et le code de l’appareil sont gérés par iOS. PanPan Photos ne reçoit ni ne conserve de gabarits biométriques.</p>
+<p>Le contenu du coffre reste sur l’appareil jusqu’à ce que vous le supprimiez. Les fichiers locaux du coffre restent exclus de la sauvegarde système de l’appareil. Si vous activez la sauvegarde du coffre, l’application peut aussi enregistrer des sauvegardes chiffrées du coffre dans votre propre iCloud Drive. Cette sauvegarde facultative est distincte d’iCloud Photos et ne téléverse pas vos médias sur un serveur géré par le développeur.</p>
+
+<p>Les nouvelles sauvegardes utilisent un secret de récupération généré aléatoirement, conservé comme élément synchronisable du trousseau iCloud. L’application garde également un cache de clés distinct, propre à l’appareil, pour l’usage local. Restaurer dans une autre installation suppose d’avoir accès, via vos services Apple, à la sauvegarde et au secret de récupération nécessaire. Le fait de pouvoir lire la clé sur cet appareil n’établit pas qu’elle ait atteint un autre appareil. Les anciennes sauvegardes basées sur un mot de passe peuvent exiger ce mot de passe d’origine.</p>
+
+<p>Désactiver la sauvegarde ne supprime ni les versions déjà existantes dans iCloud, ni le secret de récupération du trousseau, ni le cache de clés de l’appareil. Retirer un élément du coffre local n’efface pas les copies dans les sauvegardes cloud déjà créées. L’application ne propose pas de suppression automatique de ces versions existantes dans le nuage. Gérez le stockage cloud avec les outils fournis par Apple. Désinstaller l’application n’est pas une demande de suppression des sauvegardes cloud ou des éléments du trousseau ; leur conservation dépend aussi des services et réglages d’Apple.</p>
+
+<p>Supprimer l’application, perdre ou endommager un appareil, ou perdre l’accès à la sauvegarde, à la clé de récupération nécessaire ou au mot de passe d’origine peut empêcher toute restauration. Conservez séparément les originaux importants. Activer la sauvegarde ne garantit pas que toutes les modifications locales aient fini d’être téléversées.</p>
+<h3>Suppression, état masqué et restauration</h3>
+<p>PanPan Photos ne supprime jamais automatiquement d’éléments de Photos d’Apple. La suppression n’est demandée via PhotoKit qu’après une action explicite de l’utilisateur et sa confirmation. Les changements d’état masqué système et la restauration du coffre vers Photos sont également déclenchés par l’utilisateur.</p>
+<h3>Achats</h3>
+<p>Les achats Pro utilisent Apple StoreKit. Apple traite le paiement, tandis que PanPan Photos vérifie sur l’appareil le droit lié à l’achat. Le développeur n’exploite pas de serveur de paiement distinct qui collecterait des informations de paiement.</p>
+<h3>Données locales et suppression</h3>
+<p>Les réglages, les relevés de limite d’utilisation, les évaluations de photos, les caches d’analyse et les métadonnées du coffre peuvent être stockés localement selon les besoins de fonctionnement de l’application et ne sont pas envoyés à des serveurs gérés par le développeur. Les médias de Photos d’Apple se gèrent dans l’app Photos, les éléments du coffre se suppriment dans PanPan Photos et l’autorisation Photos peut être modifiée à tout moment dans Réglages iOS.</p>
+<h3>Contact</h3>
+<p>Email: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a></p>
+</section>
+
+<hr>
+
+<section id="pt-BR">
+<h2>Português (Brasil)</h2>
+<p>O PanPan Photos é um aplicativo para iPhone que organiza fotos e vídeos das Fotos da Apple, avalia a qualidade das fotos, confere fotos semelhantes ou duplicadas e guarda a mídia selecionada no PanPan Vault, um cofre privado que fica no dispositivo.</p>
+<h3>Processamento de dados</h3>
+<p>A análise de fotos e vídeos, a geração de miniaturas, a pontuação de qualidade, a análise de semelhança e a verificação de duplicados são feitas no dispositivo do usuário. O PanPan Photos não envia fotos nem vídeos para servidores operados pelo desenvolvedor e não usa IA na nuvem. Ele não exige conta de usuário e não usa SDKs de publicidade, SDKs de análise nem rastreamento entre aplicativos ou sites.</p>
+<h3>Fototeca e iCloud Fotos</h3>
+<p>O acesso de leitura e escrita do PhotoKit serve para exibir, organizar e analisar a mídia e para a exclusão iniciada pelo usuário, as mudanças de estado oculto do sistema e a restauração do Vault. No Acesso Limitado, somente os itens permitidos pelo usuário são processados.</p>
+<p>Se um item existir só no iCloud Fotos, os serviços de sistema da Apple podem obtê-lo do iCloud do próprio usuário quando ele o vê explicitamente, verifica recursos duplicados ou o importa para o Vault. Esses recursos não são enviados ao desenvolvedor.</p>
+<h3>Análise de fotos e dados relacionados ao rosto</h3>
+<p>O Apple Vision pode ser usado no dispositivo para processar sinais como impressões de características da imagem e a qualidade de captura do rosto, para os recursos de qualidade, composição e semelhança. O PanPan Photos não identifica pessoas, não faz reconhecimento facial para verificar identidade nem cria bancos de dados de rostos por pessoa.</p>
+<p>Dados de análise e imagens relacionados ao rosto não são enviados ao desenvolvedor nem vendidos ou compartilhados com terceiros. Resultados derivados, como pontuações de qualidade e de semelhança, podem ficar salvos localmente para evitar reanálises desnecessárias.</p>
+<h3>PanPan Vault</h3>
+<p>Quando há suporte, a mídia importada para o Vault fica salva localmente com os recursos originais das Fotos da Apple, sem recodificação. Os arquivos do Vault usam a Proteção de Dados do iOS e ficam fora do backup do sistema.</p>
+<p>A autenticação do Vault usa <code>deviceOwnerAuthentication</code> do iOS. As credenciais de Face ID, Touch ID e do código do dispositivo são gerenciadas pelo iOS. O PanPan Photos não recebe nem armazena modelos biométricos.</p>
+<p>O conteúdo do Vault fica no dispositivo até você excluí-lo. Os arquivos locais do Vault continuam fora do backup do sistema do dispositivo. Se você ativar o backup do Vault, o aplicativo também pode salvar backups criptografados do Vault no seu próprio iCloud Drive. Esse backup opcional é separado do iCloud Fotos e não envia sua mídia para um servidor operado pelo desenvolvedor.</p>
+
+<p>Os novos backups usam um segredo de recuperação gerado aleatoriamente, guardado como um item sincronizável do porta-chaves do iCloud. O aplicativo também mantém um cache de chaves à parte, só do dispositivo, para uso local. Restaurar em outra instalação depende de ter acesso, pelos seus serviços da Apple, ao backup e ao segredo de recuperação necessário. Conseguir ler a chave neste dispositivo não indica que ela tenha chegado a outro dispositivo. Backups antigos baseados em senha podem exigir a senha original.</p>
+
+<p>Desativar o backup não exclui as versões já existentes no iCloud, nem o segredo de recuperação no porta-chaves, nem o cache de chaves do dispositivo. Remover um item do Vault local não apaga as cópias em backups na nuvem já criados. O aplicativo não oferece exclusão automática dessas versões existentes na nuvem. Gerencie o armazenamento na nuvem pelos controles disponíveis da Apple. Desinstalar o aplicativo não é um pedido para excluir backups na nuvem nem itens do porta-chaves; a retenção deles também depende dos serviços e ajustes da Apple.</p>
+
+<p>Excluir o aplicativo, perder ou danificar o dispositivo, ou perder o acesso ao backup, à chave de recuperação necessária ou à senha original pode impossibilitar a restauração. Guarde separadamente os originais importantes. Ativar o backup não garante que todas as alterações locais tenham terminado de ser enviadas.</p>
+<h3>Exclusão, estado oculto e restauração</h3>
+<p>O PanPan Photos nunca exclui automaticamente itens das Fotos da Apple. A exclusão é solicitada pelo PhotoKit somente após ação explícita e confirmação do usuário. As mudanças de estado oculto do sistema e a restauração do Vault para as Fotos também são iniciadas pelo usuário.</p>
+<h3>Compras</h3>
+<p>As compras do Pro usam o Apple StoreKit. A Apple processa o pagamento, enquanto o PanPan Photos verifica a elegibilidade da compra no dispositivo. O desenvolvedor não opera um servidor de pagamentos à parte que colete informações de pagamento.</p>
+<h3>Dados locais e exclusão</h3>
+<p>Ajustes, registros de limite de uso, avaliações de fotos, caches de análise e metadados do Vault podem ficar salvos localmente conforme a necessidade de funcionamento do aplicativo e não são enviados a servidores operados pelo desenvolvedor. A mídia das Fotos da Apple é gerenciada no aplicativo Fotos, os itens do Vault podem ser excluídos no PanPan Photos e a permissão de Fotos pode ser mudada quando você quiser em Ajustes do iOS.</p>
+<h3>Contato</h3>
+<p>Email: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a></p>
+</section>
+
+<hr>
+
+<section id="it">
+<h2>Italiano</h2>
+<p>PanPan Photos è un’app per iPhone che serve a organizzare le foto e i video in Foto di Apple, valutare la qualità delle foto, rivedere le foto simili o duplicate e conservare i contenuti scelti in PanPan Vault, una cassaforte privata che si trova sul dispositivo.</p>
+<h3>Trattamento dei dati</h3>
+<p>L’analisi di foto e video, la generazione delle miniature, il punteggio di qualità, l’analisi di somiglianza e la verifica dei duplicati vengono eseguite sul dispositivo dell’utente. PanPan Photos non carica foto o video su server gestiti dallo sviluppatore e non usa IA nel cloud. Non richiede un account utente e non usa SDK pubblicitari, SDK di analisi né tracciamento tra app o tra siti web.</p>
+<h3>Libreria fotografica e iCloud Foto</h3>
+<p>L’accesso in lettura e scrittura a PhotoKit serve a mostrare, organizzare e analizzare i contenuti e per le eliminazioni avviate dall’utente, le modifiche allo stato nascosto di sistema e il ripristino dalla Vault. Con Accesso limitato vengono elaborati solo gli elementi consentiti dall’utente.</p>
+<p>Se un elemento esiste solo in iCloud Foto, i servizi di sistema di Apple possono recuperarlo dall’iCloud dell’utente quando questi lo visualizza esplicitamente, verifica le risorse duplicate o lo importa nella Vault. Queste risorse non vengono inviate allo sviluppatore.</p>
+<h3>Analisi delle foto e dati relativi al viso</h3>
+<p>Apple Vision può essere usato sul dispositivo per elaborare segnali come le impronte caratteristiche dell’immagine e la qualità di acquisizione del viso, per le funzioni di qualità, composizione e somiglianza. PanPan Photos non identifica le persone, non esegue riconoscimento facciale per verificare identità e non crea database di volti per singola persona.</p>
+<p>I dati di analisi e le immagini relativi al viso non vengono inviati allo sviluppatore né venduti o condivisi con terzi. I risultati derivati, come i punteggi di qualità e di somiglianza, possono essere salvati in locale per evitare rianalisi inutili.</p>
+<h3>PanPan Vault</h3>
+<p>Dove supportato, i contenuti importati nella Vault sono salvati in locale usando le risorse originali di Foto di Apple, senza ricodifica. I file della Vault usano la protezione dei dati di iOS e sono esclusi dal backup di sistema.</p>
+<p>L’autenticazione della Vault usa <code>deviceOwnerAuthentication</code> di iOS. Le credenziali di Face ID, Touch ID e del codice del dispositivo sono gestite da iOS. PanPan Photos non riceve né conserva modelli biometrici.</p>
+<p>Il contenuto della Vault resta sul dispositivo finché non lo elimini. I file locali della Vault restano esclusi dal backup di sistema del dispositivo. Se attivi il backup della Vault, l’app può anche salvare backup crittografati della Vault nel tuo iCloud Drive. Questo backup facoltativo è separato da iCloud Foto e non carica i tuoi media su un server gestito dallo sviluppatore.</p>
+
+<p>I nuovi backup usano un segreto di recupero generato casualmente, conservato come elemento sincronizzabile del portachiavi iCloud. L’app mantiene anche una cache di chiavi separata, solo del dispositivo, per l’uso locale. Recuperare in un’altra installazione dipende dall’accesso, attraverso i tuoi servizi Apple, al backup e al segreto di recupero necessario. Poter leggere la chiave su questo dispositivo non significa che sia arrivata su un altro. I backup più vecchi basati su password potrebbero richiedere la password originale.</p>
+
+<p>Disattivare il backup non elimina le versioni già esistenti in iCloud, né il segreto di recupero nel portachiavi, né la cache di chiavi del dispositivo. Rimuovere un elemento dalla Vault locale non cancella le copie nei backup cloud già creati. L’app non offre l’eliminazione automatica di quelle versioni esistenti nel cloud. Gestisci l’archiviazione cloud con gli strumenti messi a disposizione da Apple. Disinstallare l’app non è una richiesta di eliminare i backup cloud o gli elementi del portachiavi; la loro conservazione dipende anche dai servizi e dalle impostazioni di Apple.</p>
+
+<p>Eliminare l’app, perdere o danneggiare il dispositivo, o perdere l’accesso al backup, alla chiave di recupero necessaria o alla password originale può impedire il ripristino. Conserva separatamente gli originali importanti. Attivare il backup non garantisce che tutte le modifiche locali abbiano finito di essere caricate.</p>
+<h3>Eliminazione, stato nascosto e ripristino</h3>
+<p>PanPan Photos non elimina mai automaticamente elementi da Foto di Apple. L’eliminazione viene richiesta tramite PhotoKit solo dopo un’azione esplicita dell’utente e la relativa conferma. Anche le modifiche allo stato nascosto di sistema e il ripristino dalla Vault a Foto sono avviati dall’utente.</p>
+<h3>Acquisti</h3>
+<p>Gli acquisti di Pro usano Apple StoreKit. Apple elabora il pagamento, mentre PanPan Photos verifica sul dispositivo il diritto d’uso dell’acquisto. Lo sviluppatore non gestisce un server di pagamenti separato che raccolga informazioni di pagamento.</p>
+<h3>Dati locali ed eliminazione</h3>
+<p>Impostazioni, registri del limite di utilizzo, valutazioni delle foto, cache di analisi e metadati della Vault possono essere salvati in locale secondo le necessità di funzionamento dell’app e non vengono inviati a server gestiti dallo sviluppatore. I contenuti di Foto di Apple si gestiscono nell’app Foto, gli elementi della Vault si possono eliminare in PanPan Photos e l’autorizzazione per Foto può essere modificata in qualsiasi momento in Impostazioni di iOS.</p>
+<h3>Contatto</h3>
+<p>Email: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a></p>
+</section>
+
+<hr>
+
+<section id="th">
+<h2>ไทย</h2>
+<p>PanPan Photos คือแอปบน iPhone สำหรับจัดระเบียบรูปภาพและวิดีโอในแอปรูปภาพของ Apple ประเมินคุณภาพภาพถ่าย ตรวจดูรูปภาพที่คล้ายกันหรือซ้ำกัน และเก็บสื่อที่เลือกไว้ใน PanPan Vault ซึ่งเป็นตู้นิรภัยส่วนตัวบนเครื่อง</p>
+<h3>การประมวลผลข้อมูล</h3>
+<p>การวิเคราะห์รูปภาพและวิดีโอ การสร้างรูปย่อ คะแนนคุณภาพ การวิเคราะห์ความคล้ายกัน และการตรวจสอบรายการซ้ำ ดำเนินการบนเครื่องของผู้ใช้ PanPan Photos ไม่อัปโหลดรูปภาพหรือวิดีโอไปยังเซิร์ฟเวอร์ที่ผู้พัฒนาดำเนินการ และไม่ใช้ AI บนคลาวด์ ไม่ต้องใช้บัญชีผู้ใช้ และไม่ใช้ SDK โฆษณา SDK วิเคราะห์ข้อมูล หรือการติดตามข้ามแอปหรือข้ามเว็บไซต์</p>
+<h3>คลังรูปภาพและ iCloud Photos</h3>
+<p>สิทธิ์อ่านและเขียนผ่าน PhotoKit ใช้เพื่อดู จัดระเบียบ และวิเคราะห์สื่อ รวมถึงการลบที่ผู้ใช้เป็นผู้เริ่มเอง การเปลี่ยนสถานะซ่อนของระบบ และการกู้คืนจาก Vault ในโหมดการเข้าถึงแบบจำกัดจะประมวลผลเฉพาะรายการที่ผู้ใช้อนุญาต</p>
+<p>หากรายการนั้นมีอยู่ใน iCloud Photos เท่านั้น บริการระบบของ Apple อาจดึงรายการนั้นมาจาก iCloud ของผู้ใช้เอง เมื่อผู้ใช้เปิดดูอย่างชัดแจ้ง ตรวจสอบทรัพยากรที่ซ้ำกัน หรือนำเข้าไปยัง Vault ทรัพยากรเหล่านี้ไม่ถูกส่งไปยังผู้พัฒนา</p>
+<h3>การวิเคราะห์รูปภาพและข้อมูลที่เกี่ยวกับใบหน้า</h3>
+<p>อาจใช้ Apple Vision บนเครื่องเพื่อประมวลผลสัญญาณ เช่น ลายลักษณะเฉพาะของภาพ และคุณภาพการถ่ายใบหน้า สำหรับฟีเจอร์คุณภาพ องค์ประกอบภาพ และความคล้ายกัน PanPan Photos ไม่ระบุตัวตนบุคคล ไม่ใช้การจดจำใบหน้าเพื่อยืนยันตัวตน และไม่สร้างฐานข้อมูลใบหน้าแยกเป็นรายบุคคล</p>
+<p>ข้อมูลวิเคราะห์และรูปภาพที่เกี่ยวกับใบหน้าไม่ถูกส่งไปยังผู้พัฒนา ไม่ถูกขายหรือแบ่งปันให้บุคคลที่สาม ผลที่ได้จากการประมวลผล เช่น คะแนนคุณภาพและผลความคล้ายกัน อาจเก็บไว้ในเครื่องเพื่อลดการวิเคราะห์ซ้ำโดยไม่จำเป็น</p>
+<h3>PanPan Vault</h3>
+<p>เมื่อรองรับ สื่อที่นำเข้า Vault จะถูกเก็บไว้ในเครื่องโดยใช้ทรัพยากรต้นฉบับของแอปรูปภาพของ Apple โดยไม่ทำการแปลงใหม่ ไฟล์ใน Vault ใช้การป้องกันข้อมูลของ iOS และไม่รวมอยู่ในข้อมูลสำรองของระบบ</p>
+<p>การยืนยันตัวตนของ Vault ใช้ <code>deviceOwnerAuthentication</code> ของ iOS ข้อมูลรับรองของ Face ID, Touch ID และรหัสเครื่องอยู่ในความจัดการของ iOS PanPan Photos ไม่ได้รับและไม่เก็บเทมเพลตข้อมูลชีวภาพ</p>
+<p>เนื้อหาใน Vault จะอยู่ในเครื่องจนกว่าคุณจะลบออก ไฟล์ Vault ในเครื่องก็ไม่รวมอยู่ในข้อมูลสำรองของระบบของเครื่องเช่นกัน หากคุณเปิดใช้ข้อมูลสำรองของ Vault แอปสามารถเก็บข้อมูลสำรองของ Vault แบบเข้ารหัสไว้ใน iCloud Drive ของคุณเองได้ด้วย ข้อมูลสำรองเสริมนี้แยกจาก iCloud Photos และไม่ส่งสื่อของคุณไปยังเซิร์ฟเวอร์ที่ผู้พัฒนาดำเนินการ</p>
+
+<p>ข้อมูลสำรองใหม่จะใช้ค่าลับสำหรับกู้คืนที่สร้างขึ้นแบบสุ่ม และเก็บเป็นรายการที่ซิงค์ได้ในพวงกุญแจ iCloud แอปยังเก็บแคชกุญแจแยกต่างหากเฉพาะในเครื่องเพื่อใช้งานในเครื่อง การกู้คืนในสภาพติดตั้งอื่นต้องอาศัยการเข้าถึงข้อมูลสำรองและค่าลับสำหรับกู้คืนที่จำเป็นผ่านบริการ Apple ของคุณ การอ่านกุญแจได้ในเครื่องนี้ไม่ได้หมายความว่ากุญแจนั้นไปถึงเครื่องอื่นแล้ว ข้อมูลสำรองแบบใช้รหัสผ่านรุ่นเก่าอาจต้องใช้รหัสผ่านเดิม</p>
+
+<p>การปิดข้อมูลสำรองไม่ได้ลบเวอร์ชันที่มีอยู่แล้วใน iCloud ค่าลับสำหรับกู้คืนในพวงกุญแจ หรือแคชกุญแจในเครื่อง การลบรายการออกจาก Vault ในเครื่องไม่ได้ลบสำเนาที่อยู่ในข้อมูลสำรองบนคลาวด์ที่ทำไว้ก่อนหน้า แอปไม่มีฟีเจอร์ลบเวอร์ชันบนคลาวด์ที่มีอยู่แล้วโดยอัตโนมัติ จัดการพื้นที่คลาวด์ด้วยเครื่องมือที่ Apple จัดไว้ให้ การถอนการติดตั้งแอปไม่ถือเป็นการขอให้ลบข้อมูลสำรองบนคลาวด์หรือรายการในพวงกุญแจ และการเก็บข้อมูลเหล่านั้นยังขึ้นกับบริการและการตั้งค่าของ Apple ด้วย</p>
+
+<p>การลบแอป การทำเครื่องหายหรือชำรุด หรือการสูญเสียการเข้าถึงข้อมูลสำรอง กุญแจกู้คืนที่จำเป็น หรือรหัสผ่านเดิม อาจทำให้กู้คืนไม่ได้ ควรเก็บไฟล์ต้นฉบับสำคัญไว้แยกต่างหาก การเปิดใช้ข้อมูลสำรองไม่รับประกันว่าการเปลี่ยนแปลงในเครื่องทั้งหมดอัปโหลดเสร็จแล้ว</p>
+<h3>การลบ สถานะซ่อน และการกู้คืน</h3>
+<p>PanPan Photos ไม่ลบรายการออกจากแอปรูปภาพของ Apple โดยอัตโนมัติ การลบจะถูกร้องขอผ่าน PhotoKit ก็ต่อเมื่อผู้ใช้สั่งอย่างชัดแจ้งและยืนยันแล้ว การเปลี่ยนสถานะซ่อนของระบบและการกู้คืนจาก Vault กลับไปแอปรูปภาพก็เกิดจากคำสั่งของผู้ใช้เช่นกัน</p>
+<h3>การซื้อ</h3>
+<p>การซื้อ Pro ใช้ Apple StoreKit โดย Apple เป็นผู้ดำเนินการชำระเงิน ส่วน PanPan Photos ตรวจสิทธิ์การซื้อบนเครื่อง ผู้พัฒนาไม่ได้เดินเซิร์ฟเวอร์ชำระเงินแยกต่างหากที่เก็บข้อมูลการชำระเงิน</p>
+<h3>ข้อมูลในเครื่องและการลบ</h3>
+<p>การตั้งค่า บันทึกขีดจำกัดการใช้ คะแนนประเมินรูปภาพ แคชการวิเคราะห์ และข้อมูลกำกับของ Vault อาจถูกเก็บไว้ในเครื่องตามความจำเป็นต่อการทำงานของแอป และไม่ถูกส่งไปยังเซิร์ฟเวอร์ที่ผู้พัฒนาดำเนินการ จัดการสื่อของแอปรูปภาพของ Apple ได้ในแอปรูปภาพ ลบรายการใน Vault ได้ใน PanPan Photos และเปลี่ยนการอนุญาตเข้าถึงรูปภาพได้ทุกเมื่อในการตั้งค่าของ iOS</p>
+<h3>ติดต่อเรา</h3>
 <p>Email: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a></p>
 </section>
 

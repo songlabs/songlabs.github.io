@@ -53,6 +53,20 @@
 
     <main>
       <h1>QuotaGlance Terms of Use</h1>
+<nav aria-label="Languages">
+<a href="#en">English</a>
+<a href="#zh-Hans">简体中文</a>
+<a href="#zh-Hant">繁體中文</a>
+<a href="#ja">日本語</a>
+<a href="#ko">한국어</a>
+<a href="#es">Español</a>
+<a href="#de">Deutsch</a>
+<a href="#fr">Français</a>
+<a href="#pt-BR">Português (Brasil)</a>
+<a href="#it">Italiano</a>
+<a href="#th">ไทย</a>
+</nav>
+<section id="en">
       <p class="updated">Effective date: August 27, 2026</p>
 
       <div class="summary">
@@ -243,7 +257,1258 @@
         These Terms are based on the repository implementation as of their effective date.
         Legal review is recommended when required for the publisher's jurisdiction and distribution.
       </p>
-    </main>
+    
+</section>
+<hr>
+<section id="zh-Hans">
+      <p class="updated">生效日期：2026年8月27日</p>
+
+      <div class="summary">
+        <p>
+          本使用条款约束你对 QuotaGlance 应用的使用。使用 QuotaGlance 即表示你同意本条款。如果你不同意，请勿使用该应用。
+        </p>
+      </div>
+
+      <h2>独立产品</h2>
+      <p>
+        QuotaGlance 是一款独立应用，与 OpenAI 或 Anthropic 无关联，也未获其认可或赞助。
+      </p>
+      <p>
+        OpenAI、ChatGPT、Codex、Anthropic、Claude、Claude Code、Apple、App Store 及相关名称与商标归各自权利人所有。QuotaGlance 使用这些名称仅用于指代兼容的第三方服务和平台功能。应用及其文档中的任何声明均不代表服务提供方已认可 QuotaGlance 的 OAuth 实现、对提供方数据的访问或 App Store 分发。
+      </p>
+
+      <h2>你的账号与提供方条款</h2>
+      <p>
+        你连接并使用自己的 OpenAI/ChatGPT/Codex 或 Anthropic/Claude 账号。你负责维护该账号的安全，并遵守已连接提供方设定的全部条款、使用政策、账号限制与资格条件。
+      </p>
+      <p>
+        QuotaGlance 不代表任何提供方行事，也无法确定或保证你的账号、套餐、地区或使用用途符合某一提供方功能或接口的使用资格。你应当查阅现行
+        <a href="https://openai.com/policies/">OpenAI 政策</a>或
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Anthropic 政策</a>，以适用者为准。
+      </p>
+
+      <h2>提供方可用性与兼容性</h2>
+      <p>
+        QuotaGlance 依赖第三方的 OAuth、令牌与用量服务。提供方可以随时更改其 API、OAuth 流程、客户端要求、权限范围、响应字段、配额规则、账号资格、速率限制或可用性。提供方可能返回不完整数据、拒绝或撤销凭据、暂停某个接口，或阻止 QuotaGlance 连接。
+      </p>
+      <p>
+        当前实现所使用的提供方用量接口对兼容性十分敏感，QuotaGlance 并不将其表述为稳定的、由提供方支持的第三方 iOS API。QuotaGlance 不保证任何提供方连接或功能会持续可用。
+      </p>
+
+      <h2>配额与重置信息</h2>
+      <p>
+        配额与重置信息基于已连接提供方返回的数据。QuotaGlance 将返回的已用百分比换算为剩余百分比，并只显示提供方响应中提供的窗口。
+      </p>
+      <p>
+        提供方数据可能延迟、不完整、不一致，或与其自身应用或网站显示的信息不同。如果提供方未返回某个配额窗口或重置时间，QuotaGlance 可能将该值显示为不可用。QuotaGlance 不会编造缺失的重置时间，也不保证显示的数值始终与提供方自己的呈现一致。
+      </p>
+      <p>
+        QuotaGlance 只做信息展示。它不授予配额、不更改套餐、不预留用量，也不影响提供方在限制、限流、暂停、终止、计费或账号访问方面的决定。在依据重要用量信息作出判断前，你应当向提供方核实。
+      </p>
+
+      <h2>刷新行为</h2>
+      <p>
+        自动刷新使用活动场景的前台调度、iOS 的 <code>BGAppRefreshTask</code> 请求以及按账户的数据新鲜度检查。所选间隔决定 QuotaGlance 何时申请获得后台执行资格；是否提供以及何时提供该执行机会由 iOS 决定，因此实际的后台刷新可能晚于所选间隔发生，或在系统的“后台应用刷新”不可用或已关闭时不执行。
+      </p>
+      <p>
+        前台自动调度同样受应用生命周期、网络连接、提供方可用性和设备状况影响。小组件与复杂功能的时间线调度由 iOS、iPadOS、watchOS 和 WidgetKit 控制。向 Watch 传输数据还取决于 Apple 的 WatchConnectivity 调度与设备状况。所请求的后台间隔、时间线间隔、手动刷新或 Watch 刷新请求都不保证提供方立即响应或精确的更新时间。在网络、授权、提供方或传输故障之后，界面可能仍显示缓存数据。
+      </p>
+
+      <h2>Trial 与 Lifetime Pro</h2>
+      <p>QuotaGlance 使用 StoreKit 2，不是订阅。</p>
+
+      <h3>七日 Trial</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code> 被设计为一款免费的非消耗型 App Store 项目，需要你主动选择获取。已验证交易的购买日期起开始七天 Trial 使用权。Trial 不会自动扣费、不会续订、不会购买 Lifetime Pro，也不会转化为付费项目。到期后，除非 Lifetime Pro 处于生效状态，应用会回到其 Free 功能集合。
+      </p>
+      <p>
+        由于 Trial 属于非消耗型项目，此前的一笔交易可能使同一 Apple ID 无法再次获取。删除或重装 QuotaGlance 不会生成新的 Trial。
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code> 被设计为非消耗型一次性购买。按适用的 App Store 规则，它是该产品的 Lifetime Pro 使用权，而非周期性订阅。
+      </p>
+
+      <h3>恢复、账单与退款</h3>
+      <p>
+        “恢复购买”会调用 <code>AppStore.sync()</code>，并依据已验证的当前 StoreKit 权限重建访问权限。Apple 依据
+        <a href="https://www.apple.com/legal/internet-services/">Apple Media Services 条款</a>
+        以及你所在商店适用的规则处理 App Store 计费、支付方式、购买记录、撤销与退款。产品的可购买性与本地化的 Lifetime 价格由 App Store 提供，可能因国家或地区而异。
+      </p>
+      <p>
+        QuotaGlance 无法保证某笔购买、恢复或退款获得批准。本条款不限制法定权利，也不限制 Apple 或适用消费者保护法所提供的任何权利。
+      </p>
+
+      <h2>可接受的使用</h2>
+      <p>
+        你只能在符合适用法律、本条款、相应提供方的条款与政策以及 Apple 平台规则的前提下使用 QuotaGlance。你不得使用该应用规避提供方限制、干扰提供方或 Apple 的服务、未经授权访问他人账号，或将 QuotaGlance 冒充为提供方的官方产品。
+      </p>
+
+      <h2>隐私</h2>
+      <p>
+        <a href="/QuotaGlance/privacy/">QuotaGlance 隐私政策</a>说明当前应用如何处理凭据、账号显示信息、用量快照、本地缓存、Watch/小组件数据以及与 StoreKit 相关的状态。
+      </p>
+
+      <h2>服务变更与停止</h2>
+      <p>
+        当提供方、Apple 平台、法律、安全要求或技术条件发生变化时，QuotaGlance 可能需要更改、暂停或移除某项提供方集成或应用功能。在合理可行的范围内，重大变更应当在更新后的应用文档或版本说明中加以描述。
+      </p>
+
+      <h2>可用性、信息用途与责任</h2>
+      <p>
+        QuotaGlance 按其可用性提供。在适用法律允许的范围内，不作如下承诺：不中断运行、无错误、兼容所有账号，或能够获取完整且最新的第三方数据。你仍需对自己的提供方账号以及基于所显示配额信息作出的决定负责。
+      </p>
+      <p>
+        OpenAI、Anthropic 和 Apple 对其自身服务与决定负责。QuotaGlance 不控制提供方的限制、账号处置、数据保留、服务中断或政策变更。本条款中没有任何内容排除或限制依法不得排除或限制的权利或责任，包括强制性的消费者保护规定。
+      </p>
+      <p>
+        本条款有意未选择适用法律、法院、仲裁机构、赔偿机制或固定的责任上限。发布方所在司法辖区与发行分发所必需的条款，应通过合格法律审查确定。
+      </p>
+
+      <h2>本条款的变更</h2>
+      <p>
+        当 QuotaGlance 的实现、支持的服务提供方、StoreKit 项目或法律义务发生变化时，本条款可能更新。发布修订后的条款时，应当同时更新上方的生效日期。如果依据适用法律某项变更需要通知或取得同意，发布方应通过适当渠道提供。
+      </p>
+
+      <h2>联系方式</h2>
+      <p>
+        如对本条款有疑问，请联系
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。
+        问题报告与功能建议也可通过公开的
+        <a href="https://github.com/songlabs/QuotaGlance/issues">GitHub issue 跟踪页</a>提交。
+      </p>
+      <p>
+        本条款以其生效日期时代码仓库的实现为依据。若发布方所在司法辖区与发行分发要求法律审查，建议进行审查。
+      </p>
+</section>
+
+<hr>
+
+<section id="zh-Hant">
+      <p class="updated">生效日期：2026年8月27日</p>
+
+      <div class="summary">
+        <p>
+          本使用條款約束你對 QuotaGlance 應用程式的使用。使用 QuotaGlance 即表示你同意本條款。如果你不同意，請勿使用該應用程式。
+        </p>
+      </div>
+
+      <h2>獨立產品</h2>
+      <p>
+        QuotaGlance 是一款獨立應用程式，與 OpenAI 或 Anthropic 無關聯，也未獲其認可或贊助。
+      </p>
+      <p>
+        OpenAI、ChatGPT、Codex、Anthropic、Claude、Claude Code、Apple、App Store 及相關名稱與商標歸各自權利人所有。QuotaGlance 使用這些名稱僅用於指稱相容的第三方服務與平台功能。應用程式及其文件中的任何聲明均不代表服務提供方已認可 QuotaGlance 的 OAuth 實作、對提供方資料的存取或 App Store 發行。
+      </p>
+
+      <h2>你的帳號與提供方條款</h2>
+      <p>
+        你連線並使用自己的 OpenAI/ChatGPT/Codex 或 Anthropic/Claude 帳號。你負責維護該帳號的安全，並遵守已連線提供方設定的全部條款、使用政策、帳號限制與資格條件。
+      </p>
+      <p>
+        QuotaGlance 不代表任何提供方行事，也無法確定或保證你的帳號、方案、地區或使用用途符合某一提供方功能或介面的使用資格。你應查閱現行
+        <a href="https://openai.com/policies/">OpenAI 政策</a>或
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Anthropic 政策</a>，以適用者為準。
+      </p>
+
+      <h2>提供方可用性與相容性</h2>
+      <p>
+        QuotaGlance 依賴第三方的 OAuth、權杖與用量服務。提供方可隨時變更其 API、OAuth 流程、用戶端要求、權限範圍、回應欄位、配額規則、帳號資格、速率限制或可用性。提供方可能回傳不完整資料、拒絕或撤銷憑證、暫停某個介面，或封鎖 QuotaGlance 的連線。
+      </p>
+      <p>
+        目前實作所使用的提供方用量介面對相容性十分敏感，QuotaGlance 並不將其表述為穩定的、由提供方支援的第三方 iOS API。QuotaGlance 不保證任何提供方連線或功能會持續可用。
+      </p>
+
+      <h2>配額與重設資訊</h2>
+      <p>
+        配額與重設資訊以已連線提供方回傳的資料為依據。QuotaGlance 會將回傳的已用百分比換算為剩餘百分比，並僅顯示提供方回應中提供的區間。
+      </p>
+      <p>
+        提供方資料可能延遲、不完整、不一致，或與其自身應用程式或網站顯示的資訊不同。如果提供方未回傳某個配額區間或重設時間，QuotaGlance 可能將該值顯示為不可用。QuotaGlance 不會捏造缺失的重設時間，也不保證顯示的數值始終與提供方自己的呈現一致。
+      </p>
+      <p>
+        QuotaGlance 僅供資訊顯示。它不授予配額、不變更方案、不保留用量，也不影響提供方在限制、限流、暫停、終止、計費或帳號存取方面的決定。在依重要用量資訊作出判斷前，你應向提供方查證。
+      </p>
+
+      <h2>重新整理行為</h2>
+      <p>
+        自動重新整理使用活動場景的前景排程、iOS 的 <code>BGAppRefreshTask</code> 請求，以及按帳戶的資料新舊度檢查。所選間隔決定 QuotaGlance 何時申請取得背景執行資格；是否提供以及何時提供該執行機會由 iOS 決定，因此實際的背景重新整理可能晚於所選間隔發生，或在系統的「背景應用程式重新整理」不可用或已關閉時不執行。
+      </p>
+      <p>
+        前景自動排程同樣受應用程式生命週期、網路連線、提供方可用性和裝置狀況影響。小工具與複雜功能的時間軸排程由 iOS、iPadOS、watchOS 和 WidgetKit 控制。傳輸資料到 Watch 還取決於 Apple 的 WatchConnectivity 排程與裝置狀況。所要求的背景間隔、時間軸間隔、手動重新整理或 Watch 重新整理請求，都不保證提供方立即回應或準確的更新時間。在網路、授權、提供方或傳輸發生故障之後，介面可能仍顯示快取資料。
+      </p>
+
+      <h2>Trial 與 Lifetime Pro</h2>
+      <p>QuotaGlance 使用 StoreKit 2，不是訂閱。</p>
+
+      <h3>七日 Trial</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code> 設計為免費的非消耗型 App Store 項目，需由你主動選擇取得。已驗證交易的購買日期起開始七天 Trial 使用權。Trial 不會自動扣款、不會續訂、不會購買 Lifetime Pro，也不會轉換為付費項目。到期後，除非 Lifetime Pro 仍生效，應用程式會回到其 Free 功能集合。
+      </p>
+      <p>
+        由於 Trial 屬於非消耗型項目，先前的交易可能使同一 Apple ID 無法再次取得。刪除或重新安裝 QuotaGlance 不會產生新的 Trial。
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code> 設計為非消耗型一次性購買。依適用的 App Store 規則，它是該產品的 Lifetime Pro 使用權，而非周期性訂閱。
+      </p>
+
+      <h3>復原、帳單與退款</h3>
+      <p>
+        「復原購買」會呼叫 <code>AppStore.sync()</code>，並依已驗證的目前 StoreKit 權限重建存取權。Apple 依
+        <a href="https://www.apple.com/legal/internet-services/">Apple Media Services 條款</a>
+        以及你所在商店適用的規則處理 App Store 計費、付款方式、購買紀錄、撤銷與退款。產品可購性與本地化的 Lifetime 價格由 App Store 提供，可能因國家或地區而異。
+      </p>
+      <p>
+        QuotaGlance 無法保證某筆購買、復原或退款獲准。本條款不限制法定權利，也不限制 Apple 或適用消費者保護法所提供的任何權利。
+      </p>
+
+      <h2>可接受的使用</h2>
+      <p>
+        你僅能在符合適用法律、本條款、相應提供方的條款與政策以及 Apple 平台規則的前提下使用 QuotaGlance。你不得使用該應用程式規避提供方限制、干擾提供方或 Apple 的服務、未經授權存取他人帳號，或將 QuotaGlance 佯稱為提供方的官方產品。
+      </p>
+
+      <h2>隱私權</h2>
+      <p>
+        <a href="/QuotaGlance/privacy/">QuotaGlance 隱私權政策</a>說明目前應用程式如何處理憑證、帳號顯示資訊、用量快照、本機快取、Watch/小工具資料以及與 StoreKit 相關的狀態。
+      </p>
+
+      <h2>服務變更與終止</h2>
+      <p>
+        當提供方、Apple 平台、法律、安全要求或技術條件發生變化時，QuotaGlance 可能需要變更、暫停或移除某項提供方整合或應用程式功能。在合理可行的範圍內，重大變更應在更新後的應用程式文件或版本說明中加以描述。
+      </p>
+
+      <h2>可用性、資訊用途與責任</h2>
+      <p>
+        QuotaGlance 依其可用性提供。在適用法律允許的範圍內，不作下列承諾：不中斷執行、無錯誤、相容所有帳號，或能夠取得完整且最新的第三方資料。你仍需對自己的提供方帳號以及依所顯示配額資訊作出的決定負責。
+      </p>
+      <p>
+        OpenAI、Anthropic 和 Apple 對其自身服務與決定負責。QuotaGlance 不控制提供方的限制、帳號處置、資料保留、服務中斷或政策變更。本條款中沒有任何內容排除或限制依法不得排除或限制的權利或責任，包括強制性的消費者保護規定。
+      </p>
+      <p>
+        本條款有意未選擇適用法律、法院、仲裁機構、賠償機制或固定的責任上限。發布方所在司法轄區與發行散佈所必需的條款，應透過合格法律審查確定。
+      </p>
+
+      <h2>本條款的變更</h2>
+      <p>
+        當 QuotaGlance 的實作、支援的服務提供方、StoreKit 項目或法律義務發生變化時，本條款可能更新。發布修訂後的條款時，應同時更新上方的生效日期。如果依適用法律某項變更需要通知或取得同意，發布方應透過適當管道提供。
+      </p>
+
+      <h2>聯絡方式</h2>
+      <p>
+        如對本條款有疑問，請聯絡
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。
+        問題回報與功能建議也可透過公開的
+        <a href="https://github.com/songlabs/QuotaGlance/issues">GitHub issue 追蹤頁</a>提交。
+      </p>
+      <p>
+        本條款以其生效日期時程式碼庫的實作為依據。若發布方所在司法轄區與發行散佈要求法律審查，建議進行審查。
+      </p>
+</section>
+
+<hr>
+
+<section id="ja">
+      <p class="updated">施行日: 2026年8月27日</p>
+
+      <div class="summary">
+        <p>
+          本利用規約は、QuotaGlanceアプリケーションの利用に適用されます。QuotaGlanceの利用により、本規約に同意したものとみなされます。同意いただけない場合は、アプリをご利用いただけません。
+        </p>
+      </div>
+
+      <h2>独立した製品</h2>
+      <p>
+        QuotaGlanceは独立したアプリであり、OpenAIやAnthropicと提携しておらず、両社から承認や後援を受けていません。
+      </p>
+      <p>
+        OpenAI、ChatGPT、Codex、Anthropic、Claude、Claude Code、Apple、App Storeおよび関連する名称・商標は、それぞれの権利者に帰属します。QuotaGlanceはこれらの名称を、互換性のある第三者のサービスとプラットフォーム機能を特定するためだけに使用します。アプリやそのドキュメント内のどの記述も、プロバイダがQuotaGlanceのOAuth実装、プロバイダデータへのアクセス、またはApp Storeでの配布を承認したことを示すものではありません。
+      </p>
+
+      <h2>お客様アカウントとプロバイダの規約</h2>
+      <p>
+        ご自身のOpenAI/ChatGPT/CodexまたはAnthropic/Claudeアカウントを接続して利用します。アカウントの安全管理、および接続したプロバイダが定める規約、利用ポリシー、アカウント制限、利用資格の遵守はお客様の責任です。
+      </p>
+      <p>
+        QuotaGlanceはプロバイダに代わって行動するものではなく、お客様のアカウント、プラン、地域、利用目的が特定のプロバイダ機能やエンドポイントの利用対象になることを判断したり保証したりできません。該当する
+        <a href="https://openai.com/policies/">OpenAIのポリシー</a>や
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Anthropicのポリシー</a>をご確認ください。
+      </p>
+
+      <h2>プロバイダの提供状況と互換性</h2>
+      <p>
+        QuotaGlanceは第三者のOAuth、トークン、使用量のサービスに依存します。プロバイダはいつでもAPI、OAuthフロー、クライアント要件、スコープ、レスポンスの項目、クォータの規則、アカウントの利用資格、レート制限、提供状況を変更できます。プロバイダは不完全なデータを返す、認証情報を拒否または失効させる、エンドポイントを停止する、QuotaGlanceの接続を妨げるといったことができます。
+      </p>
+      <p>
+        現在の実装が使用するプロバイダの使用量エンドポイントは互換性の影響を受けやすく、QuotaGlanceはそれを安定した、プロバイダがサポートする第三者向けiOS APIとして案内していません。プロバイダへの接続や機能が継続して利用可能であることをQuotaGlanceは保証しません。
+      </p>
+
+      <h2>クォータとリセットの情報</h2>
+      <p>
+        クォータとリセットに関する情報は、接続したプロバイダが返すデータに基づきます。QuotaGlanceは返された使用率を残余率に変換し、プロバイダの応答が提供する範囲のみを表示します。
+      </p>
+      <p>
+        プロバイダのデータは遅延したり、不完全、非整合、あるいはプロバイダ自身のアプリやサイトに表示される情報と異なることがあります。プロバイダがクォータの範囲やリセット時刻を返さない場合、QuotaGlanceはその値を利用不可として表示することがあります。QuotaGlanceは欠落したリセット時刻を作り出すことはせず、表示値が常にプロバイダ自身の表示と一致することを約束するものではありません。
+      </p>
+      <p>
+        QuotaGlanceは情報表示のツールです。クォータの付与、プラン変更、容量の確保、または制限、速度制限、停止、契約終了、課金、アカウントアクセスに関するプロバイダの決定の制御は行いません。重要な使用量情報は、依拠する前にプロバイダでご確認ください。
+      </p>
+
+      <h2>更新の動作</h2>
+      <p>
+        自動更新は、アクティブなシーンのフォアグラウンドスケジューラ、iOSの<code>BGAppRefreshTask</code>要求、アカウント単位のデータの鮮度チェックを使用します。選択した間隔は、QuotaGlanceがバックグラウンド実行の対象になることを要求する時期を決めるもので、その実行機会が得られるか、いつ得られるかはiOSが管理します。そのため実際のバックグラウンド更新は選択した間隔より遅れる場合があり、システムの背景アプリ更新が利用できない、または無効の場合は実行されません。
+      </p>
+      <p>
+        フォアグラウンドでの自動スケジューリングも、アプリのライフサイクル、通信状況、プロバイダの提供状況、端末の状況の影響を受けます。ウィジェットとコンプリケーションのタイムラインのスケジュールはiOS、iPadOS、watchOS、WidgetKitが管理します。Watchへのデータ配信はAppleのWatchConnectivityのスケジューリングと端末状況にも左右されます。要求したバックグラウンド間隔、タイムライン間隔、手動更新、Watchの更新要求は、プロバイダの即時応答や正確な更新時刻を保証するものではありません。通信、認可、プロバイダ、配信の障害が発生した後も、キャッシュ済みのデータが表示され続けることがあります。
+      </p>
+
+      <h2>TrialとLifetime Pro</h2>
+      <p>QuotaGlanceはStoreKit 2を使用しており、サブスクリプションではありません。</p>
+
+      <h3>7日間のTrial</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code>は、お客様が選択して取得する無料の非消費型App Storeプロダクトとして設計しています。検証済みトランザクションの購入日を起点に7日間のTrialが利用できます。Trialは自動的に課金されず、自動更新されず、Lifetime Proが購入されることも、有料製品に切り替わることもありません。期限が切れると、Lifetime Proが有効な場合を除き、アプリはFreeの機能集合に戻ります。
+      </p>
+      <p>
+        Trialは非消費型のため、過去のトランザクションによって同じApple IDで再取得できないことがあります。QuotaGlanceを削除したり再インストールしたりしても、新たなTrialは作成されません。
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code>は非消費型の買い切りとして設計しています。App Storeの適用ルールに基づく、本製品のためのLifetime Proアクセスであり、継続課金型のサブスクリプションではありません。
+      </p>
+
+      <h3>復元、課金、返金</h3>
+      <p>
+        「購入を復元」は<code>AppStore.sync()</code>を呼び出し、検証済みの現在のStoreKitの権利から利用可否を再構築します。App Storeの課金、支払い方法、購入記録、取り消し、返金はAppleが
+        <a href="https://www.apple.com/legal/internet-services/">Apple Media Servicesの規約</a>
+        およびご利用のストアに適用されるルールに従って処理します。製品の提供状況と地域化したLifetimeの価格はApp Storeを通じて提供され、国や地域によって異なることがあります。
+      </p>
+      <p>
+        QuotaGlanceは購入、復元、返金の承認を保証できません。法令上の権利、およびAppleや適用される消費者保護法が定める権利を本規約で制限することはありません。
+      </p>
+
+      <h2>許可された利用</h2>
+      <p>
+        QuotaGlanceは、適用法令、本規約、該当するプロバイダの規約とポリシー、Appleのプラットフォーム規則を遵守する場合に限り利用できます。プロバイダの制限の回避、プロバイダやAppleのサービスへの妨害、他者のアカウントへの不正アクセス、QuotaGlanceをプロバイダの公式製品であると誤解させる用途には利用できません。
+      </p>
+
+      <h2>プライバシー</h2>
+      <p>
+        <a href="/QuotaGlance/privacy/">QuotaGlanceプライバシーポリシー</a>では、現在のアプリが認証情報、アカウントの表示情報、使用量スナップショット、ローカルキャッシュ、Watch/ウィジェットのデータ、StoreKit関連の状態をどのように扱うかを説明しています。
+      </p>
+
+      <h2>サービスの変更と終了</h2>
+      <p>
+        プロバイダ、Appleのプラットフォーム、法律、セキュリティ要件、技術環境が変化した場合、QuotaGlanceはプロバイダ連携やアプリ機能の変更、一時停止、削除を行う必要があることがあります。合理的に可能な範囲で、重要な変更は更新後のアプリ文書やリリース情報で案内するものとします。
+      </p>
+
+      <h2>提供状況、情報としての利用、責任</h2>
+      <p>
+        QuotaGlanceは提供可能な状態で提供されています。適用法令が許す範囲で、途切れなく動作すること、エラーがないこと、すべてのアカウントと互換性があること、完全で最新のプロバイダデータを取得できることなどを約束するものではありません。プロバイダアカウントの管理、および表示されたクォータ情報に基づく判断はお客様の責任です。
+      </p>
+      <p>
+        OpenAI、Anthropic、Appleはそれぞれのサービスと決定について責任を負います。QuotaGlanceはプロバイダの制限、アカウントに対する措置、データの保持、障害、ポリシー変更を管理していません。強制的な消費者保護など、法令上排除または制限できない権利や責任を、本規約によって排除・制限することはありません。
+      </p>
+      <p>
+        本規約は、準拠法、裁判管轄、仲裁の場、損害賠償の枠組み、責任の上限を意図的に定めていません。公開者の属する法域や配布にあたり法的に必要な条項は、専門家によるリーガルレビューで定めるべきです。
+      </p>
+
+      <h2>本規約の変更</h2>
+      <p>
+        QuotaGlanceの実装、対応プロバイダ、StoreKitプロダクト、法的義務が変化した場合には本規約を更新することがあります。改訂版を公開する際は、上記の施行日も更新するものとします。適用法令上、変更について通知や同意が必要な場合、公開者は適切な手段でそれを提供します。
+      </p>
+
+      <h2>お問い合わせ</h2>
+      <p>
+        本規約に関するお問い合わせは
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>までお願いします。
+        バグ報告や機能のご要望は、公開している
+        <a href="https://github.com/songlabs/QuotaGlance/issues">GitHubの課題管理</a>からでも受け付けています。
+      </p>
+      <p>
+        本規約は施行日時点のリポジトリの実装に基づいています。公開者の属する法域と配布の必要性がある場合は、リーガルレビューを推奨します。
+      </p>
+</section>
+
+<hr>
+
+<section id="ko">
+      <p class="updated">시행일: 2026년 8월 27일</p>
+
+      <div class="summary">
+        <p>
+          본 이용약관은 QuotaGlance 애플리케이션 사용에 적용됩니다. QuotaGlance를 사용하면 본 약관에 동의하는 것입니다. 동의하지 않으면 애플리케이션을 사용하지 마세요.
+        </p>
+      </div>
+
+      <h2>독립 제품</h2>
+      <p>
+        QuotaGlance는 독립적인 앱으로, OpenAI 또는 Anthropic과 관련이 없으며 양사의 승인이나 후원을 받지 않습니다.
+      </p>
+      <p>
+        OpenAI, ChatGPT, Codex, Anthropic, Claude, Claude Code, Apple, App Store 및 관련 명칭과 상표는 각 권리자의 소유입니다. QuotaGlance는 해당 명칭을 호환되는 서드파티 서비스와 플랫폼 기능을 지칭하기 위해 사용합니다. 앱이나 그 문서의 어떤 진술도 제공자가 QuotaGlance의 OAuth 구현, 제공자 데이터 접근, App Store 배포를 승인했다는 뜻을 나타내지 않습니다.
+      </p>
+
+      <h2>계정과 제공자 약관</h2>
+      <p>
+        본인이 보유한 OpenAI/ChatGPT/Codex 또는 Anthropic/Claude 계정을 연결하여 사용합니다. 해당 계정의 보안 유지와 연결된 제공자가 정한 모든 약관, 사용 정책, 계정 제한, 자격 요건 준수는 사용자의 책임입니다.
+      </p>
+      <p>
+        QuotaGlance는 제공자를 대신해 행동하지 않으며, 사용자의 계정, 요금제, 지역, 사용 목적이 특정 제공자 기능이나 엔드포인트를 이용할 수 있는지를 판단하거나 보증할 수 없습니다. 해당되는
+        <a href="https://openai.com/policies/">OpenAI 정책</a> 또는
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Anthropic 정책</a>을 확인하세요.
+      </p>
+
+      <h2>제공자 제공 여부와 호환성</h2>
+      <p>
+        QuotaGlance는 서드파티 OAuth, 토큰, 사용량 서비스에 의존합니다. 제공자는 언제든지 API, OAuth 흐름, 클라이언트 요구 사항, 스코프, 응답 항목, 쿼터 규칙, 계정 자격, 속도 제한 또는 제공 여부를 변경할 수 있습니다. 제공자는 불완전한 데이터를 반환하거나 자격 증명을 거부 또는 폐기하고, 엔드포인트를 중단하거나, QuotaGlance의 연결을 막을 수 있습니다.
+      </p>
+      <p>
+        현재 구현이 사용하는 제공자 사용량 엔드포인트는 호환성 영향을 크게 받으므로 QuotaGlance는 이를 안정적이고 제공자가 지원하는 서드파티 iOS API로 안내하지 않습니다. QuotaGlance는 제공자 연결이나 기능이 계속 사용할 수 있을 것이라고 보증하지 않습니다.
+      </p>
+
+      <h2>쿼터 및 재설정 정보</h2>
+      <p>
+        쿼터와 재설정 정보는 연결된 제공자가 반환하는 데이터에 근거합니다. QuotaGlance는 반환된 사용 비율을 남은 비율로 변환하고, 제공자 응답이 제공하는 범위만 표시합니다.
+      </p>
+      <p>
+        제공자 데이터는 지연되거나 불완전하거나 일치하지 않거나, 제공자 자신의 앱이나 웹사이트에 표시된 정보와 다를 수 있습니다. 제공자가 쿼터 범위나 재설정 시간을 반환하지 않으면 QuotaGlance는 해당 값을 사용할 수 없음으로 표시할 수 있습니다. QuotaGlance는 빠진 재설정 시간을 만들어 내지 않으며, 표시 값이 항상 제공자의 표시와 일치한다고 약속하지 않습니다.
+      </p>
+      <p>
+        QuotaGlance는 정보를 보여주는 도구입니다. 쿼터를 부여하거나, 요금제를 변경하거나, 용량을 예약하거나, 제한, 속도 제한, 정지, 종료, 청구, 계정 접근에 대한 제공자의 결정을 제어하지 않습니다. 중요한 사용량 정보는 의존하기 전에 제공자에게 확인하세요.
+      </p>
+
+      <h2>새로 고침 동작</h2>
+      <p>
+        자동 새로 고침은 활성 장면의 포그라운드 스케줄러, iOS의 <code>BGAppRefreshTask</code> 요청, 계정별 데이터 경과 시간 확인을 사용합니다. 선택한 주기는 QuotaGlance가 백그라운드 실행 대상이 되기를 요청하는 시점을 결정하며, 그 실행 기회가 주어지는지와 시점은 iOS가 관리합니다. 따라서 실제 백그라운드 새로 고침은 선택한 주기보다 늦게 일어날 수 있고, 시스템의 백그라운드 앱 새로 고침이 사용할 수 없거나 꺼져 있으면 실행되지 않습니다.
+      </p>
+      <p>
+        포그라운드 자동 예약도 앱 생명주기, 연결 상태, 제공자 제공 여부, 기기 상태의 영향을 받습니다. 위젯과 컴플리케이션의 타임라인 예약은 iOS, iPadOS, watchOS, WidgetKit이 관리합니다. Watch로의 데이터 전달은 Apple의 WatchConnectivity 예약과 기기 상태에도 좌우됩니다. 요청한 백그라운드 주기, 타임라인 주기, 수동 새로 고침, Watch 새로 고침 요청은 제공자의 즉각적인 응답이나 정확한 업데이트 시간을 보증하지 않습니다. 네트워크, 인증, 제공자, 전달에 실패한 후에도 캐시된 데이터가 계속 표시될 수 있습니다.
+      </p>
+
+      <h2>Trial 및 Lifetime Pro</h2>
+      <p>QuotaGlance는 StoreKit 2를 사용하며 구독이 아닙니다.</p>
+
+      <h3>7일 Trial</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code>는 사용자가 선택해서 얻어야 하는 무료 비소모형 App Store 상품으로 설계되었습니다. 확인된 트랜잭션의 구매일로부터 7일간의 Trial을 사용합니다. Trial은 자동으로 과금되지 않고, 갱신되지 않으며, Lifetime Pro를 구매하지 않고 유료 상품으로 전환되지 않습니다. 만료되면 Lifetime Pro가 활성화되어 있지 않은 한 앱은 Free 기능 구성으로 돌아갑니다.
+      </p>
+      <p>
+        Trial은 비소모형이므로 이전 트랜잭션 때문에 같은 Apple ID가 다시 받을 수 없을 수 있습니다. QuotaGlance를 삭제하거나 다시 설치해도 새로운 Trial이 생기지 않습니다.
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code>은 비소모형 일회성 구매로 설계되었습니다. 적용되는 App Store 규칙에 따른 해당 제품의 Lifetime Pro 사용이며, 반복 구독이 아닙니다.
+      </p>
+
+      <h3>복원, 청구, 환불</h3>
+      <p>
+        구매 복원은 <code>AppStore.sync()</code>를 호출한 후 확인된 현재 StoreKit 자격으로 이용 권한을 다시 구성합니다. Apple은
+        <a href="https://www.apple.com/legal/internet-services/">Apple Media Services 약관</a>
+        과 사용자의 스토어에 적용되는 규칙에 따라 App Store 청구, 결제 수단, 구매 기록, 취소, 환불을 처리합니다. 상품 제공 여부와 현지화된 Lifetime 가격은 App Store를 통해 제공되며 국가 또는 지역마다 다를 수 있습니다.
+      </p>
+      <p>
+        QuotaGlance는 구매, 복원, 환불의 승인을 보증할 수 없습니다. 법령상 권리 및 Apple이나 적용되는 소비자 보호법이 제공하는 권리를 본 약관으로 제한하지 않습니다.
+      </p>
+
+      <h2>허용된 사용</h2>
+      <p>
+        QuotaGlance는 적용 법률, 본 약관, 해당 제공자의 약관 및 정책, Apple의 플랫폼 규정을 준수하는 경우에만 사용할 수 있습니다. 제공자 제한을 우회하거나, 제공자 또는 Apple의 서비스를 방해하거나, 타인의 계정에 무단으로 접근하거나, QuotaGlance를 제공자의 공식 제품인 것처럼 알리는 용도로 사용해서는 안 됩니다.
+      </p>
+
+      <h2>개인정보</h2>
+      <p>
+        <a href="/QuotaGlance/privacy/">QuotaGlance 개인정보 처리방침</a>에는 현재 앱이 자격 증명, 계정 표시 정보, 사용량 스냅샷, 로컬 캐시, Watch/위젯 데이터, StoreKit 관련 상태를 어떻게 다루는지가 설명되어 있습니다.
+      </p>
+
+      <h2>서비스 변경 및 종료</h2>
+      <p>
+        제공자, Apple 플랫폼, 법률, 보안 요구 사항, 기술 환경이 바뀌면 QuotaGlance는 제공자 연동이나 앱 기능을 변경, 일시 중단 또는 제거해야 할 수 있습니다. 합리적으로 가능한 범위에서 중요한 변경은 업데이트된 앱 문서나 릴리스 정보로 안내합니다.
+      </p>
+
+      <h2>제공 여부, 정보 목적 사용, 책임</h2>
+      <p>
+        QuotaGlance는 사용 가능한 상태로 제공됩니다. 적용 법률이 허용하는 범위에서 중단 없이 동작함, 오류가 없음, 모든 계정과 호환됨, 완전하고 최신의 서드파티 데이터를 가져올 수 있음을 약속하지 않습니다. 제공자 계정 관리와 표시된 쿼터 정보에 근거한 판단은 사용자의 책임입니다.
+      </p>
+      <p>
+        OpenAI, Anthropic, Apple은 각자의 서비스와 결정에 대해 책임집니다. QuotaGlance는 제공자의 제한, 계정 조치, 데이터 보관, 장애, 정책 변경을 관리하지 않습니다. 강제적인 소비자 보호 등 법령상 배제하거나 제한할 수 없는 권리와 책임을 본 약관으로 배제하거나 제한하지 않습니다.
+      </p>
+      <p>
+        본 약관은 준거법, 법원, 중재 기구, 손해배상 체계, 고정 책임 한도를 의도적으로 정하지 않습니다. 게시자의 관할과 배포에 법적으로 필요한 조항은 전문가의 법률 검토로 정해야 합니다.
+      </p>
+
+      <h2>본 약관의 변경</h2>
+      <p>
+        QuotaGlance의 구현, 지원 제공자, StoreKit 상품, 법적 의무가 바뀌면 본 약관이 업데이트될 수 있습니다. 개정 약관을 게시할 때는 위의 시행일도 함께 업데이트합니다. 적용 법률상 변경에 통지나 동의가 필요한 경우 게시자는 적절한 경로로 이를 제공합니다.
+      </p>
+
+      <h2>연락처</h2>
+      <p>
+        본 약관에 대한 문의는
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>으로 보내 주세요.
+        오류 보고와 기능 요청은 공개된
+        <a href="https://github.com/songlabs/QuotaGlance/issues">GitHub 이슈 관리자</a>를 통해서도 제출할 수 있습니다.
+      </p>
+      <p>
+        본 약관은 시행일 시점의 저장소 구현을 근거로 합니다. 게시자의 관할과 배포에 법률 검토가 필요한 경우 검토를 권장합니다.
+      </p>
+</section>
+
+<hr>
+
+<section id="es">
+      <p class="updated">Fecha de entrada en vigor: 27 de agosto de 2026</p>
+
+      <div class="summary">
+        <p>
+          Estas Condiciones de uso rigen el uso de la aplicación QuotaGlance. Al usar QuotaGlance aceptas estas Condiciones. Si no estás de acuerdo, no uses la aplicación.
+        </p>
+      </div>
+
+      <h2>Producto independiente</h2>
+      <p>
+        QuotaGlance es una aplicación independiente. No está afiliada a OpenAI ni a Anthropic, ni está avalada o patrocinada por ellas.
+      </p>
+      <p>
+        OpenAI, ChatGPT, Codex, Anthropic, Claude, Claude Code, Apple, App Store y los nombres y marcas relacionados pertenecen a sus respectivos propietarios. QuotaGlance usa esos nombres solo para identificar servicios de terceros y funciones de plataforma compatibles. Ninguna afirmación en la aplicación o su documentación representa que un proveedor haya aprobado la implementación de OAuth de QuotaGlance, el acceso a datos del proveedor o la distribución en el App Store.
+      </p>
+
+      <h2>Tus cuentas y las condiciones del proveedor</h2>
+      <p>
+        Conectas y usas tu propia cuenta de OpenAI/ChatGPT/Codex o de Anthropic/Claude. Eres responsable de mantener la seguridad de esa cuenta y de cumplir todas las condiciones, políticas de uso, restricciones de cuenta y requisitos de elegibilidad que imponga el proveedor conectado.
+      </p>
+      <p>
+        QuotaGlance no actúa por cuenta de un proveedor y no puede determinar ni garantizar que tu cuenta, plan, región o uso previsto sea elegible para una función o endpoint concreto del proveedor. Deberías consultar las
+        <a href="https://openai.com/policies/">políticas de OpenAI</a> o las
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">políticas de Anthropic</a> vigentes, según corresponda.
+      </p>
+
+      <h2>Disponibilidad y compatibilidad del proveedor</h2>
+      <p>
+        QuotaGlance depende de servicios de terceros de OAuth, tokens y uso. Un proveedor puede cambiar en cualquier momento su API, su flujo de OAuth, los requisitos del cliente, los ámbitos, los campos de respuesta, las reglas de cuota, la elegibilidad de la cuenta, los límites de frecuencia o la disponibilidad. Un proveedor puede devolver datos incompletos, rechazar o revocar una credencial, suspender un endpoint o impedir que QuotaGlance se conecte.
+      </p>
+      <p>
+        Los endpoints de uso del proveedor que usa la implementación actual son sensibles a la compatibilidad y QuotaGlance no los presenta como API de terceros estables y admitidas por el proveedor. QuotaGlance no garantiza que alguna conexión o función del proveedor siga disponible.
+      </p>
+
+      <h2>Información de cuota y de reinicio</h2>
+      <p>
+        La información de cuota y de reinicio se basa en los datos que devuelve el proveedor conectado. QuotaGlance convierte el porcentaje usado devuelto en un porcentaje restante y muestra solo las ventanas que suministra la respuesta del proveedor.
+      </p>
+      <p>
+        Los datos del proveedor pueden llegar con retraso, incompletos, incongruentes o distintos de la información que muestra la aplicación o el sitio del propio proveedor. Si un proveedor no devuelve una ventana de cuota o un tiempo de reinicio, QuotaGlance puede mostrar ese valor como no disponible. QuotaGlance no inventa tiempos de reinicio que faltan ni promete que los valores mostrados coincidan siempre con la presentación del propio proveedor.
+      </p>
+      <p>
+        QuotaGlance es una pantalla informativa. No otorga cuota, no cambia un plan, no reserva capacidad ni controla las decisiones del proveedor sobre límites, reducción de velocidad, suspensión, terminación, facturación o acceso a la cuenta. Deberías verificar con el proveedor la información de uso importante antes de confiar en ella.
+      </p>
+
+      <h2>Comportamiento de actualización</h2>
+      <p>
+        La actualización automática usa un planificador en primer plano de la escena activa, una solicitud de <code>BGAppRefreshTask</code> de iOS y una comprobación de la antigüedad de los datos por cuenta. El intervalo elegido determina cuándo QuotaGlance solicita pasar a ser elegible para la ejecución en segundo plano; iOS controla si esa oportunidad de ejecución se produce y cuándo, de modo que una actualización real en segundo plano puede ocurrir más tarde que el intervalo elegido o puede no ejecutarse cuando la actualización de apps en segundo plano del sistema no está disponible o está desactivada.
+      </p>
+      <p>
+        La programación automática en primer plano también depende del ciclo de vida de la app, la conectividad, la disponibilidad del proveedor y las condiciones del dispositivo. La programación de la línea de tiempo del widget y de las complicaciones la controlan iOS, iPadOS, watchOS y WidgetKit. La entrega de datos al Watch también depende de la planificación de WatchConnectivity de Apple y de las condiciones de los dispositivos. Un intervalo en segundo plano solicitado, un intervalo de línea de tiempo, una actualización manual o una solicitud de actualización del Watch no garantizan una respuesta inmediata del proveedor ni una hora de actualización exacta. Los datos guardados en caché pueden seguir apareciendo después de un fallo de red, de autorización, del proveedor o de entrega.
+      </p>
+
+      <h2>Trial y Lifetime Pro</h2>
+      <p>QuotaGlance usa StoreKit 2 y no es una suscripción.</p>
+
+      <h3>Trial de siete días</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code> está diseñado como un producto No consumible gratuito del App Store que debes elegir para obtener. La fecha de compra de una transacción verificada inicia siete días de acceso Trial. El Trial no te cobra automáticamente, no se renueva, no compra Lifetime Pro ni se convierte en un producto de pago. Al expirar, la app vuelve a su conjunto de funciones Free salvo que Lifetime Pro esté activo.
+      </p>
+      <p>
+        Como el Trial es No consumible, su transacción previa puede impedir que el mismo ID de Apple lo obtenga de nuevo. Borrar o reinstalar QuotaGlance no genera un nuevo Trial.
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code> está diseñado como una compra única No consumible. Es acceso Lifetime Pro para el producto según las reglas aplicables del App Store, no una suscripción periódica.
+      </p>
+
+      <h3>Restauración, facturación y reembolsos</h3>
+      <p>
+        Restaurar compras llama a <code>AppStore.sync()</code> y reconstruye el acceso a partir de los derechos verificados de StoreKit en curso. Apple gestiona la facturación del App Store, los métodos de pago, los registros de compra, las revocaciones y los reembolsos según los
+        <a href="https://www.apple.com/legal/internet-services/">términos de Apple Media Services</a>
+        y las reglas aplicables en tu tienda. La disponibilidad del producto y el precio Lifetime localizado se suministran a través del App Store y pueden variar por país o región.
+      </p>
+      <p>
+        QuotaGlance no puede garantizar la aprobación de una compra, una restauración o un reembolso. Estas Condiciones no limitan los derechos legales ni los derechos que Apple o la ley de protección de consumidores aplicable puedan otorgar.
+      </p>
+
+      <h2>Uso aceptable</h2>
+      <p>
+        Solo puedes usar QuotaGlance cumpliendo la ley aplicable, estas Condiciones, las condiciones y políticas del proveedor correspondiente y las reglas de la plataforma de Apple. No debes usar la aplicación para eludir restricciones del proveedor, interferir con los servicios del proveedor o de Apple, obtener acceso no autorizado a la cuenta de otra persona ni presentar QuotaGlance como un producto oficial de un proveedor.
+      </p>
+
+      <h2>Privacidad</h2>
+      <p>
+        La <a href="/QuotaGlance/privacy/">Política de privacidad de QuotaGlance</a> explica cómo la aplicación actual gestiona las credenciales, la información de visualización de la cuenta, las capturas de uso, las cachés locales, los datos del Watch/widget y el estado relacionado con StoreKit.
+      </p>
+
+      <h2>Cambios y interrupción del servicio</h2>
+      <p>
+        QuotaGlance puede necesitar cambiar, suspender o eliminar una integración con un proveedor o una función de la aplicación cuando cambien los proveedores, las plataformas de Apple, las leyes, los requisitos de seguridad o las condiciones técnicas. En la medida razonablemente posible, los cambios importantes deberían describirse en la documentación actualizada de la aplicación o en la información de la versión.
+      </p>
+
+      <h2>Disponibilidad, uso informativo y responsabilidad</h2>
+      <p>
+        QuotaGlance se ofrece según su disponibilidad. En la medida permitida por la ley aplicable, no se promete que funcione sin interrupciones, sin errores, que sea compatible con todas las cuentas o que pueda recuperar datos de terceros completos y actuales. Sigues siendo responsable de tus cuentas de proveedor y de las decisiones basadas en la información de cuota mostrada.
+      </p>
+      <p>
+        OpenAI, Anthropic y Apple son responsables de sus propios servicios y decisiones. QuotaGlance no controla los límites del proveedor, las acciones sobre cuentas, la retención de datos, las interrupciones ni los cambios de políticas. Nada en estas Condiciones excluye o limita derechos o responsabilidades que no puedan excluirse o limitarse legalmente, incluidas las protecciones obligatorias a consumidores.
+      </p>
+      <p>
+        Estas Condiciones deliberadamente no eligen una ley aplicable, un tribunal, un foro de arbitraje, un régimen de indemnización ni un límite fijo de responsabilidad. Las disposiciones legalmente exigidas por la jurisdicción y la distribución del editor deberían resolverse mediante una revisión legal calificada.
+      </p>
+
+      <h2>Cambios en estas Condiciones</h2>
+      <p>
+        Estas Condiciones pueden actualizarse cuando cambien la implementación de QuotaGlance, los proveedores compatibles, los productos de StoreKit o las obligaciones legales. La fecha de entrada en vigor de arriba debería actualizarse cuando se publiquen Condiciones revisadas. Si un cambio requiere notificación o consentimiento según la ley aplicable, el editor debería facilitarlo por un canal adecuado.
+      </p>
+
+      <h2>Contacto</h2>
+      <p>
+        Para preguntas sobre estas Condiciones, contacta a
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Los informes de errores y las solicitudes de funciones también pueden enviarse a través del
+        <a href="https://github.com/songlabs/QuotaGlance/issues">rastreador público de incidencias de GitHub</a>.
+      </p>
+      <p>
+        Estas Condiciones se basan en la implementación del repositorio en su fecha de entrada en vigor. Se recomienda una revisión legal cuando sea necesaria para la jurisdicción y la distribución del editor.
+      </p>
+</section>
+
+<hr>
+
+<section id="de">
+      <p class="updated">Datum des Inkrafttretens: 27. August 2026</p>
+
+      <div class="summary">
+        <p>
+          Diese Nutzungsbedingungen regeln Ihre Nutzung der Anwendung QuotaGlance. Mit der Nutzung von QuotaGlance stimmen Sie diesen Bedingungen zu. Wenn Sie nicht zustimmen, verwenden Sie die Anwendung nicht.
+        </p>
+      </div>
+
+      <h2>Unabhängiges Produkt</h2>
+      <p>
+        QuotaGlance ist eine unabhängige Anwendung. Sie steht in keiner Verbindung zu OpenAI oder Anthropic und wird von diesen weder befürwortet noch gesponsert.
+      </p>
+      <p>
+        OpenAI, ChatGPT, Codex, Anthropic, Claude, Claude Code, Apple, App Store und die damit verbundenen Namen und Marken gehören ihren jeweiligen Inhabern. QuotaGlance verwendet diese Namen nur, um kompatible Dienste Dritter und Plattformfunktionen zu bezeichnen. Keine Aussage in der Anwendung oder ihrer Dokumentation stellt dar, dass ein Anbieter die OAuth-Implementierung von QuotaGlance, den Zugriff auf Anbieterdaten oder die Distribution im App Store genehmigt hätte.
+      </p>
+
+      <h2>Ihre Konten und die Bedingungen des Anbieters</h2>
+      <p>
+        Sie verbinden und verwenden Ihr eigenes OpenAI/ChatGPT/Codex- oder Anthropic/Claude-Konto. Sie sind verantwortlich für die Sicherheit dieses Kontos und dafür, dass Sie alle Bedingungen, Nutzungsrichtlinien, Kontobeschränkungen und Zugangsvoraussetzungen des verbundenen Anbieters einhalten.
+      </p>
+      <p>
+        QuotaGlance handelt nicht für einen Anbieter und kann nicht feststellen oder garantieren, dass Ihr Konto, Ihr Tarif, Ihre Region oder der geplante Einsatz für eine bestimmte Anbieterfunktion oder einen bestimmten Endpunkt berechtigt ist. Bitte prüfen Sie die jeweils gültigen
+        <a href="https://openai.com/policies/">Richtlinien von OpenAI</a> oder
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">Richtlinien von Anthropic</a>, je nach Fall.
+      </p>
+
+      <h2>Verfügbarkeit und Kompatibilität des Anbieters</h2>
+      <p>
+        QuotaGlance hängt von OAuth-, Token- und Nutzungsdaten-Diensten Dritter ab. Ein Anbieter kann jederzeit seine API, seinen OAuth-Ablauf, Client-Anforderungen, Scopes, Antwortfelder, Kontingentregeln, Kontoberechtigung, Ratenbegrenzungen oder die Verfügbarkeit ändern. Ein Anbieter kann unvollständige Daten zurückgeben, einen Zugriffsnachweis ablehnen oder widerrufen, einen Endpunkt aussetzen oder die Verbindung von QuotaGlance verhindern.
+      </p>
+      <p>
+        Die von der aktuellen Implementierung genutzten Nutzungs-Endpunkte des Anbieters sind kompatibelitätsempfindlich und werden von QuotaGlance nicht als stabile, vom Anbieter unterstützte iOS-APIs für Dritte dargestellt. QuotaGlance garantiert nicht, dass eine Anbieterverbindung oder -funktion verfügbar bleibt.
+      </p>
+
+      <h2>Kontingent- und Reset-Informationen</h2>
+      <p>
+        Kontingent- und Reset-Informationen beruhen auf den Daten des verbundenen Anbieters. QuotaGlance wandelt einen zurückgegebenen Nutzungsprozentsatz in einen verbleibenden Prozentsatz um und zeigt nur die Fenster an, die die Antwort des Anbieters liefert.
+      </p>
+      <p>
+        Anbieterdaten können verzögert, unvollständig, inkonsistent oder anders als die Angaben in der Anwendung oder Website des Anbieters sein. Wenn ein Anbieter kein Kontingentfenster oder keine Reset-Zeit zurückgibt, kann QuotaGlance diesen Wert als nicht verfügbar anzeigen. QuotaGlance erfindet fehlende Reset-Zeiten nicht und verspricht nicht, dass angezeigte Werte immer mit der Darstellung des Anbieters übereinstimmen.
+      </p>
+      <p>
+        QuotaGlance ist eine Informationsanzeige. Es gewährt kein Kontingent, ändert keinen Tarif, reserviert keine Kapazität und steuert keine Entscheidungen des Anbieters über Grenzwerte, Drosselung, Aussetzung, Kündigung, Abrechnung oder Kontozugriff. Prüfen Sie wichtige Nutzungsinformationen beim Anbieter, bevor Sie sich darauf verlassen.
+      </p>
+
+      <h2>Aktualisierungsverhalten</h2>
+      <p>
+        Die automatische Aktualisierung verwendet einen Vordergrund-Planer der aktiven Szene, eine <code>BGAppRefreshTask</code>-Anforderung von iOS und eine Prüfung des Datenalters pro Konto. Das gewählte Intervall bestimmt, wann QuotaGlance beantragt, für die Hintergrundausführung infrage zu kommen; iOS entscheidet, ob und wann sich diese Ausführungsmöglichkeit ergibt, daher kann eine tatsächliche Hintergrundaktualisierung später als das gewählte Intervall erfolgen oder entfallen, wenn die Hintergrundaktualisierung des Systems nicht verfügbar oder deaktiviert ist.
+      </p>
+      <p>
+        Die automatische Planung im Vordergrund hängt außerdem am App-Lebenszyklus, der Konnektivität, der Verfügbarkeit des Anbieters und den Gerätebedingungen ab. Die Zeitplanung der Widget- und Komplikations-Zeitleisten wird von iOS, iPadOS, watchOS und WidgetKit gesteuert. Die Datenübergabe an die Watch hängt zudem von der WatchConnectivity-Planung Apples und den Gerätebedingungen ab. Ein angefordertes Hintergrund-Intervall, Zeitleisten-Intervall, eine manuelle Aktualisierung oder eine Watch-Aktualisierungsanfrage garantieren weder eine sofortige Antwort des Anbieters noch einen genauen Aktualisierungszeitpunkt. Nach einem Netzwerk-, Autorisierungs-, Anbieter- oder Übertragungsfehler können weiterhin zwischengespeicherte Daten angezeigt werden.
+      </p>
+
+      <h2>Trial und Lifetime Pro</h2>
+      <p>QuotaGlance nutzt StoreKit 2 und ist kein Abonnement.</p>
+
+      <h3>Siebentägiges Trial</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code> ist als kostenloses, nicht verbrauchbares App-Store-Produkt konzipiert, das Sie ausdrücklich erwerben müssen. Das Kaufdatum einer verifizierten Transaktion beginnt sieben Tage Trial-Zugang. Das Trial rechnet nicht automatisch ab, verlängert sich nicht, kauft kein Lifetime Pro und wird nicht zu einem kostenpflichtigen Produkt. Nach dem Ablauf kehrt die App zu ihrem Free-Funktionsumfang zurück, sofern nicht Lifetime Pro aktiv ist.
+      </p>
+      <p>
+        Da das Trial nicht verbrauchbar ist, kann die vorherige Transaktion dazu führen, dass dieselbe Apple-ID es nicht erneut erhält. Durch Löschen oder erneutes Installieren von QuotaGlance entsteht kein neues Trial.
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code> ist als nicht verbrauchbarer Einmalkauf konzipiert. Es ist Lifetime-Pro-Zugang für das Produkt nach den geltenden App-Store-Regeln, kein wiederkehrendes Abonnement.
+      </p>
+
+      <h3>Wiederherstellen, Abrechnung und Erstattungen</h3>
+      <p>
+        „Käufe wiederherstellen“ ruft <code>AppStore.sync()</code> auf und baut den Zugang aus den verifizierten aktuellen StoreKit-Berechtigungen neu auf. Apple bearbeitet die App-Store-Abrechnung, Zahlungsmethoden, Kaufaufzeichnungen, Widerrufe und Erstattungen nach den
+        <a href="https://www.apple.com/legal/internet-services/">Apple Media Services-Bedingungen</a>
+        und den in Ihrem Store geltenden Regeln. Produktverfügbarkeit und der lokalisierte Lifetime-Preis werden über den App Store bereitgestellt und können je nach Land oder Region abweichen.
+      </p>
+      <p>
+        QuotaGlance kann die Genehmigung eines Kaufs, einer Wiederherstellung oder einer Erstattung nicht garantieren. Gesetzliche Rechte sowie von Apple oder dem geltenden Verbraucherschutzrecht gewährte Rechte werden durch diese Bedingungen nicht beschränkt.
+      </p>
+
+      <h2>Zulässige Nutzung</h2>
+      <p>
+        Sie dürfen QuotaGlance nur in Übereinstimmung mit dem geltenden Recht, diesen Bedingungen, den Bedingungen und Richtlinien des jeweiligen Anbieters und den Plattformregeln von Apple verwenden. Sie dürfen die Anwendung nicht nutzen, um Anbieterbeschränkungen zu umgehen, Dienste des Anbieters oder von Apple zu stören, unbefugten Zugriff auf das Konto einer anderen Person zu erlangen oder QuotaGlance als offizielles Produkt eines Anbieters darzustellen.
+      </p>
+
+      <h2>Privatsphäre</h2>
+      <p>
+        Die <a href="/QuotaGlance/privacy/">Datenschutzerklärung von QuotaGlance</a> erläutert, wie die aktuelle Anwendung mit Zugangsdaten, Konto-Anzeigedaten, Nutzungs-Snapshots, lokalen Caches, Watch-/Widget-Daten und StoreKit-bezogenem Zustand umgeht.
+      </p>
+
+      <h2>Änderungen und Einstellung des Dienstes</h2>
+      <p>
+        QuotaGlance kann eine Anbieter-Integration oder eine Anwendungsfunktion ändern, aussetzen oder entfernen müssen, wenn sich Anbieter, Apple-Plattformen, Gesetze, Sicherheitsanforderungen oder technische Bedingungen ändern. Soweit angemessen möglich, sollen wesentliche Änderungen in der aktualisierten Anwendungsdokumentation oder in Versionsinformationen beschrieben werden.
+      </p>
+
+      <h2>Verfügbarkeit, informativer Gebrauch und Verantwortung</h2>
+      <p>
+        QuotaGlance wird nach Maßgabe seiner Verfügbarkeit bereitgestellt. Soweit das geltende Recht es erlaubt, wird keine Zusage gemacht, dass es unterbrechungsfrei, fehlerfrei, mit jedem Konto kompatibel ist oder vollständige und aktuelle Daten Dritter abrufen kann. Sie bleiben verantwortlich für Ihre Anbieterkonten und für Entscheidungen, die auf angezeigten Kontingent-Informationen beruhen.
+      </p>
+      <p>
+        OpenAI, Anthropic und Apple sind für ihre eigenen Dienste und Entscheidungen verantwortlich. QuotaGlance steuert keine Anbietergrenzwerte, Kontomaßnahmen, Datenaufbewahrung, Ausfälle oder Richtlinienänderungen. Nichts in diesen Bedingungen schließt oder beschränkt Rechte oder Pflichten, die gesetzlich nicht ausgeschlossen oder beschränkt werden können, einschließlich zwingender Verbraucherschutzrechte.
+      </p>
+      <p>
+        Diese Bedingungen wählen bewusst kein anwendbares Recht, kein Gericht, kein Schiedsgericht, keine Freistellungsregelung und keine feste Haftungsobergrenze aus. Rechtlich notwendige Bestimmungen für die Jurisdiktion und den Vertrieb des Herausgebers sollten durch eine qualifizierte rechtliche Prüfung geklärt werden.
+      </p>
+
+      <h2>Änderungen dieser Bedingungen</h2>
+      <p>
+        Diese Bedingungen können aktualisiert werden, wenn sich die Umsetzung von QuotaGlance, die unterstützten Anbieter, die StoreKit-Produkte oder die rechtlichen Pflichten ändern. Das Datum des Inkrafttretens oben sollte bei Veröffentlichung geänderter Bedingungen aktualisiert werden. Erfordert eine Änderung nach geltendem Recht eine Mitteilung oder Zustimmung, sollte der Herausgeber dies über einen geeigneten Kanal bereitstellen.
+      </p>
+
+      <h2>Kontakt</h2>
+      <p>
+        Bei Fragen zu diesen Bedingungen wenden Sie sich an
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Fehlermeldungen und Funktionswünsche können auch über das öffentliche
+        <a href="https://github.com/songlabs/QuotaGlance/issues">GitHub-Issue-Tracker</a> eingereicht werden.
+      </p>
+      <p>
+        Diese Bedingungen basieren auf der Implementierung im Repository zum Zeitpunkt ihres Inkrafttretens. Eine rechtliche Prüfung wird empfohlen, wenn sie für die Jurisdiktion und den Vertrieb des Herausgebers erforderlich ist.
+      </p>
+</section>
+
+<hr>
+
+<section id="fr">
+      <p class="updated">Date d’entrée en vigueur : 27 août 2026</p>
+
+      <div class="summary">
+        <p>
+          Les présentes Conditions d’utilisation régissent votre utilisation de l’application QuotaGlance. En utilisant QuotaGlance, vous acceptez ces Conditions. Si vous n’êtes pas d’accord, n’utilisez pas l’application.
+        </p>
+      </div>
+
+      <h2>Produit indépendant</h2>
+      <p>
+        QuotaGlance est une application indépendante. Elle n’est affiliée à OpenAI ni à Anthropic, et n’est ni approuvée ni sponsorisée par elles.
+      </p>
+      <p>
+        OpenAI, ChatGPT, Codex, Anthropic, Claude, Claude Code, Apple, App Store et les noms et marques associés appartiennent à leurs propriétaires respectifs. QuotaGlance n’utilise ces noms que pour désigner des services tiers compatibles et des fonctionnalités de la plateforme. Aucune déclaration dans l’application ou sa documentation ne représente qu’un fournisseur a approuvé l’implémentation OAuth de QuotaGlance, l’accès aux données du fournisseur ou la distribution sur l’App Store.
+      </p>
+
+      <h2>Vos comptes et les conditions du fournisseur</h2>
+      <p>
+        Vous connectez et utilisez votre propre compte OpenAI/ChatGPT/Codex ou Anthropic/Claude. Vous êtes responsable du maintien de la sécurité de ce compte et du respect de toutes les conditions, politiques d’utilisation, restrictions de compte et conditions d’éligibilité imposées par le fournisseur connecté.
+      </p>
+      <p>
+        QuotaGlance n’agit pas pour le compte d’un fournisseur et ne peut déterminer ni garantir que votre compte, votre formule, votre région ou l’usage prévu sont éligibles à une fonctionnalité ou à un point de terminaison donné du fournisseur. Vous devriez consulter les
+        <a href="https://openai.com/policies/">politiques d’OpenAI</a> ou les
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">politiques d’Anthropic</a> en vigueur, selon le cas.
+      </p>
+
+      <h2>Disponibilité et compatibilité du fournisseur</h2>
+      <p>
+        QuotaGlance dépend de services tiers d’OAuth, de jetons et d’utilisation. Un fournisseur peut modifier à tout moment son API, son flux OAuth, les exigences client, les domaines d’autorisation, les champs de réponse, les règles de quota, l’éligibilité des comptes, les limites de débit ou la disponibilité. Un fournisseur peut renvoyer des données incomplètes, rejeter ou révoquer un identifiant, suspendre un point de terminaison ou empêcher QuotaGlance de se connecter.
+      </p>
+      <p>
+        Les points de terminaison d’utilisation du fournisseur utilisés par l’implémentation actuelle sont sensibles à la compatibilité et ne sont pas présentés par QuotaGlance comme des API tierces stables et prises en charge par le fournisseur. QuotaGlance ne garantit pas qu’une connexion ou fonctionnalité du fournisseur restera disponible.
+      </p>
+
+      <h2>Informations de quota et de réinitialisation</h2>
+      <p>
+        Les informations de quota et de réinitialisation reposent sur les données renvoyées par le fournisseur connecté. QuotaGlance convertit le pourcentage utilisé renvoyé en pourcentage restant et n’affiche que les fenêtres fournies par la réponse du fournisseur.
+      </p>
+      <p>
+        Les données du fournisseur peuvent être différées, incomplètes, incohérentes ou différentes des informations affichées dans l’application ou sur le site du fournisseur lui-même. Si un fournisseur ne renvoie pas de fenêtre de quota ou d’heure de réinitialisation, QuotaGlance peut afficher cette valeur comme indisponible. QuotaGlance n’invente pas les heures de réinitialisation manquantes et ne promet pas que les valeurs affichées correspondront toujours à la présentation du fournisseur.
+      </p>
+      <p>
+        QuotaGlance est un affichage d’information. Il n’accorde pas de quota, ne modifie pas une formule, ne réserve pas de capacité et ne contrôle pas les décisions du fournisseur concernant les limites, la limitation de débit, la suspension, la résiliation, la facturation ou l’accès au compte. Vous devez vérifier auprès du fournisseur les informations d’utilisation importantes avant de vous y fier.
+      </p>
+
+      <h2>Comportement d’actualisation</h2>
+      <p>
+        L’actualisation automatique utilise un ordonnanceur au premier plan de la scène active, une demande <code>BGAppRefreshTask</code> d’iOS et un contrôle de l’ancienneté des données par compte. L’intervalle choisi détermine quand QuotaGlance demande à devenir éligible à l’exécution en arrière-plan ; iOS décide si cette possibilité d’exécution se présente et quand, de sorte qu’une actualisation réelle en arrière-plan peut se produire plus tard que l’intervalle choisi, ou ne pas s’exécuter quand l’actualisation des apps en arrière-plan du système est indisponible ou désactivée.
+      </p>
+      <p>
+        La planification automatique au premier plan dépend aussi du cycle de vie de l’application, de la connectivité, de la disponibilité du fournisseur et de l’état de l’appareil. La planification des chronologies du widget et des composlications est contrôlée par iOS, iPadOS, watchOS et WidgetKit. La livraison des données à la Watch dépend aussi de la planification WatchConnectivity d’Apple et de l’état des appareils. Un intervalle en arrière-plan demandé, un intervalle de chronologie, une actualisation manuelle ou une demande d’actualisation de la Watch ne garantissent ni une réponse immédiate du fournisseur ni une heure de mise à jour exacte. Des données en cache peuvent continuer à s’afficher après un échec réseau, d’autorisation, du fournisseur ou de livraison.
+      </p>
+
+      <h2>Trial et Lifetime Pro</h2>
+      <p>QuotaGlance utilise StoreKit 2 et n’est pas un abonnement.</p>
+
+      <h3>Trial de sept jours</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code> est conçu comme un produit non consommable gratuit de l’App Store que vous devez choisir d’obtenir. La date d’achat d’une transaction vérifiée démarre sept jours d’accès Trial. Le Trial ne vous facture rien automatiquement, ne se renouvelle pas, n’achète pas Lifetime Pro et ne se convertit pas en produit payant. À son expiration, l’application revient à son jeu de fonctions Free, sauf si Lifetime Pro est actif.
+      </p>
+      <p>
+        Comme le Trial est non consommable, sa transaction antérieure peut empêcher le même identifiant Apple de l’obtenir de nouveau. Supprimer ou réinstaller QuotaGlance ne crée pas un nouveau Trial.
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code> est conçu comme un achat unique non consommable. Il s’agit d’un accès Lifetime Pro pour le produit selon les règles de l’App Store applicables, et non d’un abonnement récurrent.
+      </p>
+
+      <h3>Restauration, facturation et remboursements</h3>
+      <p>
+        « Restaurer les achats » appelle <code>AppStore.sync()</code> puis reconstruit l’accès à partir des droits StoreKit actuels vérifiés. Apple traite la facturation de l’App Store, les moyens de paiement, les relevés d’achat, les révocations et les remboursements conformément aux
+        <a href="https://www.apple.com/legal/internet-services/">conditions Apple Media Services</a>
+        et aux règles applicables dans votre boutique. La disponibilité du produit et le tarif Lifetime localisé sont fournis via l’App Store et peuvent varier selon le pays ou la région.
+      </p>
+      <p>
+        QuotaGlance ne peut garantir l’approbation d’un achat, d’une restauration ou d’un remboursement. Les présentes Conditions ne limitent pas les droits légaux ni les droits accordés par Apple ou par le droit de la consommation applicable.
+      </p>
+
+      <h2>Utilisation acceptable</h2>
+      <p>
+        Vous ne pouvez utiliser QuotaGlance que dans le respect de la loi applicable, des présentes Conditions, des conditions et politiques du fournisseur concerné et des règles de la plateforme d’Apple. Vous ne devez pas utiliser l’application pour contourner les restrictions du fournisseur, interférer avec les services du fournisseur ou d’Apple, obtenir un accès non autorisé au compte d’autrui ou présenter QuotaGlance comme un produit officiel d’un fournisseur.
+      </p>
+
+      <h2>Confidentialité</h2>
+      <p>
+        La <a href="/QuotaGlance/privacy/">Politique de confidentialité de QuotaGlance</a> explique comment l’application actuelle traite les identifiants, les informations d’affichage du compte, les instantanés d’utilisation, les caches locaux, les données Watch/widget et l’état lié à StoreKit.
+      </p>
+
+      <h2>Évolutions et interruption du service</h2>
+      <p>
+        QuotaGlance peut devoir modifier, suspendre ou supprimer une intégration à un fournisseur ou une fonctionnalité de l’application lorsque les fournisseurs, les plateformes d’Apple, les lois, les exigences de sécurité ou les conditions techniques évoluent. Dans la mesure du possible raisonnable, les changements importants devraient être décrits dans la documentation mise à jour de l’application ou les informations de version.
+      </p>
+
+      <h2>Disponibilité, usage informatif et responsabilité</h2>
+      <p>
+        QuotaGlance est fourni en fonction de sa disponibilité. Dans la mesure permise par la loi applicable, aucune promesse n’est faite qu’il fonctionnera sans interruption, sans erreur, qu’il sera compatible avec tous les comptes ou qu’il pourra récupérer des données tierces complètes et à jour. Vous restez responsable de vos comptes fournisseurs et des décisions fondées sur les informations de quota affichées.
+      </p>
+      <p>
+        OpenAI, Anthropic et Apple sont responsables de leurs propres services et décisions. QuotaGlance ne contrôle pas les limites du fournisseur, les mesures prises sur les comptes, la conservation des données, les pannes ni les évolutions de politique. Rien dans les présentes Conditions n’exclut ni ne limite des droits ou des responsabilités qui ne peuvent légalement pas être exclus ou limités, y compris les protections obligatoires des consommateurs.
+      </p>
+      <p>
+        Les présentes Conditions ne choisissent délibérément ni loi applicable, ni tribunal, ni instance d’arbitrage, ni régime d’indemnisation, ni plafond de responsabilité fixe. Les dispositions légalement requises pour la juridiction et la distribution de l’éditeur devraient être arrêtées par un examen juridique qualifié.
+      </p>
+
+      <h2>Modifications de ces Conditions</h2>
+      <p>
+        Ces Conditions peuvent être mises à jour lorsque l’implémentation de QuotaGlance, les fournisseurs pris en charge, les produits StoreKit ou les obligations légales évoluent. La date d’entrée en vigueur ci-dessus devrait être mise à jour lorsque des Conditions révisées sont publiées. Si une modification exige une information ou un consentement en vertu de la loi applicable, l’éditeur devrait la fournir par un canal approprié.
+      </p>
+
+      <h2>Contact</h2>
+      <p>
+        Pour toute question sur ces Conditions, contactez
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Les rapports de bugs et les demandes de fonctionnalités peuvent aussi être soumis via le
+        <a href="https://github.com/songlabs/QuotaGlance/issues">suivi public des incidents GitHub</a>.
+      </p>
+      <p>
+        Ces Conditions sont fondées sur l’implémentation du dépôt à leur date d’entrée en vigueur. Un examen juridique est recommandé lorsqu’il est requis pour la juridiction et la distribution de l’éditeur.
+      </p>
+</section>
+
+<hr>
+
+<section id="pt-BR">
+      <p class="updated">Data de entrada em vigor: 27 de agosto de 2026</p>
+
+      <div class="summary">
+        <p>
+          Estes Termos de Uso regem o uso do aplicativo QuotaGlance. Ao usar o QuotaGlance, você concorda com estes Termos. Se não concordar, não use o aplicativo.
+        </p>
+      </div>
+
+      <h2>Produto independente</h2>
+      <p>
+        O QuotaGlance é um aplicativo independente. Ele não é afiliado, endossado nem patrocinado pela OpenAI ou pela Anthropic.
+      </p>
+      <p>
+        OpenAI, ChatGPT, Codex, Anthropic, Claude, Claude Code, Apple, App Store e os nomes e marcas relacionados pertencem aos seus respectivos proprietários. O QuotaGlance usa esses nomes apenas para identificar serviços de terceiros compatíveis e recursos da plataforma. Nenhuma afirmação no aplicativo ou em sua documentação representa que um provedor aprovou a implementação de OAuth do QuotaGlance, o acesso a dados do provedor ou a distribuição na App Store.
+      </p>
+
+      <h2>Suas contas e os termos do provedor</h2>
+      <p>
+        Você conecta e usa sua própria conta da OpenAI/ChatGPT/Codex ou da Anthropic/Claude. Você é responsável por manter a segurança dessa conta e por cumprir todos os termos, políticas de uso, restrições de conta e requisitos de elegibilidade impostos pelo provedor conectado.
+      </p>
+      <p>
+        O QuotaGlance não age em nome de um provedor e não pode determinar nem garantir que sua conta, plano, região ou uso pretendido seja elegível a um recurso ou endpoint específico do provedor. Você deve consultar as
+        <a href="https://openai.com/policies/">políticas da OpenAI</a> ou as
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">políticas da Anthropic</a> vigentes, conforme o caso.
+      </p>
+
+      <h2>Disponibilidade e compatibilidade do provedor</h2>
+      <p>
+        O QuotaGlance depende de serviços de terceiros de OAuth, tokens e uso. Um provedor pode alterar sua API, seu fluxo de OAuth, requisitos de cliente, escopos, campos de resposta, regras de cota, elegibilidade da conta, limites de taxa ou disponibilidade a qualquer momento. Um provedor pode retornar dados incompletos, rejeitar ou revogar uma credencial, suspender um endpoint ou impedir que o QuotaGlance se conecte.
+      </p>
+      <p>
+        Os endpoints de uso do provedor usados pela implementação atual são sensíveis à compatibilidade e não são apresentados pelo QuotaGlance como APIs de terceiros estáveis e com suporte do provedor. O QuotaGlance não garante que alguma conexão ou recurso do provedor continue disponível.
+      </p>
+
+      <h2>Informações de cota e de reinício</h2>
+      <p>
+        As informações de cota e de reinício baseiam-se nos dados retornados pelo provedor conectado. O QuotaGlance converte o percentual usado retornado em um percentual restante e exibe somente as janelas que a resposta do provedor fornecer.
+      </p>
+      <p>
+        Os dados do provedor podem chegar atrasados, incompletos, inconsistentes ou diferentes das informações exibidas no aplicativo ou no site do próprio provedor. Se um provedor não retornar uma janela de cota ou um tempo de reinício, o QuotaGlance pode exibir esse valor como indisponível. O QuotaGlance não inventa tempos de reinício ausentes nem promete que os valores exibidos sempre coincidirão com a apresentação do próprio provedor.
+      </p>
+      <p>
+        O QuotaGlance é uma exibição informativa. Ele não concede cota, não altera um plano, não reserva capacidade nem controla as decisões do provedor sobre limites, limitação de velocidade, suspensão, encerramento, cobrança ou acesso à conta. Você deve verificar com o provedor as informações de uso importantes antes de confiar nelas.
+      </p>
+
+      <h2>Comportamento de atualização</h2>
+      <p>
+        A atualização automática usa um agendador em primeiro plano da cena ativa, uma solicitação de <code>BGAppRefreshTask</code> do iOS e uma verificação da idade dos dados por conta. O intervalo escolhido determina quando o QuotaGlance solicita passar a ser elegível à execução em segundo plano; o iOS controla se e quando essa oportunidade de execução acontece, de modo que uma atualização em segundo plano real pode ocorrer depois do intervalo escolhido ou pode não ser executada quando a Atualização de Apps em Segundo Plano do sistema estiver indisponível ou desativada.
+      </p>
+      <p>
+        O agendamento automático em primeiro plano também depende do ciclo de vida do aplicativo, da conectividade, da disponibilidade do provedor e das condições do dispositivo. O agendamento da linha do tempo do widget e das complicações é controlado por iOS, iPadOS, watchOS e WidgetKit. A entrega de dados ao Watch também depende do agendamento do WatchConnectivity da Apple e das condições dos dispositivos. Um intervalo em segundo plano solicitado, um intervalo de linha do tempo, uma atualização manual ou uma solicitação de atualização do Watch não garantem uma resposta imediata do provedor nem um horário de atualização exato. Dados em cache podem continuar aparecendo depois de uma falha de rede, de autorização, do provedor ou de entrega.
+      </p>
+
+      <h2>Trial e Lifetime Pro</h2>
+      <p>O QuotaGlance usa o StoreKit 2 e não é uma assinatura.</p>
+
+      <h3>Trial de sete dias</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code> foi projetado como um produto Não consumível gratuito da App Store que você precisa escolher para obter. A data de compra de uma transação verificada inicia sete dias de acesso Trial. O Trial não cobra automaticamente, não se renova, não compra o Lifetime Pro nem se converte em um produto pago. Quando expira, o aplicativo volta ao conjunto de recursos Free, a menos que o Lifetime Pro esteja ativo.
+      </p>
+      <p>
+        Como o Trial é Não consumível, a transação anterior pode impedir que a mesma ID Apple o obtenha de novo. Excluir ou reinstalar o QuotaGlance não cria um novo Trial.
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code> foi projetado como uma compra única Não consumível. É o acesso Lifetime Pro ao produto segundo as regras aplicáveis da App Store, e não uma assinatura recorrente.
+      </p>
+
+      <h3>Restauração, cobrança e reembolsos</h3>
+      <p>
+        Restaurar Compras chama o <code>AppStore.sync()</code> e reconstrói o acesso a partir dos direitos atuais verificados do StoreKit. A Apple processa a cobrança da App Store, os métodos de pagamento, os registros de compra, as revogações e os reembolsos conforme os
+        <a href="https://www.apple.com/legal/internet-services/">termos da Apple Media Services</a>
+        e as regras aplicáveis na sua loja. A disponibilidade do produto e o preço Lifetime localizado são fornecidos pela App Store e podem variar por país ou região.
+      </p>
+      <p>
+        O QuotaGlance não pode garantir a aprovação de uma compra, de uma restauração ou de um reembolso. Estes Termos não limitam direitos legais nem direitos fornecidos pela Apple ou pela legislação de proteção ao consumidor aplicável.
+      </p>
+
+      <h2>Uso aceitável</h2>
+      <p>
+        Você só pode usar o QuotaGlance em conformidade com a lei aplicável, estes Termos, os termos e políticas do provedor correspondente e as regras da plataforma da Apple. Você não deve usar o aplicativo para burlar restrições do provedor, interferir nos serviços do provedor ou da Apple, obter acesso não autorizado à conta de outra pessoa ou apresentar o QuotaGlance como um produto oficial de um provedor.
+      </p>
+
+      <h2>Privacidade</h2>
+      <p>
+        A <a href="/QuotaGlance/privacy/">Política de Privacidade do QuotaGlance</a> explica como o aplicativo atual lida com credenciais, informações de exibição da conta, instantâneos de uso, caches locais, dados do Watch/widget e estado relacionado ao StoreKit.
+      </p>
+
+      <h2>Alterações e descontinuação do serviço</h2>
+      <p>
+        O QuotaGlance pode precisar alterar, suspender ou remover uma integração com provedor ou um recurso do aplicativo quando provedores, plataformas da Apple, leis, requisitos de segurança ou condições técnicas mudarem. Sempre que razoavelmente possível, as alterações importantes devem ser descritas na documentação atualizada do aplicativo ou nas informações de versão.
+      </p>
+
+      <h2>Disponibilidade, uso informativo e responsabilidade</h2>
+      <p>
+        O QuotaGlance é oferecido conforme sua disponibilidade. Na medida permitida pela lei aplicável, não se promete que ele será ininterrupto, livre de erros, compatível com todas as contas ou capaz de obter dados de terceiros completos e atuais. Você continua responsável pelas suas contas de provedor e pelas decisões tomadas com base nas informações de cota exibidas.
+      </p>
+      <p>
+        OpenAI, Anthropic e Apple são responsáveis por seus próprios serviços e decisões. O QuotaGlance não controla limites do provedor, medidas sobre contas, retenção de dados, indisponibilidades nem mudanças de política. Nada nestes Termos exclui ou limita direitos ou responsabilidades que não possam ser legalmente excluídos ou limitados, incluindo proteções obrigatórias ao consumidor.
+      </p>
+      <p>
+        Estes Termos deliberadamente não escolhem lei aplicável, tribunal, fórum de arbitragem, regime de indenização ou limite fixo de responsabilidade. As disposições legalmente exigidas para a jurisdição e a distribuição do editor devem ser definidas por meio de revisão jurídica qualificada.
+      </p>
+
+      <h2>Alterações destes Termos</h2>
+      <p>
+        Estes Termos podem ser atualizados quando a implementação do QuotaGlance, os provedores compatíveis, os produtos do StoreKit ou as obrigações legais mudarem. A data de entrada em vigor acima deve ser atualizada quando os Termos revisados forem publicados. Se uma alteração exigir aviso ou consentimento segundo a lei aplicável, o editor deve fornecê-lo por um canal adequado.
+      </p>
+
+      <h2>Contato</h2>
+      <p>
+        Para dúvidas sobre estes Termos, entre em contato com
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Relatórios de erros e solicitações de recursos também podem ser enviados pelo
+        <a href="https://github.com/songlabs/QuotaGlance/issues">rastreador público de issues do GitHub</a>.
+      </p>
+      <p>
+        Estes Termos baseiam-se na implementação do repositório na sua data de entrada em vigor. Recomenda-se uma revisão jurídica quando exigida para a jurisdição e a distribuição do editor.
+      </p>
+</section>
+
+<hr>
+
+<section id="it">
+      <p class="updated">Data di entrata in vigore: 27 agosto 2026</p>
+
+      <div class="summary">
+        <p>
+          Le presenti Condizioni d’uso regolano l’utilizzo dell’applicazione QuotaGlance. Usando QuotaGlance accetti queste Condizioni. Se non sei d’accordo, non usare l’applicazione.
+        </p>
+      </div>
+
+      <h2>Prodotto indipendente</h2>
+      <p>
+        QuotaGlance è un’applicazione indipendente. Non è affiliata, approvata né sponsorizzata da OpenAI o Anthropic.
+      </p>
+      <p>
+        OpenAI, ChatGPT, Codex, Anthropic, Claude, Claude Code, Apple, App Store e i nomi e marchi correlati appartengono ai rispettivi titolari. QuotaGlance usa quei nomi solo per identificare servizi di terze parti compatibili e funzionalità della piattaforma. Nessuna affermazione nell’applicazione o nella sua documentazione rappresenta che un provider abbia approvato l’implementazione OAuth di QuotaGlance, l’accesso ai dati del provider o la distribuzione sull’App Store.
+      </p>
+
+      <h2>I tuoi account e le condizioni del provider</h2>
+      <p>
+        Colleghi e usi il tuo account OpenAI/ChatGPT/Codex o Anthropic/Claude. Sei responsabile di mantenere la sicurezza di quell’account e di rispettare tutte le condizioni, politiche di utilizzo, restrizioni dell’account e requisiti di idoneità imposti dal provider connesso.
+      </p>
+      <p>
+        QuotaGlance non agisce per conto di un provider e non può determinare né garantire che il tuo account, piano, regione o uso previsto siano idonei a una specifica funzionalità o endpoint del provider. Dovresti consultare le
+        <a href="https://openai.com/policies/">politiche di OpenAI</a> o le
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">politiche di Anthropic</a> vigenti, a seconda dei casi.
+      </p>
+
+      <h2>Disponibilità e compatibilità del provider</h2>
+      <p>
+        QuotaGlance dipende da servizi di terze parti di OAuth, token e utilizzo. Un provider può modificare in qualsiasi momento la sua API, il flusso OAuth, i requisiti del client, gli ambiti, i campi di risposta, le regole della quota, l’idoneità dell’account, i limiti di frequenza o la disponibilità. Un provider può restituire dati incompleti, rifiutare o revocare una credenziale, sospendere un endpoint o impedire a QuotaGlance di connettersi.
+      </p>
+      <p>
+        Gli endpoint di utilizzo del provider usati dall’implementazione attuale sono sensibili alla compatibilità e QuotaGlance non li presenta come API di terze parti stabili e supportate dal provider. QuotaGlance non garantisce che una connessione o funzionalità del provider resti disponibile.
+      </p>
+
+      <h2>Informazioni su quota e reimpostazione</h2>
+      <p>
+        Le informazioni su quota e reimpostazione si basano sui dati restituiti dal provider connesso. QuotaGlance converte la percentuale di utilizzo restituita in percentuale residua e mostra solo le finestre fornite dalla risposta del provider.
+      </p>
+      <p>
+        I dati del provider possono essere in ritardo, incompleti, incoerenti o diversi dalle informazioni mostrate nell’applicazione o sul sito del provider stesso. Se un provider non restituisce una finestra di quota o un tempo di reimpostazione, QuotaGlance può mostrare quel valore come non disponibile. QuotaGlance non inventa tempi di reimpostazione mancanti e non promette che i valori mostrati corrispondano sempre alla presentazione del provider.
+      </p>
+      <p>
+        QuotaGlance è una visualizzazione informativa. Non concede quota, non modifica un piano, non riserva capacità e non controlla le decisioni del provider su limiti, rallentamento, sospensione, chiusura, fatturazione o accesso all’account. Dovresti verificare presso il provider le informazioni di utilizzo importanti prima di fidartene.
+      </p>
+
+      <h2>Comportamento di aggiornamento</h2>
+      <p>
+        L’aggiornamento automatico usa uno scheduler in primo piano della scena attiva, una richiesta <code>BGAppRefreshTask</code> di iOS e un controllo dell’anzianità dei dati per account. L’intervallo scelto determina quando QuotaGlance richiede di diventare idoneo all’esecuzione in background; iOS stabilisce se e quando quell’opportunità di esecuzione si presenta, quindi un aggiornamento reale in background può avvenire dopo l’intervallo scelto o può non essere eseguito quando l’aggiornamento delle app in background di sistema non è disponibile o è disattivato.
+      </p>
+      <p>
+        Anche la pianificazione automatica in primo piano dipende dal ciclo di vita dell’app, dalla connettività, dalla disponibilità del provider e dalle condizioni del dispositivo. La pianificazione delle sequenze temporali del widget e delle complicazioni è controllata da iOS, iPadOS, watchOS e WidgetKit. La consegna dei dati al Watch dipende anche dalla pianificazione WatchConnectivity di Apple e dalle condizioni dei dispositivi. Un intervallo in background richiesto, un intervallo della sequenza temporale, un aggiornamento manuale o una richiesta di aggiornamento del Watch non garantiscono una risposta immediata del provider né un orario di aggiornamento esatto. I dati in cache possono continuare a comparire dopo un errore di rete, di autorizzazione, del provider o di consegna.
+      </p>
+
+      <h2>Trial e Lifetime Pro</h2>
+      <p>QuotaGlance usa StoreKit 2 e non è un abbonamento.</p>
+
+      <h3>Trial di sette giorni</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code> è progettato come un prodotto Non consumabile gratuito dell’App Store che devi scegliere di ottenere. La data di acquisto di una transazione verificata avvia sette giorni di accesso Trial. Il Trial non ti addebita nulla automaticamente, non si rinnova, non acquista Lifetime Pro e non si converte in un prodotto a pagamento. Alla scadenza, l’app torna al suo insieme di funzioni Free, a meno che Lifetime Pro non sia attivo.
+      </p>
+      <p>
+        Poiché il Trial è Non consumabile, la sua transazione precedente può impedire allo stesso ID Apple di ottenerlo di nuovo. Eliminare o reinstallare QuotaGlance non crea un nuovo Trial.
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code> è progettato come acquisto unico Non consumabile. È l’accesso Lifetime Pro al prodotto secondo le regole applicabili dell’App Store, non un abbonamento ricorrente.
+      </p>
+
+      <h3>Ripristino, fatturazione e rimborsi</h3>
+      <p>
+        Ripristina acquisti chiama <code>AppStore.sync()</code> e ricostruisce l’accesso a partire dai diritti StoreKit correnti verificati. Apple elabora la fatturazione dell’App Store, i metodi di pagamento, i registri degli acquisti, le revoche e i rimborsi secondo i
+        <a href="https://www.apple.com/legal/internet-services/">termini di Apple Media Services</a>
+        e le regole applicabili nel tuo negozio. La disponibilità del prodotto e il prezzo Lifetime localizzato sono forniti tramite l’App Store e possono variare per paese o regione.
+      </p>
+      <p>
+        QuotaGlance non può garantire l’approvazione di un acquisto, di un ripristino o di un rimborso. Queste Condizioni non limitano i diritti di legge né i diritti previsti da Apple o dalla normativa applicabile a tutela dei consumatori.
+      </p>
+
+      <h2>Uso accettabile</h2>
+      <p>
+        Puoi usare QuotaGlance solo in conformità alla legge applicabile, a queste Condizioni, alle condizioni e politiche del provider interessato e alle regole della piattaforma di Apple. Non devi usare l’applicazione per aggirare le restrizioni del provider, interferire con i servizi del provider o di Apple, ottenere accesso non autorizzato all’account di un’altra persona o presentare QuotaGlance come un prodotto ufficiale di un provider.
+      </p>
+
+      <h2>Privacy</h2>
+      <p>
+        L’<a href="/QuotaGlance/privacy/">Informativa sulla privacy di QuotaGlance</a> spiega come l’applicazione attuale gestisce le credenziali, le informazioni di visualizzazione dell’account, gli snapshot di utilizzo, le cache locali, i dati del Watch/widget e lo stato correlato a StoreKit.
+      </p>
+
+      <h2>Modifiche e interruzione del servizio</h2>
+      <p>
+        QuotaGlance potrebbe dover modificare, sospendere o rimuovere un’integrazione con un provider o una funzionalità dell’applicazione quando cambiano i provider, le piattaforme di Apple, le leggi, i requisiti di sicurezza o le condizioni tecniche. Nella misura ragionevolmente possibile, le modifiche importanti dovrebbero essere descritte nella documentazione aggiornata dell’applicazione o nelle informazioni di rilascio.
+      </p>
+
+      <h2>Disponibilità, uso informativo e responsabilità</h2>
+      <p>
+        QuotaGlance è fornito in base alla sua disponibilità. Nella misura consentita dalla legge applicabile, non viene fatta alcuna promessa che sia ininterrotto, privo di errori, compatibile con ogni account o in grado di recuperare dati di terze parti completi e aggiornati. Resti responsabile dei tuoi account del provider e delle decisioni basate sulle informazioni di quota mostrate.
+      </p>
+      <p>
+        OpenAI, Anthropic e Apple sono responsabili dei propri servizi e decisioni. QuotaGlance non controlla i limiti del provider, le azioni sugli account, la conservazione dei dati, le interruzioni né le modifiche alle politiche. Nulla in queste Condizioni esclude o limita diritti o responsabilità che non possono essere legalmente esclusi o limitati, incluse le tutele obbligatorie dei consumatori.
+      </p>
+      <p>
+        Queste Condizioni non scelgono deliberatamente una legge applicabile, un tribunale, un foro arbitrale, un regime di manleva o un limite fisso di responsabilità. Le disposizioni legalmente richieste per la giurisdizione e la distribuzione dell’editore dovrebbero essere definite tramite una revisione legale qualificata.
+      </p>
+
+      <h2>Modifiche a queste Condizioni</h2>
+      <p>
+        Queste Condizioni possono essere aggiornate quando cambiano l’implementazione di QuotaGlance, i provider supportati, i prodotti StoreKit o gli obblighi legali. La data di entrata in vigore indicata sopra dovrebbe essere aggiornata quando vengono pubblicate Condizioni riviste. Se una modifica richiede un preavviso o un consenso ai sensi della legge applicabile, l’editore dovrebbe fornirlo tramite un canale adeguato.
+      </p>
+
+      <h2>Contatto</h2>
+      <p>
+        Per domande su queste Condizioni, contatta
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        Le segnalazioni di errori e le richieste di funzionalità possono anche essere inviate tramite il
+        <a href="https://github.com/songlabs/QuotaGlance/issues">tracker pubblico dei problemi su GitHub</a>.
+      </p>
+      <p>
+        Queste Condizioni si basano sull’implementazione del repository alla loro data di entrata in vigore. Si raccomanda una revisione legale quando richiesta per la giurisdizione e la distribuzione dell’editore.
+      </p>
+</section>
+
+<hr>
+
+<section id="th">
+      <p class="updated">วันที่มีผลใช้บังคับ: 27 สิงหาคม 2026</p>
+
+      <div class="summary">
+        <p>
+          ข้อกำหนดการใช้บริการนี้ควบคุมการใช้แอปพลิเคชัน QuotaGlance ของคุณ การใช้ QuotaGlance ถือว่าคุณยอมรับข้อกำหนดนี้ หากไม่ยอมรับ กรุณาอย่าใช้แอปพลิเคชัน
+        </p>
+      </div>
+
+      <h2>ผลิตภัณฑ์ที่เป็นอิสระ</h2>
+      <p>
+        QuotaGlance เป็นแอปพลิเคชันอิสระ ไม่มีความเกี่ยวข้องกับ ไม่ได้รับการรับรอง และไม่ได้รับการสนับสนุนจาก OpenAI หรือ Anthropic
+      </p>
+      <p>
+        OpenAI, ChatGPT, Codex, Anthropic, Claude, Claude Code, Apple, App Store รวมถึงชื่อและเครื่องหมายที่เกี่ยวข้องอื่น ๆ เป็นของเจ้าของแต่ละราย QuotaGlance ใช้ชื่อเหล่านั้นเพื่อระบุชื่อบริการของบุคคลที่สามและฟังก์ชันของแพลตฟอร์มที่รองรับเท่านั้น ข้อความใด ๆ ในแอปพลิเคชันหรือเอกสารประกอบไม่ได้หมายความว่าผู้ให้บริการได้อนุมัติการนำ OAuth ไปใช้ ของ QuotaGlance การเข้าถึงข้อมูลของผู้ให้บริการ หรือการจำหน่ายบน App Store
+      </p>
+
+      <h2>บัญชีและข้อกำหนดของผู้ให้บริการ</h2>
+      <p>
+        คุณเชื่อมต่อและใช้บัญชี OpenAI/ChatGPT/Codex หรือ Anthropic/Claude ของตัวคุณเอง คุณเป็นผู้รับผิดชอบการรักษาความปลอดภัยของบัญชีนั้น และการปฏิบัติตามข้อกำหนด นโยบายการใช้งาน ข้อจำกัดของบัญชี และเงื่อนไขคุณสมบัติทั้งหมดที่ผู้ให้บริการที่เชื่อมต่อกำหนดไว้
+      </p>
+      <p>
+        QuotaGlance ไม่ได้ดำเนินการในนามของผู้ให้บริการ และไม่อาจตัดสินหรือรับประกันว่าบัญชี แพ็กเกจ ภูมิภาค หรือวัตถุประสงค์การใช้งานของคุณมีสิทธิ์ใช้ฟังก์ชันหรือเอนด์พอยต์เฉพาะของผู้ให้บริการ คุณควรตรวจสอบ
+        <a href="https://openai.com/policies/">นโยบายของ OpenAI</a> หรือ
+        <a href="https://privacy.anthropic.com/en/collections/10672414-policies-terms-of-service">นโยบายของ Anthropic</a> ที่ใช้บังคับอยู่ในขณะนั้น
+      </p>
+
+      <h2>ความพร้อมใช้และความเข้ากันได้ของผู้ให้บริการ</h2>
+      <p>
+        QuotaGlance ต้องพึ่งบริการ OAuth โทเคน และข้อมูลการใช้ของบุคคลที่สาม ผู้ให้บริการอาจเปลี่ยนแปลง API ขั้นตอน OAuth ข้อกำหนดของไคลเอ็นต์ scope ฟิลด์ในข้อมูลตอบกลับ กฎโควตา คุณสมบัติของบัญชี ข้อจำกัดจำนวนครั้ง หรือความพร้อมใช้ได้ตลอดเวลา ผู้ให้บริการอาจส่งข้อมูลไม่ครบ ปฏิเสธหรือเพิกถอนข้อมูลรับรอง ระงับเอนด์พอยต์ หรือขัดขวางไม่ให้ QuotaGlance เชื่อมต่อได้
+      </p>
+      <p>
+        เอนด์พอยต์ข้อมูลการใช้ของผู้ให้บริการที่การทำงานในปัจจุบันใช้อยู่นั้นอ่อนไหวต่อความเข้ากันได้ และ QuotaGlance ไม่ได้กล่าวถึงว่าเป็น API ของบุคคลที่สามที่เสถียรและได้รับการรองรับจากผู้ให้บริการ QuotaGlance ไม่รับประกันว่าการเชื่อมต่อหรือฟังก์ชันของผู้ให้บริการจะยังคงพร้อมใช้
+      </p>
+
+      <h2>ข้อมูลโควตาและการรีเซ็ต</h2>
+      <p>
+        ข้อมูลโควตาและการรีเซ็ตอ้างอิงจากข้อมูลที่ผู้ให้บริการที่เชื่อมต่อส่งกลับมา QuotaGlance แปลงเปอร์เซ็นต์การใช้ที่ถูกส่งกลับมาเป็นเปอร์เซ็นต์ที่เหลือ และแสดงเฉพาะช่วงเวลาที่มีอยู่ในข้อมูลตอบกลับของผู้ให้บริการเท่านั้น
+      </p>
+      <p>
+        ข้อมูลของผู้ให้บริการอาจมาช้า ไม่ครบ ไม่สอดคล้องกัน หรือแตกต่างจากข้อมูลที่แสดงในแอปหรือเว็บไซต์ของผู้ให้บริการเอง หากผู้ให้บริการไม่ได้ส่งช่วงเวลาโควตาหรือเวลาในการรีเซ็ตกลับมา QuotaGlance อาจแสดงค่านั้นว่าไม่พร้อมใช้ QuotaGlance ไม่ได้แต่งเวลา รีเซ็ตที่ขาดหายไปขึ้นเอง และไม่รับปากว่าค่าที่แสดงจะตรงกับที่ผู้ให้บริการแสดงเสมอไป
+      </p>
+      <p>
+        QuotaGlance เป็นเพียงการแสดงผลข้อมูล ไม่ได้มอบโควตา ไม่เปลี่ยนแพ็กเกจ ไม่จองปริมาณการใช้ไว้ และไม่ควบคุมการตัดสินใจของผู้ให้บริการเรื่องขีดจำกัด การจำกัดความเร็ว การระงับ การยกเลิก การเรียกเก็บเงิน หรือการเข้าถึงบัญชี คุณควรตรวจสอบกับผู้ให้บริการก่อนอาศัยข้อมูลการใช้ที่สำคัญ
+      </p>
+
+      <h2>พฤติกรรมของการปรับปรุงข้อมูล</h2>
+      <p>
+        การปรับปรุงข้อมูลอัตโนมัติใช้ตัวจัดตารางในเบื้องหน้าของซีนที่กำลังทำงาน การขอ <code>BGAppRefreshTask</code> ของ iOS และการตรวจสอบอายุข้อมูลรายบัญชี ช่วงเวลาที่เลือกเป็นตัวกำหนดว่า QuotaGlance จะขอมีสิทธิ์ทำงานเบื้องหลังเมื่อใด ส่วน iOS เป็นผู้กำหนดว่าจะมีโอกาสทำงานนั้นหรือไม่และเมื่อใด การปรับปรุงข้อมูลเบื้องหลังจริงจึงอาจเกิดช้ากว่าช่วงเวลาที่เลือก หรืออาจไม่ทำงานเลย เมื่อการปรับปรุงข้อมูลแอปเบื้องหลังของระบบไม่พร้อมใช้หรือถูกปิดไว้
+      </p>
+      <p>
+        การจัดตารางอัตโนมัติในเบื้องหน้ายังขึ้นกับวงจรชีวิตของแอป การเชื่อมต่อ ความพร้อมใช้ของผู้ให้บริการ และสภาพของอุปกรณ์ ด้วย การจัดตารางเส้นเวลาของวิดเจ็ตและคอมพลิเคชันอยู่ในการควบคุมของ iOS, iPadOS, watchOS และ WidgetKit ส่วนการส่งข้อมูลไปยัง Watch ยังขึ้นกับการจัดตาราง WatchConnectivity ของ Apple และสภาพของอุปกรณ์ ช่วงเบื้องหลังที่ขอ ช่วงเส้นเวลา การปรับปรุงข้อมูลด้วยตนเอง หรือคำขอปรับปรุงข้อมูลบน Watch ไม่ได้รับรองว่าผู้ให้บริการจะตอบกลับทันทีหรือจะได้เวลาที่อัปเดตแน่นอน หากมีการล้มเหลวของเครือข่าย การอนุญาต ผู้ให้บริการ หรือการส่งข้อมูล แอปอาจยังแสดงข้อมูลที่ค้างอยู่ในแคชต่อไป
+      </p>
+
+      <h2>Trial และ Lifetime Pro</h2>
+      <p>QuotaGlance ใช้ StoreKit 2 และไม่มีการสมัครสมาชิก</p>
+
+      <h3>Trial เจ็ดวัน</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.trial7d</code> ถูกออกแบบเป็นสินค้าแบบไม่หมดเปลืองที่ไม่มีค่าใช้จ่ายบน App Store ซึ่งคุณต้องเลือกเพื่อรับเอง วันซื้อของธุรกรรมที่ตรวจสอบแล้วจะเป็นจุดเริ่มต้นของการใช้ Trial เป็นเวลาเจ็ดวัน Trial จะไม่เรียกเก็บเงินอัตโนมัติ ไม่ต่ออายุ ไม่ซื้อ Lifetime Pro และไม่แปลงเป็นสินค้าที่เสียค่าใช้จ่าย เมื่อหมดอายุแล้ว แอปจะกลับไปยังชุดฟังก์ชันแบบ Free เว้นแต่ Lifetime Pro จะยังใช้งานอยู่
+      </p>
+      <p>
+        เนื่องจาก Trial เป็นแบบไม่หมดเปลือง ธุรกรรมก่อนหน้าอาจทำให้ Apple ID เดิมรับ Trial อีกไม่ได้ การลบหรือติดตั้ง QuotaGlance ใหม่ไม่ได้สร้าง Trial ใหม่
+      </p>
+
+      <h3>Lifetime Pro</h3>
+      <p>
+        <code>com.songlabs.QuotaGlance.pro.lifetime</code> ถูกออกแบบเป็นการซื้อครั้งเดียวแบบไม่หมดเปลือง ถือเป็นสิทธิ์ใช้ Lifetime Pro ของผลิตภัณฑ์ตามกฎของ App Store ที่เกี่ยวข้อง ไม่ใช่การสมัครสมาชิกแบบต่อเนื่อง
+      </p>
+
+      <h3>การกู้คืน การเรียกเก็บเงิน และการคืนเงิน</h3>
+      <p>
+        กู้คืนการซื้อ จะเรียก <code>AppStore.sync()</code> แล้วสร้างสิทธิ์การเข้าถึงขึ้นใหม่จากสิทธิ์ StoreKit ปัจจุบันที่ตรวจสอบแล้ว Apple เป็นผู้ดำเนินการการเรียกเก็บเงินของ App Store วิธีการชำระเงิน บันทึกการซื้อ การเพิกถอน และการคืนเงินตาม
+        <a href="https://www.apple.com/legal/internet-services/">ข้อกำหนดของ Apple Media Services</a>
+        และกฎที่ใช้กับร้านค้าของคุณ ความพร้อมใช้ของสินค้าและราคา Lifetime ที่ปรับตามพื้นที่ถูกส่งมอบผ่าน App Store และอาจแตกต่างกันตามประเทศหรือภูมิภาค
+      </p>
+      <p>
+        QuotaGlance ไม่อาจรับประกันว่าการซื้อ การกู้คืน หรือการคืนเงินจะได้รับอนุมัติ ข้อกำหนดนี้ไม่ได้ลิดรอนสิทธิ์ตามกฎหมาย และสิทธิ์ที่ Apple หรือกฎหมายคุ้มครองผู้บริโภคที่เกี่ยวข้องมอบให้
+      </p>
+
+      <h2>การใช้งานที่อนุญาต</h2>
+      <p>
+        คุณใช้ QuotaGlance ได้เฉพาะเมื่อปฏิบัติตามกฎหมายที่เกี่ยวข้อง ข้อกำหนดนี้ ข้อกำหนดและนโยบายของผู้ให้บริการที่เกี่ยวข้อง และกฎแพลตฟอร์มของ Apple เท่านั้น ห้ามใช้แอปนี้เพื่อหลบเลี่ยงข้อจำกัดของผู้ให้บริการ ขัดขวางบริการของผู้ให้บริการหรือของ Apple เข้าถึงบัญชีของผู้อื่นโดยไม่ได้รับอนุญาต แสดง QuotaGlance ว่าเป็นผลิตภัณฑ์ทางการของผู้ให้บริการ
+      </p>
+
+      <h2>ความเป็นส่วนตัว</h2>
+      <p>
+        <a href="/QuotaGlance/privacy/">นโยบายความเป็นส่วนตัวของ QuotaGlance</a> อธิบายว่าแอปในปัจจุบันจัดการข้อมูลรับรอง ข้อมูลแสดงผลของบัญชี ข้อมูลการใช้แบบภาพนิ่ง แคชในเครื่อง ข้อมูล Watch/วิดเจ็ต และสถานะที่เกี่ยวข้องกับ StoreKit อย่างไร
+      </p>
+
+      <h2>การเปลี่ยนแปลงและการยุติบริการ</h2>
+      <p>
+        QuotaGlance อาจต้องเปลี่ยนแปลง ระงับ หรือลบการเชื่อมต่อกับผู้ให้บริการหรือฟังก์ชันของแอป เมื่อผู้ให้บริการ แพลตฟอร์มของ Apple กฎหมาย ข้อกำหนดด้านความปลอดภัย หรือสภาพทางเทคนิคเปลี่ยนไป ในส่วนที่ทำได้ตามสมควร การเปลี่ยนแปลงสำคัญควรอธิบายไว้ในเอกสารแอปที่อัปเดตแล้วหรือข้อมูลการเผยแพร่
+      </p>
+
+      <h2>ความพร้อมใช้ การใช้เพื่อเป็นข้อมูล และความรับผิดชอบ</h2>
+      <p>
+        QuotaGlance ถูกนำเสนอตามสภาพความพร้อมใช้ เพียงเท่าที่กฎหมายที่เกี่ยวข้องจะอนุญาต ไม่มีการรับปากว่าจะทำงานโดยไม่หยุดชะงัก ไม่มีข้อผิดพลาด ใช้ได้กับทุกบัญชี หรือดึงข้อมูลของบุคคลที่สามที่ครบถ้วนและเป็นปัจจุบันได้ คุณยังต้องรับผิดชอบบัญชีผู้ให้บริการของคุณ และการตัดสินใจที่อาศัยข้อมูลโควตาที่แสดง
+      </p>
+      <p>
+        OpenAI, Anthropic และ Apple รับผิดชอบบริการและการตัดสินใจของแต่ละราย QuotaGlance ไม่ได้ควบคุมขีดจำกัดของผู้ให้บริการ การดำเนินการกับบัญชี การเก็บรักษาข้อมูล เหตุขัดข้อง หรือการเปลี่ยนนโยบาย สิ่งใดในข้อกำหนดนี้ไม่ตัดทอนหรือลิดรอนสิทธิ์หรือหน้าที่ที่ตามกฎหมายไม่อาจตัดทอนหรือลิดรอนได้ รวมถึงการคุ้มครองผู้บริโภคที่บังคับใช้
+      </p>
+      <p>
+        ข้อกำหนดนี้ไม่ได้เลือกกฎหมายที่ใช้บังคับ ศาล ช่องทางอนุญาโตตุลาการ ระบบการชดใช้ค่าเสียหาย หรือเพดานความรับผิดชอบที่ตายตัวโดยเจตนา ข้อบังคับที่จำเป็นตามกฎหมายสำหรับเขตอำนาจและการจำหน่ายของผู้เผยแพร่ ควรทำให้ชัดเจนผ่านการตรวจทานทางกฎหมายจากผู้เชี่ยวชาญ
+      </p>
+
+      <h2>การเปลี่ยนแปลงข้อกำหนดนี้</h2>
+      <p>
+        ข้อกำหนดนี้อาจได้รับการอัปเดตเมื่อการนำ QuotaGlance ไปใช้ ผู้ให้บริการที่รองรับ สินค้า StoreKit หรือข้อผูกพันทางกฎหมายเปลี่ยนแปลงไป ควรอัปเดตวันที่มีผลใช้บังคับด้านบนเมื่อเผยแพร่ข้อกำหนดฉบับแก้ไข หากการเปลี่ยนแปลงใดต้องมีการแจ้งหรือขอความยินยอมตามกฎหมายที่เกี่ยวข้อง ผู้เผยแพร่ควรดำเนินการผ่านช่องทางที่เหมาะสม
+      </p>
+
+      <h2>ติดต่อเรา</h2>
+      <p>
+        หากมีคำถามเกี่ยวกับข้อกำหนดนี้ ติดต่อ
+        <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>
+        รายงานข้อบกพร่องและข้อเรียกร้องด้านฟังก์ชันยังส่งผ่าน
+        <a href="https://github.com/songlabs/QuotaGlance/issues">ตัวจัดการ issue สาธารณะบน GitHub</a> ได้ด้วย
+      </p>
+      <p>
+        ข้อกำหนดนี้ยึดตามการนำโค้ดต้นฉบับของโปรเจ็กต์ไปใช้ ณ วันที่มีผลใช้บังคับ และแนะนำให้ตรวจทานทางกฎหมายเมื่อจำเป็นสำหรับเขตอำนาจและการจำหน่ายของผู้เผยแพร่
+      </p>
+</section>
+
+</main>
 
     <footer>
       <p><a href="/QuotaGlance/">Back to QuotaGlance</a></p>

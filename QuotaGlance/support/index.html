@@ -53,6 +53,20 @@
 
     <main>
       <h1>QuotaGlance Support</h1>
+<nav aria-label="Languages">
+<a href="#en">English</a>
+<a href="#zh-Hans">简体中文</a>
+<a href="#zh-Hant">繁體中文</a>
+<a href="#ja">日本語</a>
+<a href="#ko">한국어</a>
+<a href="#es">Español</a>
+<a href="#de">Deutsch</a>
+<a href="#fr">Français</a>
+<a href="#pt-BR">Português (Brasil)</a>
+<a href="#it">Italiano</a>
+<a href="#th">ไทย</a>
+</nav>
+<section id="en">
       <p class="updated">Last updated: August 28, 2026</p>
       <p>
         This page provides support information for the QuotaGlance iPhone, iPad,
@@ -170,7 +184,958 @@
         OpenAI or Anthropic. Provider services, account eligibility, and provider-side availability
         are managed by the corresponding provider.
       </p>
-    </main>
+    
+</section>
+<hr>
+<section id="zh-Hans">
+      <p class="updated">最后更新：2026年8月28日</p>
+      <p>
+        本页面提供 QuotaGlance 在 iPhone、iPad、小组件、Apple Watch 以及复杂功能方面的支持信息。
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-zh-Hans">
+        <h2 id="contact-heading-zh-Hans">联系方式</h2>
+        <p>
+          如需支持、反馈或报告问题，请发送电子邮件至
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。
+        </p>
+        <p>
+          反馈问题时请附上设备型号、iOS 或 watchOS 版本、QuotaGlance 版本、应用语言、已连接的服务提供方，以及发生情况的简要说明。请勿发送 OAuth 令牌、账号凭据或其他机密信息。
+        </p>
+      </section>
+
+      <h2>常见问题</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>如何连接 Codex 或 Claude？</h3>
+          <p>
+            打开 QuotaGlance 的设置，找到“账户”，添加你要使用的 Codex 或 Claude 账户。QuotaGlance 会打开服务提供方的浏览器授权流程，并通过本地回环回调返回应用。请仅使用由你本人控制的账号登录。服务提供方的 OAuth 与用量界面兼容性较为敏感，因此提供方的一次变更可能暂时导致无法连接或无法刷新。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>如何刷新配额数据？</h3>
+          <p>
+            在面板上下拉，为有权使用的账户请求手动刷新，或使用账户卡片上的刷新控件。Trial 和 Pro 可以选择自动刷新间隔；Free 使用固定的四小时自动间隔。后台执行由 iOS 控制，因此所选间隔并不意味着一定会在准确时刻刷新。
+          </p>
+          <p>
+            如果刷新失败，QuotaGlance 会保留最近一次成功的快照并显示错误状态。如果会话已过期，请重新连接该账户。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>小组件是如何工作的？</h3>
+          <p>
+            QuotaGlance 为 iPhone 和 iPad 提供小型和中型小组件家族。必须在生效中的 Trial 或 Lifetime Pro 才能在小组件中显示配额数据；Free 会显示升级提示。请在设置中选择小组件账户以及小组件/Watch 的配额显示范围。
+          </p>
+          <p>
+            小组件的刷新由 iOS 安排，可能不会立即出现。请打开 QuotaGlance 确认当前数据可见，并给 iOS 时间刷新小组件时间线。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Apple Watch 上有哪些功能？</h3>
+          <p>
+            Free 在 Apple Watch 上显示第一个已保存账户及其 5 小时配额。Trial 和 Pro 最多可选择两个显示账户，并可包含每周配额数据。Watch 应用以及圆形、矩形和行内复杂功能使用由 iPhone 提供的快照，不存储也不接收服务提供方的 OAuth 凭据。
+          </p>
+          <p>
+            Watch 上的“刷新数据”操作会请求配对的 iPhone 进行刷新。能否执行以及执行时机取决于 WatchConnectivity、配对设备、网络访问情况以及服务提供方。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Free、Trial 和 Pro 有什么区别？</h3>
+          <ul>
+            <li><strong>Free：</strong>一个账户，iPhone/iPad 与 Apple Watch 上的 5 小时数据，固定的四小时自动间隔，不提供配额数据小组件。</li>
+            <li><strong>Trial：</strong>七天与 Pro 相同的功能。它是一次免费的非消耗型购买，不会续订、不会自动扣费，也不会购买 Lifetime Pro。</li>
+            <li><strong>Lifetime Pro：</strong>一次性非消耗型购买，解锁每周数据、多账户、小组件、Watch 的进阶显示选项以及可选的自动间隔。</li>
+          </ul>
+          <p>Trial 到期后仍可使用 Free。</p>
+        </section>
+
+        <section class="faq">
+          <h3>如何恢复购买？</h3>
+          <p>
+            打开设置，选择 Pro 或会员所在条目，然后选择“恢复购买”。请使用当初获取 Trial 或购买 Lifetime Pro 的 Apple ID。QuotaGlance 会调用 Apple 的 <code>AppStore.sync()</code>，随后依据已验证的当前 StoreKit 权限重建访问权限。恢复流程完成本身并不保证当前 Apple ID 上存在 Lifetime Pro 权限。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>凭据和配额数据存放在哪里？</h3>
+          <p>
+            OAuth 凭据存储在 iPhone 或 iPad 的钥匙串中，并直接用于所选的服务提供方。小组件和 Watch 界面只接收不含凭据的快照。QuotaGlance 没有由开发者运营的后端，也没有分析、追踪或广告 SDK。有关当前数据处理说明的完整内容，请阅读隐私政策。
+          </p>
+        </section>
+      </div>
+
+      <h2>政策</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">QuotaGlance 隐私政策</a></li>
+        <li><a href="/QuotaGlance/terms/">QuotaGlance 使用条款</a></li>
+      </ul>
+
+      <h2>独立产品声明</h2>
+      <p>
+        QuotaGlance 是独立产品，与 OpenAI 或 Anthropic 无关联，也未获其认可或赞助。服务提供方的服务、账号资格以及提供方侧的可用性由相应的提供方管理。
+      </p>
+</section>
+
+<hr>
+
+<section id="zh-Hant">
+      <p class="updated">最後更新：2026年8月28日</p>
+      <p>
+        本頁面提供 QuotaGlance 在 iPhone、iPad、小工具、Apple Watch 以及複雜功能方面的支援資訊。
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-zh-Hant">
+        <h2 id="contact-heading-zh-Hant">聯絡方式</h2>
+        <p>
+          如需支援、回饋或回報問題，請傳送電子郵件至
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。
+        </p>
+        <p>
+          回報問題時請附上裝置型號、iOS 或 watchOS 版本、QuotaGlance 版本、應用程式語言、已連線的服務提供方，以及發生情況的簡要說明。請勿傳送 OAuth 權杖、帳號憑證或其他機密資訊。
+        </p>
+      </section>
+
+      <h2>常見問題</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>如何連線 Codex 或 Claude？</h3>
+          <p>
+            開啟 QuotaGlance 的設定，找到「帳號」，加入你要使用的 Codex 或 Claude 帳號。QuotaGlance 會開啟服務提供方的瀏覽器授權流程，並透過本機回呼回傳至應用程式。請僅使用由你本人控管的帳號登入。服務提供方的 OAuth 與用量介面相容性較為敏感，因此提供方的一項變更可能暫時導致無法連線或無法重新整理。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>如何重新整理配額資料？</h3>
+          <p>
+            在面板上下滑，為有權使用的帳號要求手動重新整理，或使用帳號卡片上的重新整理控件。Trial 和 Pro 可選擇自動間隔；Free 使用固定的四小時自動間隔。背景執行由 iOS 控管，因此所選間隔不代表一定會在準確時刻重新整理。
+          </p>
+          <p>
+            如果重新整理失敗，QuotaGlance 會保留最近一次成功的快照並顯示錯誤狀態。若工作階段已過期，請重新連線該帳號。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>小工具是如何運作的？</h3>
+          <p>
+            QuotaGlance 為 iPhone 和 iPad 提供小型與中型小工具家族。必須是生效中的 Trial 或 Lifetime Pro 才能在小工具中顯示配額資料；Free 會顯示升級提示。請在設定中選擇小工具帳號以及小工具/Watch 的配額顯示範圍。
+          </p>
+          <p>
+            小工具的重新整理由 iOS 安排，可能不會立即出現。請開啟 QuotaGlance 確認目前資料可見，並給 iOS 時間重新整理小工具時間軸。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Apple Watch 上有哪些功能？</h3>
+          <p>
+            Free 在 Apple Watch 上顯示第一個已儲存帳號及其 5 小時配額。Trial 和 Pro 最多可選擇兩個顯示帳號，並可包含每週配額資料。Watch 應用程式以及圓形、矩形和行內複雜功能使用由 iPhone 提供的快照，不儲存也不接收服務提供方的 OAuth 憑證。
+          </p>
+          <p>
+            Watch 上的「重新整理資料」操作會請求配對的 iPhone 進行重新整理。能否執行以及執行時機取決於 WatchConnectivity、配對裝置、網路存取情況以及服務提供方。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Free、Trial 和 Pro 有什麼區別？</h3>
+          <ul>
+            <li><strong>Free：</strong>一個帳號，iPhone/iPad 與 Apple Watch 上的 5 小時資料，固定的四小時自動間隔，不提供配額資料小工具。</li>
+            <li><strong>Trial：</strong>七天與 Pro 相同的功能。它是一次的非消耗型購買且不收費，不會續訂、不會自動扣款，也不會購買 Lifetime Pro。</li>
+            <li><strong>Lifetime Pro：</strong>一次性非消耗型購買，解鎖每週資料、多個帳號、小工具、Watch 的進階顯示選項以及可選的自動間隔。</li>
+          </ul>
+          <p>Trial 到期後仍可使用 Free。</p>
+        </section>
+
+        <section class="faq">
+          <h3>如何復原購買？</h3>
+          <p>
+            開啟設定，選擇 Pro 或會員所在項目，然後選擇「復原購買」。請使用當初取得 Trial 或購買 Lifetime Pro 的 Apple ID。QuotaGlance 會呼叫 Apple 的 <code>AppStore.sync()</code>，隨後依據已驗證的目前 StoreKit 權限重建存取權。復原流程完成本身並不代表目前 Apple ID 上一定存在 Lifetime Pro 權限。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>憑證和配額資料存放在哪裡？</h3>
+          <p>
+            OAuth 憑證儲存在 iPhone 或 iPad 的鑰匙串中，並直接用於所選的服務提供方。小工具和 Watch 介面僅接收不含憑證的快照。QuotaGlance 沒有由開發者營運的後端，也沒有分析、追蹤或廣告 SDK。有關目前資料處理說明的完整內容，請參閱隱私權政策。
+          </p>
+        </section>
+      </div>
+
+      <h2>政策</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">QuotaGlance 隱私權政策</a></li>
+        <li><a href="/QuotaGlance/terms/">QuotaGlance 使用條款</a></li>
+      </ul>
+
+      <h2>獨立產品聲明</h2>
+      <p>
+        QuotaGlance 是獨立產品，與 OpenAI 或 Anthropic 無關聯，也未獲其認可或贊助。服務提供方的服務、帳號資格以及提供方側的可用性由相應的提供方管理。
+      </p>
+</section>
+
+<hr>
+
+<section id="ja">
+      <p class="updated">最終更新日: 2026年8月28日</p>
+      <p>
+        このページでは、iPhone、iPad、ウィジェット、Apple Watch、コンプリケーションにおけるQuotaGlanceの使い方のサポート情報をご案内します。
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-ja">
+        <h2 id="contact-heading-ja">お問い合わせ</h2>
+        <p>
+          サポート、ご意見、バグのご報告はこちらまで
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。
+        </p>
+        <p>
+          問題をご報告いただく際は、端末の機種、iOSまたはwatchOSのバージョン、QuotaGlanceのバージョン、アプリの言語、接続しているプロバイダ、発生した事象の概要をお知らせください。OAuthトークン、アカウントの認証情報、その他の秘密情報は送らないでください。
+        </p>
+      </section>
+
+      <h2>よくある質問</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>CodexまたはClaudeに接続するには?</h3>
+          <p>
+            QuotaGlanceの設定を開き、アカウントから、使いたいCodexまたはClaudeのアカウントを追加してください。QuotaGlanceはプロバイダのブラウザ認可フローを開き、ローカルループバックのコールバック経由でアプリに戻ります。ご自身が管理するアカウントでのみログインしてください。プロバイダのOAuthおよび使用量まわりの画面は互換性の変化の影響を受けやすいため、プロバイダ側の変更によって接続や更新が一時的にできなくなることがあります。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>クォータのデータはどのように更新しますか?</h3>
+          <p>
+            ダッシュボードを下に引くと、権限のあるアカウントの手動更新を要求できます。アカウントカードの更新操作も利用できます。TrialとProは自動更新の間隔を選択でき、Freeは4時間固定の自動間隔です。バックグラウンド実行はiOSが管理するため、選択した間隔は正確な時刻に更新されることを保証するものではありません。
+          </p>
+          <p>
+            更新に失敗した場合、QuotaGlanceは最後に成功したスナップショットを保持し、エラー状態を表示します。セッションの有効期限が切れている場合はアカウントを再接続してください。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>ウィジェットはどのように機能しますか?</h3>
+          <p>
+            QuotaGlanceはiPhoneとiPad向けの小・中サイズのウィジェットファミリーを提供します。ウィジェットにクォータのデータを表示するには有効なTrialまたはLifetime Proが必要です。Freeではアップグレードの案内を表示します。ウィジェットに表示するアカウントと、ウィジェット/Watchのクォータ表示範囲は設定で選びます。
+          </p>
+          <p>
+            ウィジェットの更新はiOSがスケジュールするため、すぐ反映されないことがあります。QuotaGlanceを開いて現在のデータが表示されていることを確認し、iOSがウィジェットのタイムラインを更新するまでお待ちください。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Apple Watchでは何が使えますか?</h3>
+          <p>
+            Freeでは、最初に保存したアカウントと5時間クォータがApple Watchに表示されます。TrialとProは表示するアカウントを最大2つ選べ、週間クォータのデータも追加できます。Watchのアプリ、円形・角形・インラインのコンプリケーションはiPhoneが渡すスナップショットを利用し、プロバイダのOAuth認証情報を保存も受信もしません。
+          </p>
+          <p>
+            Watchの「データを書き換える」操作はペアリング済みのiPhoneに更新を要求します。実行できるか否かとその時期は、WatchConnectivity、ペアリングされた機器、ネットワーク接続、プロバイダに左右されます。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Free、Trial、Proの違いは何ですか?</h3>
+          <ul>
+            <li><strong>Free:</strong> 1つのアカウント、iPhone/iPadとApple Watchで5時間のデータ、4時間固定の自動間隔、クォータのデータを扱うウィジェットなし。</li>
+            <li><strong>Trial:</strong> Proと同じ機能を7日間。無料の非消費系購入で、自動更新や自動課金はなく、Lifetime Proが買われることもありません。</li>
+            <li><strong>Lifetime Pro:</strong> 買い切りの非消費系購入で、週間のデータ、複数アカウント、ウィジェット、Watchの表示の詳細な選択、自動更新間隔の選択が利用できるようになります。</li>
+          </ul>
+          <p>Trialの期限切れ後もFreeの利用は続けられます。</p>
+        </section>
+
+        <section class="faq">
+          <h3>購入を復元するには?</h3>
+          <p>
+            設定を開き、Proまたはメンバーシップの行を選び、「購入を復元」を選択してください。最初にTrialを取得した、またはLifetime Proを購入したApple IDを利用してください。QuotaGlanceはAppleの<code>AppStore.sync()</code>を呼び出し、その後で検証済みの現在のStoreKitの権利から利用可否を組み立てます。復元操作の完了自体は、現在のApple IDにLifetime Proの権利が存在することを保証するものではありません。
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>認証情報とクォータのデータはどこに保存されますか?</h3>
+          <p>
+            OAuthの認証情報はiPhoneまたはiPadのキーチェーンに保存され、選択したプロバイダに対して直接使われます。ウィジェットとWatchの面は、認証情報を含まないスナップショットのみを受け取ります。QuotaGlanceには、開発者が運営するバックエンド、アナリティクス、トラッキング、広告SDKはありません。現在のデータ取り扱いの説明の全文はプライバシーポリシーをお読みください。
+          </p>
+        </section>
+      </div>
+
+      <h2>ポリシー</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">QuotaGlanceプライバシーポリシー</a></li>
+        <li><a href="/QuotaGlance/terms/">QuotaGlance利用規約</a></li>
+      </ul>
+
+      <h2>独立した製品であることの説明</h2>
+      <p>
+        QuotaGlanceは独立した製品で、OpenAIまたはAnthropicと提携しておらず、両社から承認や後援を受けていません。プロバイダのサービス、アカウントの利用資格、プロバイダ側での提供可否は、それぞれのプロバイダが管理します。
+      </p>
+</section>
+
+<hr>
+
+<section id="ko">
+      <p class="updated">최종 업데이트: 2026년 8월 28일</p>
+      <p>
+        이 페이지는 iPhone, iPad, 위젯, Apple Watch, 컴플리케이션에서의 QuotaGlance 사용에 대한 지원 정보를 안내합니다.
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-ko">
+        <h2 id="contact-heading-ko">연락처</h2>
+        <p>
+          지원, 의견 또는 오류 보고는 다음으로 이메일을 보내 주세요.
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>
+        </p>
+        <p>
+          문제를 신고할 때는 기기 모델, iOS 또는 watchOS 버전, QuotaGlance 버전, 앱 언어, 연결된 제공자, 그리고 발생한 상황 요약을 함께 알려 주세요. OAuth 토큰, 계정 자격 증명 기타 비밀 정보는 보내지 마세요.
+        </p>
+      </section>
+
+      <h2>자주 묻는 질문</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>Codex 또는 Claude를 연결하려면 어떻게 하나요?</h3>
+          <p>
+            QuotaGlance 설정을 열고 계정으로 이동한 후 사용하려는 Codex 또는 Claude 계정을 추가하세요. QuotaGlance는 제공자의 브라우저 인증 흐름을 열고 로컬 루프백 콜백을 통해 앱으로 돌아옵니다. 본인이 관리하는 계정으로만 로그인하세요. 제공자의 OAuth 및 사용량 화면은 호환성 영향을 크게 받으므로 제공자 변경으로 연결이나 새로 고침이 일시적으로 안 될 수 있습니다.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>쿼터 데이터를 어떻게 새로 고치나요?</h3>
+          <p>
+            대시보드에서 아래로 당겨 권한이 있는 계정의 수동 새로 고침을 요청하거나, 계정 카드의 새로 고침 컨트롤를 사용하세요. Trial과 Pro는 자동 주기를 선택할 수 있고, Free는 4시간 고정 자동 주기를 사용합니다. 백그라운드 실행은 iOS가 관리하므로 선택한 주기가 정확한 시간에 새로 고침이 된다는 보장은 아닙니다.
+          </p>
+          <p>
+            새로 고침에 실패하면 QuotaGlance는 마지막으로 성공한 스냅샷을 유지하고 오류 상태를 표시합니다. 세션이 만료되었다면 계정을 다시 연결하세요.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>위젯은 어떻게 작동하나요?</h3>
+          <p>
+            QuotaGlance는 iPhone과 iPad용 소형 및 중형 위젯 패밀리를 제공합니다. 위젯에 쿼터 데이터를 표시하려면 활성화된 Trial 또는 Lifetime Pro가 필요하고, Free는 업그레이드 안내를 표시합니다. 설정에서 위젯 계정과 위젯/Watch 쿼터 범위를 선택하세요.
+          </p>
+          <p>
+            위젯 갱신은 iOS가 예약하므로 즉시 보이지 않을 수 있습니다. QuotaGlance을 열고 현재 데이터가 보이는지 확인한 후 iOS가 위젯 타임라인을 갱신할 때까지 기다리세요.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Apple Watch에서는 무엇을 사용할 수 있나요?</h3>
+          <p>
+            Free는처음에 저장한 계정과 그 5시간 쿼터를 Apple Watch에 표시합니다. Trial과 Pro는 표시할 계정을 최대 두 개까지 선택할 수 있고 주간 쿼터 데이터를 포함할 수 있습니다. Watch 앱과 원형, 사각형, 인라인 컴플리케이션은 iPhone이 전달하는 스냅샷을 사용하며 제공자의 OAuth 자격 증명을 저장하거나 받지 않습니다.
+          </p>
+          <p>
+            Watch의 데이터 새로 고침 동작은 페어링된 iPhone에 새로 고침을 요청합니다. 가능 여부와 시점은 WatchConnectivity, 페어링된 기기, 네트워크 접근 및 제공자에 따라 달라집니다.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Free, Trial, Pro의 차이는 무엇인가요?</h3>
+          <ul>
+            <li><strong>Free:</strong> 계정 1개, iPhone/iPad와 Apple Watch에서 5시간 데이터, 4시간 고정 자동 주기, 쿼터 데이터 위젯 없음.</li>
+            <li><strong>Trial:</strong> Pro와 동일한 기능을 7일 동안 제공합니다. 무료 비소모형 구매이며 자동 갱신, 자동 결제, Lifetime Pro 구매가 일어나지 않습니다.</li>
+            <li><strong>Lifetime Pro:</strong> 주간 데이터, 여러 계정, 위젯, Watch의 세부 표시 선택, 자동 주기 선택을 잠금 해제하는 일회성 비소모형 구매입니다.</li>
+          </ul>
+          <p>Trial이 만료된 후에도 Free 사용을 계속할 수 있습니다.</p>
+        </section>
+
+        <section class="faq">
+          <h3>구매를 복원하려면 어떻게 하나요?</h3>
+          <p>
+            설정을 열고 Pro 또는 멤버십 행을 선택한 후 구매 복원을 선택하세요. 원래 Trial을 받거나 Lifetime Pro를 구매한 Apple ID를 사용하세요. QuotaGlance는 Apple의 <code>AppStore.sync()</code>를 호출한 후 확인된 현재 StoreKit 자격으로 이용 권한을 다시 구성합니다. 복원 완료 자체는 현재 Apple ID에 Lifetime Pro 자격이 존재함을 보장하지 않습니다.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>자격 증명과 쿼터 데이터는 어디에 저장되나요?</h3>
+          <p>
+            OAuth 자격 증명은 iPhone 또는 iPad의 키체인에 저장되며 선택한 제공자에 직접 사용됩니다. 위젯과 Watch 화면은 자격 증명을 포함하지 않는 스냅샷만 받습니다. QuotaGlance에는 개발자가 운영하는 백엔드, 분석, 추적, 광고 SDK가 없습니다. 데이터 처리에 대한 현재 전체 설명은 개인정보 처리방침을 읽어 주세요.
+          </p>
+        </section>
+      </div>
+
+      <h2>정책</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">QuotaGlance 개인정보 처리방침</a></li>
+        <li><a href="/QuotaGlance/terms/">QuotaGlance 이용약관</a></li>
+      </ul>
+
+      <h2>독립 제품 안내</h2>
+      <p>
+        QuotaGlance는 독립 제품으로 OpenAI 또는 Anthropic과 관련이 없으며 양사의 승인이나 후원을 받지 않습니다. 제공자의 서비스, 계정 자격, 제공자 측 제공 여부는 해당 제공자가 관리합니다.
+      </p>
+</section>
+
+<hr>
+
+<section id="es">
+      <p class="updated">Última actualización: 28 de agosto de 2026</p>
+      <p>
+        Esta página ofrece información de asistencia para la experiencia de QuotaGlance en iPhone, iPad, widget, Apple Watch y complicaciones.
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-es">
+        <h2 id="contact-heading-es">Contacto</h2>
+        <p>
+          Para asistencia, comentarios o informes de errores, escribe a
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        </p>
+        <p>
+          Al informar un problema, incluye el modelo de tu dispositivo, la versión de iOS o watchOS, la versión de QuotaGlance, el idioma de la app, el proveedor conectado y una descripción breve de lo ocurrido. No envíes tokens de OAuth, credenciales de cuenta ni otros secretos.
+        </p>
+      </section>
+
+      <h2>Preguntas frecuentes</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>¿Cómo conecto Codex o Claude?</h3>
+          <p>
+            Abre Ajustes de QuotaGlance, busca Cuentas y añade la cuenta de Codex o de Claude que quieras usar. QuotaGlance abre el flujo de autorización en el navegador del proveedor y vuelve a la app mediante un callback local de loopback. Inicia sesión solo con una cuenta que sea tuya. La compatibilidad con OAuth y con las interfaces de uso del proveedor es sensible a cambios, de modo que una modificación del proveedor puede impedir temporalmente conectar o actualizar.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>¿Cómo actualizo los datos de cuota?</h3>
+          <p>
+            Desliza hacia abajo en el panel para solicitar una actualización manual en las cuentas con derecho, o usa el control de actualización de una tarjeta de cuenta. Trial y Pro pueden elegir un intervalo automático; Free usa un intervalo automático fijo de cuatro horas. iOS controla la ejecución en segundo plano, así que el intervalo elegido no garantiza que la actualización ocurra en un momento exacto.
+          </p>
+          <p>
+            Si una actualización falla, QuotaGlance conserva la última captura correcta y muestra un estado de error. Vuelve a conectar la cuenta si la sesión expiró.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>¿Cómo funciona el widget?</h3>
+          <p>
+            QuotaGlance ofrece familias de widgets pequeño y mediano para iPhone y iPad. Se requiere una Trial activa o Lifetime Pro para mostrar datos de cuota en el widget; Free muestra un aviso para mejorar el plan. Elige la cuenta del widget y la ventana de cuota del widget/Watch en Ajustes.
+          </p>
+          <p>
+            Las actualizaciones del widget las programa iOS y pueden no aparecer de inmediato. Abre QuotaGlance, confirma que los datos actuales son visibles y deja que iOS actualice la línea de tiempo del widget.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>¿Qué hay disponible en Apple Watch?</h3>
+          <p>
+            Free muestra la primera cuenta guardada y su cuota de 5 horas en Apple Watch. Trial y Pro pueden elegir hasta dos cuentas para mostrar y pueden incluir los datos de cuota semanal. La app para Watch y las complicaciones circular, rectangular e inline usan capturas enviadas por el iPhone; no almacenan ni reciben credenciales de OAuth del proveedor.
+          </p>
+          <p>
+            La acción Actualizar datos del Watch pide al iPhone emparejado que actualice. La disponibilidad y el momento dependen de WatchConnectivity, de los dispositivos emparejados, del acceso a la red y del proveedor.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>¿Qué diferencia hay entre Free, Trial y Pro?</h3>
+          <ul>
+            <li><strong>Free:</strong> una cuenta, datos de 5 horas en iPhone/iPad y Apple Watch, un intervalo automático fijo de cuatro horas y sin widget de datos de cuota.</li>
+            <li><strong>Trial:</strong> siete días con las mismas funciones que Pro. Es una compra No consumible gratuita y no se renueva, no genera cargos automáticos ni compra Lifetime Pro.</li>
+            <li><strong>Lifetime Pro:</strong> una compra única No consumible que desbloquea los datos semanales, varias cuentas, el widget, opciones avanzadas de pantalla en Watch e intervalos automáticos seleccionables.</li>
+          </ul>
+          <p>El acceso Free sigue disponible después de que la Trial expira.</p>
+        </section>
+
+        <section class="faq">
+          <h3>¿Cómo restauro mis compras?</h3>
+          <p>
+            Abre Ajustes, selecciona la fila de Pro o de membresía y elige Restaurar compras. Usa el ID de Apple con el que se obtuvo la Trial o se compró Lifetime Pro originalmente. QuotaGlance llama a <code>AppStore.sync()</code> de Apple y luego reconstruye el acceso a partir de los derechos verificados de StoreKit en curso. Una restauración completada no garantiza por sí misma que exista un derecho de Lifetime Pro para el ID de Apple actual.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>¿Dónde se guardan las credenciales y los datos de cuota?</h3>
+          <p>
+            Las credenciales de OAuth se guardan en el llavero del iPhone o del iPad y se usan directamente con el proveedor seleccionado. Los widgets y las pantallas de Watch solo reciben capturas sin credenciales. QuotaGlance no tiene backend operado por el desarrollador, ni analítica, ni seguimiento, ni SDK publicitario. Lee la Política de privacidad para conocer la descripción completa y actual del tratamiento de datos.
+          </p>
+        </section>
+      </div>
+
+      <h2>Políticas</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">Política de privacidad de QuotaGlance</a></li>
+        <li><a href="/QuotaGlance/terms/">Condiciones de uso de QuotaGlance</a></li>
+      </ul>
+
+      <h2>Aviso de producto independiente</h2>
+      <p>
+        QuotaGlance es un producto independiente y no está afiliado a OpenAI o Anthropic, ni avalado o patrocinado por ellas. Los servicios del proveedor, la elegibilidad de la cuenta y la disponibilidad en el lado del proveedor las gestiona el proveedor correspondiente.
+      </p>
+</section>
+
+<hr>
+
+<section id="de">
+      <p class="updated">Zuletzt aktualisiert: 28. August 2026</p>
+      <p>
+        Diese Seite bietet Support-Informationen zur QuotaGlance-Nutzung auf iPhone, iPad, Widget, Apple Watch und Komplikationen.
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-de">
+        <h2 id="contact-heading-de">Kontakt</h2>
+        <p>
+          Für Support, Feedback oder Fehlermeldungen schreiben Sie bitte an
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        </p>
+        <p>
+          Bitte geben Sie bei einer Fehlermeldung das Gerätemodell, die iOS- oder watchOS-Version, die QuotaGlance-Version, die Sprache der App, den verbundenen Anbieter und eine kurze Beschreibung des Vorfalls an. Senden Sie keine OAuth-Tokens, Kontozugangsdaten oder andere Geheimnisse.
+        </p>
+      </section>
+
+      <h2>Häufig gestellte Fragen</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>Wie verbinde ich Codex oder Claude?</h3>
+          <p>
+            Öffnen Sie die QuotaGlance-Einstellungen, wählen Sie Konten und fügen Sie das Codex- oder Claude-Konto hinzu, das Sie verwenden möchten. QuotaGlance öffnet den Autorisierungsablauf des Anbieters im Browser und kehrt über einen lokalen Loopback-Callback in die App zurück. Melden Sie sich nur mit einem Konto an, das Ihnen gehört. Die Kompatibilität von Anbieter-OAuth und den Nutzungsoberflächen ist empfindlich, daher kann eine Änderung beim Anbieter eine Verbindung oder Aktualisierung vorübergehend verhindern.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Wie aktualisiere ich Kontingent-Daten?</h3>
+          <p>
+            Ziehen Sie im Dashboard nach unten, um für berechtigte Konten eine manuelle Aktualisierung anzufordern, oder nutzen Sie die Aktualisieren-Steuerung auf einer Kontokarte. Trial und Pro können ein automatisches Intervall wählen; Free verwendet ein festes automatisches Vier-Stunden-Intervall. iOS steuert die Hintergrundausführung, daher ist das gewählte Intervall keine Zusage, dass die Aktualisierung zu einem genauen Zeitpunkt erfolgt.
+          </p>
+          <p>
+            Schlägt eine Aktualisierung fehl, behält QuotaGlance den letzten erfolgreichen Snapshot und zeigt einen Fehlerzustand. Verbinden Sie das Konto erneut, wenn die Sitzung abgelaufen ist.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Wie funktioniert das Widget?</h3>
+          <p>
+            QuotaGlance stellt kleine und mittlere Widget-Familien für iPhone und iPad bereit. Für die Anzeige von Kontingent-Daten im Widget ist ein aktives Trial oder Lifetime Pro erforderlich; Free zeigt eine Aufforderung zum Upgrade. Wählen Sie in den Einstellungen das Widget-Konto und das Widget-/Watch-Kontingentfenster.
+          </p>
+          <p>
+            Widget-Aktualisierungen werden von iOS geplant und erscheinen möglicherweise nicht sofort. Öffnen Sie QuotaGlance, vergewissern Sie sich, dass aktuelle Daten sichtbar sind, und geben Sie iOS Zeit, die Widget-Zeitleiste zu aktualisieren.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Was ist auf Apple Watch verfügbar?</h3>
+          <p>
+            Free zeigt auf Apple Watch das zuerst gespeicherte Konto mit dessen 5-Stunden-Kontingent. Trial und Pro können bis zu zwei Anzeigekonten wählen und wöchentliche Kontingent-Daten einbeziehen. Die Watch-App sowie die runden, rechteckigen und inline Komplikationen verwenden Snapshots vom iPhone; sie speichern oder empfangen keine OAuth-Zugangsdaten des Anbieters.
+          </p>
+          <p>
+            Die Aktion „Daten aktualisieren“ auf der Watch bittet das gekoppelte iPhone zu aktualisieren. Verfügbarkeit und Zeitpunkt hängen von WatchConnectivity, den gekoppelten Geräten, dem Netzwerkzugriff und dem Anbieter ab.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Was ist der Unterschied zwischen Free, Trial und Pro?</h3>
+          <ul>
+            <li><strong>Free:</strong> ein Konto, 5-Stunden-Daten auf iPhone/iPad und Apple Watch, ein festes automatisches Vier-Stunden-Intervall und kein Kontingent-Daten-Widget.</li>
+            <li><strong>Trial:</strong> sieben Tage mit denselben Funktionen wie Pro. Es ist ein kostenloser Nicht-verbrauchbarer Kauf und verlängert sich nicht, löst keine automatischen Abbuchungen aus und kauft kein Lifetime Pro.</li>
+            <li><strong>Lifetime Pro:</strong> ein einmaliger Nicht-verbrauchbarer Kauf, der wöchentliche Daten, mehrere Konten, das Widget, erweiterte Watch-Anzeigeoptionen und wählbare automatische Intervalle freischaltet.</li>
+          </ul>
+          <p>Der kostenlose Zugang bleibt nach Ablauf der Trial verfügbar.</p>
+        </section>
+
+        <section class="faq">
+          <h3>Wie stelle ich Käufe wieder her?</h3>
+          <p>
+            Öffnen Sie die Einstellungen, wählen Sie die Pro- oder Mitgliedszeile und tippen Sie auf „Käufe wiederherstellen“. Verwenden Sie die Apple-ID, mit der das Trial ursprünglich erhalten oder Lifetime Pro gekauft wurde. QuotaGlance ruft Apples <code>AppStore.sync()</code> auf und baut den Zugang anschließend aus den verifizierten aktuellen StoreKit-Berechtigungen neu auf. Eine abgeschlossene Wiederherstellung garantiert für sich genommen nicht, dass für die aktuelle Apple-ID eine Lifetime-Pro-Berechtigung existiert.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Wo werden Zugangsdaten und Kontingent-Daten gespeichert?</h3>
+          <p>
+            OAuth-Zugangsdaten werden im Schlüsselbund des iPhone oder iPad gespeichert und direkt beim gewählten Anbieter verwendet. Widgets und Watch-Flächen erhalten ausschließlich Snapshots ohne Zugangsdaten. QuotaGlance hat kein vom Entwickler betriebenes Backend, keine Analytik, kein Tracking und kein Werbe-SDK. Die vollständige aktuelle Beschreibung der Datenverarbeitung finden Sie in der Datenschutzerklärung.
+          </p>
+        </section>
+      </div>
+
+      <h2>Richtlinien</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">QuotaGlance Datenschutzerklärung</a></li>
+        <li><a href="/QuotaGlance/terms/">QuotaGlance Nutzungsbedingungen</a></li>
+      </ul>
+
+      <h2>Hinweis zum unabhängigen Produkt</h2>
+      <p>
+        QuotaGlance ist ein unabhängiges Produkt und steht in keiner Verbindung zu OpenAI oder Anthropic; es wird von ihnen weder befürwortet noch gesponsert. Die Dienste des Anbieters, die Kontoberechtigung und die Verfügbarkeit auf Anbieterseite werden vom jeweiligen Anbieter verwaltet.
+      </p>
+</section>
+
+<hr>
+
+<section id="fr">
+      <p class="updated">Dernière mise à jour : 28 août 2026</p>
+      <p>
+        Cette page fournit les informations d’assistance pour l’expérience QuotaGlance sur iPhone, iPad, widget, Apple Watch et composlications.
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-fr">
+        <h2 id="contact-heading-fr">Contact</h2>
+        <p>
+          Pour l’assistance, vos retours ou les signalements de bugs, écrivez à
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        </p>
+        <p>
+          Lors du signalement d’un problème, indiquez le modèle de votre appareil, la version d’iOS ou de watchOS, la version de QuotaGlance, la langue de l’application, le fournisseur connecté et une brève description de ce qui s’est passé. N’envoyez pas de jetons OAuth, d’identifiants de compte ni d’autres secrets.
+        </p>
+      </section>
+
+      <h2>Questions fréquentes</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>Comment connecter Codex ou Claude ?</h3>
+          <p>
+            Ouvrez Réglages de QuotaGlance, repérez Comptes et ajoutez le compte Codex ou Claude que vous souhaitez utiliser. QuotaGlance ouvre le flux d’autorisation dans le navigateur du fournisseur puis revient dans l’application par un rappel local de bouclage. Connectez-vous uniquement avec un compte que vous contrôlez. La compatibilité avec OAuth et les interfaces d’utilisation du fournisseur est sensible, aussi un changement du fournisseur peut temporairement empêcher une connexion ou une actualisation.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Comment actualiser les données de quota ?</h3>
+          <p>
+            Tirez vers le bas sur le tableau de bord pour demander une actualisation manuelle pour les comptes qui y ont droit, ou utilisez la commande d’actualisation sur une carte de compte. Trial et Pro peuvent choisir un intervalle automatique ; Free utilise un intervalle automatique fixe de quatre heures. iOS contrôle l’exécution en arrière-plan, donc l’intervalle choisi n’est pas la promesse qu’une actualisation se produise à une heure précise.
+          </p>
+          <p>
+            Si une actualisation échoue, QuotaGlance conserve le dernier instantané réussi et affiche un état d’erreur. Reconnectez le compte si la session a expiré.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Comment fonctionne le widget ?</h3>
+          <p>
+            QuotaGlance propose des familles de widgets petite et moyenne pour iPhone et iPad. Un essai Trial actif ou Lifetime Pro est nécessaire pour afficher des données de quota dans le widget ; Free affiche une invitation à passer à une offre payante. Choisissez le compte du widget et la fenêtre de quota du widget/de la Watch dans Réglages.
+          </p>
+          <p>
+            Les actualisations du widget sont planifiées par iOS et peuvent ne pas apparaître immédiatement. Ouvrez QuotaGlance, vérifiez que les données actuelles sont visibles et laissez à iOS le temps d’actualiser la chronologie du widget.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Que trouve-t-on sur Apple Watch ?</h3>
+          <p>
+            Free affiche le premier compte enregistré et son quota de 5 heures sur Apple Watch. Trial et Pro peuvent choisir jusqu’à deux comptes affichés et peuvent inclure les données de quota hebdomadaire. L’application Watch et les composlications circulaire, rectangulaire et intégrée utilisent des instantanés fournis par l’iPhone ; elles ne stockent ni ne reçoivent d’identifiants OAuth du fournisseur.
+          </p>
+          <p>
+            L’action Actualiser les données de la Watch demande à l’iPhone appairé d’actualiser. La disponibilité et le moment dépendent de WatchConnectivity, des appareils appairés, de l’accès réseau et du fournisseur.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Quelle est la différence entre Free, Trial et Pro ?</h3>
+          <ul>
+            <li><strong>Free :</strong> un compte, des données sur 5 heures sur iPhone/iPad et Apple Watch, un intervalle automatique fixe de quatre heures et aucun widget de données de quota.</li>
+            <li><strong>Trial :</strong> sept jours avec les mêmes fonctions que Pro. Il s’agit d’un achat non consommable gratuit, qui ne se renouvelle pas, ne facture pas automatiquement et n’achète pas Lifetime Pro.</li>
+            <li><strong>Lifetime Pro :</strong> un achat unique non consommable qui débloque les données hebdomadaires, plusieurs comptes, le widget, des choix d’affichage avancés sur Watch et des intervalles automatiques au choix.</li>
+          </ul>
+          <p>L’accès Free reste disponible après l’expiration de la période Trial.</p>
+        </section>
+
+        <section class="faq">
+          <h3>Comment restaurer mes achats ?</h3>
+          <p>
+            Ouvrez Réglages, sélectionnez la ligne Pro ou abonnement, puis choisissez « Restaurer les achats ». Utilisez l’identifiant Apple qui a initialement obtenu la période Trial ou acheté Lifetime Pro. QuotaGlance appelle <code>AppStore.sync()</code> d’Apple puis reconstruit l’accès à partir des droits StoreKit actuels vérifiés. Une restauration menée à terme ne garantit pas en elle-même qu’un droit Lifetime Pro existe pour l’identifiant Apple actuel.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Où sont stockées les identifiants et les données de quota ?</h3>
+          <p>
+            Les identifiants OAuth sont stockés dans le trousseau d’accessoires de l’iPhone ou de l’iPad et utilisés directement auprès du fournisseur choisi. Les widgets et les surfaces de la Watch ne reçoivent que des instantanés sans identifiants. QuotaGlance ne possède aucun backend géré par le développeur, aucune analytique, aucun suivi ni SDK publicitaire. Lisez la Politique de confidentialité pour la description complète et actuelle du traitement des données.
+          </p>
+        </section>
+      </div>
+
+      <h2>Politiques</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">Politique de confidentialité de QuotaGlance</a></li>
+        <li><a href="/QuotaGlance/terms/">Conditions d’utilisation de QuotaGlance</a></li>
+      </ul>
+
+      <h2>Avis de produit indépendant</h2>
+      <p>
+        QuotaGlance est un produit indépendant et n’est affilié à OpenAI ni à Anthropic, ni approuvé ou sponsorisé par elles. Les services du fournisseur, l’éligibilité du compte et la disponibilité côté fournisseur sont gérés par le fournisseur concerné.
+      </p>
+</section>
+
+<hr>
+
+<section id="pt-BR">
+      <p class="updated">Última atualização: 28 de agosto de 2026</p>
+      <p>
+        Esta página oferece informações de suporte para a experiência do QuotaGlance no iPhone, iPad, widget, Apple Watch e complicações.
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-pt-BR">
+        <h2 id="contact-heading-pt-BR">Contato</h2>
+        <p>
+          Para suporte, comentários ou relatórios de erros, envie um e-mail para
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        </p>
+        <p>
+          Ao relatar um problema, inclua o modelo do dispositivo, a versão do iOS ou watchOS, a versão do QuotaGlance, o idioma do aplicativo, o provedor conectado e uma descrição curta do que aconteceu. Não envie tokens de OAuth, credenciais de conta nem outros segredos.
+        </p>
+      </section>
+
+      <h2>Perguntas frequentes</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>Como conecto o Codex ou o Claude?</h3>
+          <p>
+            Abra os Ajustes do QuotaGlance, encontre Contas e adicione a conta do Codex ou do Claude que você quer usar. O QuotaGlance abre o fluxo de autorização do provedor no navegador e volta ao aplicativo por um callback local de loopback. Faça login apenas com uma conta que você controla. As interfaces de OAuth e de uso do provedor são sensíveis à compatibilidade, então uma mudança do provedor pode impedir temporariamente uma conexão ou atualização.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Como atualizo os dados de cota?</h3>
+          <p>
+            Puxe para baixo no painel para solicitar uma atualização manual para as contas com direito, ou use o controle de atualização em um cartão de conta. Trial e Pro podem escolher um intervalo automático; o Free usa um intervalo automático fixo de quatro horas. O iOS controla a execução em segundo plano, portanto o intervalo escolhido não é a promessa de que a atualização ocorrerá em um horário exato.
+          </p>
+          <p>
+            Se uma atualização falhar, o QuotaGlance mantém o instantâneo bem-sucedido mais recente e exibe um estado de erro. Reconecte a conta se a sessão tiver expirado.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Como o widget funciona?</h3>
+          <p>
+            O QuotaGlance oferece famílias de widget pequena e média para iPhone e iPad. Um Trial ativo ou Lifetime Pro é necessário para exibir dados de cota no widget; o Free mostra um convite para fazer upgrade. Escolha a conta do widget e a janela de cota do widget/Watch nos Ajustes.
+          </p>
+          <p>
+            As atualizações do widget são agendadas pelo iOS e podem não aparecer imediatamente. Abra o QuotaGlance, confirme que os dados atuais estão visíveis e dê tempo ao iOS para atualizar a linha do tempo do widget.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>O que está disponível no Apple Watch?</h3>
+          <p>
+            O Free mostra a primeira conta salva e a cota dela de 5 horas no Apple Watch. Trial e Pro podem escolher até duas contas exibidas e podem incluir dados de cota semanal. O aplicativo do Watch e as complicações circular, retangular e inline usam instantâneos enviados pelo iPhone; elas não armazenam nem recebem credenciais de OAuth do provedor.
+          </p>
+          <p>
+            A ação Atualizar Dados do Watch pede ao iPhone pareado que atualize. A disponibilidade e o momento dependem do WatchConnectivity, dos dispositivos pareados, do acesso à rede e do provedor.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Qual é a diferença entre Free, Trial e Pro?</h3>
+          <ul>
+            <li><strong>Free:</strong> uma conta, dados de 5 horas no iPhone/iPad e Apple Watch, um intervalo automático fixo de quatro horas e nenhum widget de dados de cota.</li>
+            <li><strong>Trial:</strong> sete dias com os mesmos recursos do Pro. É uma compra Não consumível gratuita e não se renova, não cobra automaticamente nem compra o Lifetime Pro.</li>
+            <li><strong>Lifetime Pro:</strong> uma compra única Não consumível que desbloqueia dados semanais, várias contas, o widget, escolhas avançadas de exibição no Watch e intervalos automáticos selecionáveis.</li>
+          </ul>
+          <p>O acesso Free continua disponível depois que o Trial expira.</p>
+        </section>
+
+        <section class="faq">
+          <h3>Como restauro minhas compras?</h3>
+          <p>
+            Abra os Ajustes, selecione a linha do Pro ou da assinatura e escolha Restaurar Compras. Use a ID Apple que originalmente obteve o Trial ou comprou o Lifetime Pro. O QuotaGlance chama o <code>AppStore.sync()</code> da Apple e então reconstrói o acesso a partir dos direitos atuais verificados do StoreKit. Uma restauração concluída não garante, por si só, que exista um direito de Lifetime Pro para a ID Apple atual.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Onde as credenciais e os dados de cota ficam salvos?</h3>
+          <p>
+            As credenciais de OAuth ficam salvas no Porta-chaves do iPhone ou do iPad e são usadas diretamente com o provedor selecionado. Os widgets e as telas do Watch recebem apenas instantâneos sem credenciais. O QuotaGlance não tem backend operado pelo desenvolvedor, nem análise, nem rastreamento, nem SDK de publicidade. Leia a Política de Privacidade para a descrição completa e atual do tratamento de dados.
+          </p>
+        </section>
+      </div>
+
+      <h2>Políticas</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">Política de Privacidade do QuotaGlance</a></li>
+        <li><a href="/QuotaGlance/terms/">Termos de Uso do QuotaGlance</a></li>
+      </ul>
+
+      <h2>Aviso de produto independente</h2>
+      <p>
+        O QuotaGlance é independente e não é afiliado, endossado nem patrocinado pela OpenAI ou pela Anthropic. Os serviços do provedor, a elegibilidade da conta e a disponibilidade no lado do provedor são gerenciados pelo provedor correspondente.
+      </p>
+</section>
+
+<hr>
+
+<section id="it">
+      <p class="updated">Ultimo aggiornamento: 28 agosto 2026</p>
+      <p>
+        Questa pagina fornisce le informazioni di assistenza per l’esperienza di QuotaGlance su iPhone, iPad, widget, Apple Watch e complicazioni.
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-it">
+        <h2 id="contact-heading-it">Contatto</h2>
+        <p>
+          Per assistenza, commenti o segnalazioni di errori, scrivi a
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>.
+        </p>
+        <p>
+          Quando segnali un problema, indica il modello del dispositivo, la versione di iOS o watchOS, la versione di QuotaGlance, la lingua dell’app, il provider connesso e una breve descrizione di cosa è successo. Non inviare token OAuth, credenziali dell’account né altri segreti.
+        </p>
+      </section>
+
+      <h2>Domande frequenti</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>Come collego Codex o Claude?</h3>
+          <p>
+            Apri Impostazioni di QuotaGlance, trova Account e aggiungi l’account Codex o Claude che vuoi usare. QuotaGlance apre il flusso di autorizzazione nel browser del provider e torna all’app tramite un callback locale di loopback. Accedi solo con un account che controlli tu. Le interfacce OAuth e di utilizzo del provider sono sensibili alla compatibilità, quindi una modifica del provider può impedire temporaneamente una connessione o un aggiornamento.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Come aggiorno i dati della quota?</h3>
+          <p>
+            Trascina verso il basso nella dashboard per richiedere un aggiornamento manuale per gli account che ne hanno diritto, oppure usa il comando di aggiornamento su una scheda account. Trial e Pro possono scegliere un intervallo automatico; Free usa un intervallo automatico fisso di quattro ore. iOS controlla l’esecuzione in background, quindi l’intervallo scelto non è la promessa che l’aggiornamento avvenga a un orario preciso.
+          </p>
+          <p>
+            Se un aggiornamento fallisce, QuotaGlance conserva l’ultimo snapshot riuscito e mostra uno stato di errore. Ricollega l’account se la sessione è scaduta.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Come funziona il widget?</h3>
+          <p>
+            QuotaGlance offre famiglie di widget piccolo e medio per iPhone e iPad. È necessario un Trial attivo o Lifetime Pro per mostrare i dati della quota nel widget; Free mostra un invito a effettuare l’aggiornamento. Scegli l’account del widget e la finestra della quota del widget/Watch in Impostazioni.
+          </p>
+          <p>
+            Gli aggiornamenti del widget sono pianificati da iOS e potrebbero non comparire immediatamente. Apri QuotaGlance, verifica che i dati attuali siano visibili e lascia a iOS il tempo di aggiornare la sequenza temporale del widget.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Cosa è disponibile su Apple Watch?</h3>
+          <p>
+            Free mostra il primo account salvato e la sua quota di 5 ore su Apple Watch. Trial e Pro possono scegliere fino a due account da mostrare e possono includere i dati della quota settimanale. L’app per Watch e le complicazioni circolare, rettangolare e inline usano snapshot forniti dall’iPhone; non archiviano né ricevono credenziali OAuth del provider.
+          </p>
+          <p>
+            L’azione Aggiorna dati del Watch chiede all’iPhone abbinato di aggiornare. Disponibilità e tempistiche dipendono da WatchConnectivity, dai dispositivi abbinati, dall’accesso alla rete e dal provider.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Qual è la differenza tra Free, Trial e Pro?</h3>
+          <ul>
+            <li><strong>Free:</strong> un account, dati su 5 ore su iPhone/iPad e Apple Watch, un intervallo automatico fisso di quattro ore e nessun widget con dati della quota.</li>
+            <li><strong>Trial:</strong> sette giorni con le stesse funzioni di Pro. È un acquisto Non consumabile gratuito e non si rinnova, non addebita nulla automaticamente e non acquista Lifetime Pro.</li>
+            <li><strong>Lifetime Pro:</strong> un acquisto unico Non consumabile che sblocca i dati settimanali, più account, il widget, scelte avanzate di visualizzazione su Watch e intervalli automatici selezionabili.</li>
+          </ul>
+          <p>L’accesso gratuito resta disponibile dopo la scadenza del Trial.</p>
+        </section>
+
+        <section class="faq">
+          <h3>Come ripristino i miei acquisti?</h3>
+          <p>
+            Apri Impostazioni, seleziona la riga Pro o abbonamento e scegli Ripristina acquisti. Usa l’ID Apple con cui il Trial è stato ottenuto o Lifetime Pro è stato acquistato originariamente. QuotaGlance chiama <code>AppStore.sync()</code> di Apple e poi ricostruisce l’accesso a partire dai diritti StoreKit correnti verificati. Un ripristino completato non garantisce di per sé che esista un diritto Lifetime Pro per l’ID Apple corrente.
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Dove sono archiviate le credenziali e i dati della quota?</h3>
+          <p>
+            Le credenziali OAuth sono archiviate nel Portachiavi dell’iPhone o dell’iPad e usate direttamente con il provider selezionato. I widget e le superfici del Watch ricevono solo snapshot senza credenziali. QuotaGlance non ha backend gestito dallo sviluppatore, analisi, tracciamento né SDK pubblicitari. Leggi l’Informativa sulla privacy per la descrizione completa e attuale del trattamento dei dati.
+          </p>
+        </section>
+      </div>
+
+      <h2>Informative</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">Informativa sulla privacy di QuotaGlance</a></li>
+        <li><a href="/QuotaGlance/terms/">Condizioni d’uso di QuotaGlance</a></li>
+      </ul>
+
+      <h2>Avviso di prodotto indipendente</h2>
+      <p>
+        QuotaGlance è un prodotto indipendente e non è affiliato, approvato né sponsorizzato da OpenAI o Anthropic. I servizi del provider, l’idoneità dell’account e la disponibilità lato provider sono gestiti dal provider corrispondente.
+      </p>
+</section>
+
+<hr>
+
+<section id="th">
+      <p class="updated">ปรับปรุงล่าสุด: 28 สิงหาคม 2026</p>
+      <p>
+        หน้านี้ให้ข้อมูลการสนับสนุนสำหรับประสบการณ์ใช้งาน QuotaGlance บน iPhone, iPad, วิดเจ็ต, Apple Watch และคอมพลิเคชัน
+      </p>
+
+      <section class="contact" aria-labelledby="contact-heading-th">
+        <h2 id="contact-heading-th">ติดต่อเรา</h2>
+        <p>
+          หากต้องการการสนับสนุน ข้อเสนอแนะ หรือรายงานข้อบกพร่อง ส่งอีเมลไปที่
+          <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>
+        </p>
+        <p>
+          ขณะรายงานปัญหา กรุณาระบุรุ่นอุปกรณ์ เวอร์ชัน iOS หรือ watchOS เวอร์ชัน QuotaGlance ภาษาของแอป ผู้ให้บริการที่เชื่อมต่ออยู่ และคำอธิบายสั้น ๆ ของสิ่งที่เกิดขึ้น อย่าส่งโทเคน OAuth ข้อมูลรับรองบัญชี หรือความลับอื่น
+        </p>
+      </section>
+
+      <h2>คำถามที่พบบ่อย</h2>
+      <div class="faq-list">
+        <section class="faq">
+          <h3>ฉันจะเชื่อมต่อ Codex หรือ Claude ได้อย่างไร?</h3>
+          <p>
+            เปิดการตั้งค่าของ QuotaGlance แล้วไปที่บัญชี และเพิ่มบัญชี Codex หรือ Claude ที่คุณต้องการใช้ QuotaGlance จะเปิดขั้นตอนการอนุญาตผ่านเบราว์เซอร์ของผู้ให้บริการ แล้วกลับมายังแอปด้วย callback แบบ loopback ในเครื่อง เข้าสู่ระบบด้วยบัญชีที่คุณควบคุมเท่านั้น ส่วนติดต่อเรื่องการอนุญาต OAuth และการใช้งานของผู้ให้บริการอ่อนไหวต่อความเข้ากันได้ การเปลี่ยนแปลงจากผู้ให้บริการจึงอาจทำให้เชื่อมต่อหรือปรับปรุงข้อมูลไม่ได้ชั่วคราว
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>ฉันจะปรับปรุงข้อมูลโควตาได้อย่างไร?</h3>
+          <p>
+            ปัดลงที่แผงควบคุมเพื่อขอปรับปรุงข้อมูลด้วยตนเองสำหรับบัญชีที่มีสิทธิ์ หรือใช้ปุ่มปรับปรุงข้อมูลบนการ์ดบัญชี Trial และ Pro เลือกช่วงเวลาอัตโนมัติได้ ส่วน Free ใช้ช่วงอัตโนมัติคงที่ทุก 4 ชั่วโมง iOS เป็นผู้ควบคุมการทำงานเบื้องหลัง ช่วงเวลาที่เลือกจึงไม่ใช่ข้อผูกพันว่าการปรับปรุงข้อมูลจะเกิดตรงตามเวลา
+          </p>
+          <p>
+            หากการปรับปรุงข้อมูลล้มเหลว QuotaGlance จะเก็บข้อมูลล่าสุดที่ปรับปรุงสำเร็จไว้และแสดงสถานะข้อผิดพลาด ให้เชื่อมต่อบัญชีใหม่หากเซสชันหมดอายุ
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>วิดเจ็ตทำงานอย่างไร?</h3>
+          <p>
+            QuotaGlance มีวิดเจ็ตขนาดเล็กและขนาดกลางสำหรับ iPhone และ iPad ต้องใช้ Trial ที่ยังใช้งานอยู่หรือ Lifetime Pro จึงจะแสดงข้อมูลโควตาในวิดเจ็ตได้ ส่วน Free จะแสดงข้อความชวนอัปเกรด เลือกบัญชีของวิดเจ็ตและหน้าต่างโควตาของวิดเจ็ต/Watch ได้ในการตั้งค่า
+          </p>
+          <p>
+            การปรับปรุงวิดเจ็ตถูกกำหนดเวลาโดย iOS และอาจไม่ปรากฏทันที ให้เปิด QuotaGlance ตรวจสอบว่าเห็นข้อมูลปัจจุบัน แล้วรอให้ iOS ปรับปรุงเส้นเวลาของวิดเจ็ต
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>มีอะไรใช้ได้บ้างบน Apple Watch?</h3>
+          <p>
+            Free จะแสดงบัญชีที่บันทึกไว้แรกสุดและโควตา 5 ชั่วโมงของบัญชีนั้นบน Apple Watch ส่วน Trial และ Pro เลือกบัญชีที่แสดงได้สูงสุดสองบัญชี และรวมข้อมูลโควตารายสัปดาห์ได้ แอปบน Watch และคอมพลิเคชันแบบวงกลม สี่เหลี่ยม และแบบในบรรทัด ใช้ข้อมูลล่าสุดที่ส่งจาก iPhone จึงไม่ได้เก็บหรือรับข้อมูลรับรอง OAuth ของผู้ให้บริการ
+          </p>
+          <p>
+            การกระทำปรับปรุงข้อมูลบน Watch จะสั่งให้ iPhone ที่จับคู่กันปรับปรุงข้อมูล ความพร้อมใช้และเวลาขึ้นอยู่กับ WatchConnectivity อุปกรณ์ที่จับคู่กัน การเข้าถึงเครือข่าย และผู้ให้บริการ
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>Free, Trial และ Pro ต่างกันอย่างไร?</h3>
+          <ul>
+            <li><strong>Free:</strong> หนึ่งบัญชี ข้อมูล 5 ชั่วโมงบน iPhone/iPad และ Apple Watch ช่วงอัตโนมัติคงที่ทุก 4 ชั่วโมง และไม่มีวิดเจ็ตข้อมูลโควตา</li>
+            <li><strong>Trial:</strong> ใช้งานได้ฟีเจอร์เดียวกับ Pro เจ็ดวัน เป็นการซื้อแบบไม่หมดเปลืองที่ไม่มีค่าใช้จ่าย ไม่ต่ออายุอัตโนมัติ ไม่เรียกเก็บเงินอัตโนมัติ และไม่ซื้อ Lifetime Pro</li>
+            <li><strong>Lifetime Pro:</strong> การซื้อครั้งเดียวแบบไม่หมดเปลืองที่ปลดล็อกข้อมูลรายสัปดาห์ หลายบัญชี วิดเจ็ต ตัวเลือกการแสดงผลบน Watch แบบขั้นสูง และช่วงอัตโนมัติที่เลือกเองได้</li>
+          </ul>
+          <p>การเข้าใช้แบบ Free ยังใช้ได้หลังจาก Trial หมดอายุ</p>
+        </section>
+
+        <section class="faq">
+          <h3>ฉันจะกู้คืนการซื้อได้อย่างไร?</h3>
+          <p>
+            เปิดการตั้งค่า เลือกแถว Pro หรือการเป็นสมาชิก แล้วเลือกกู้คืนการซื้อ ใช้ Apple ID เดิมที่เคยได้ Trial หรือซื้อ Lifetime Pro QuotaGlance จะเรียก <code>AppStore.sync()</code> ของ Apple แล้วสร้างสิทธิ์การเข้าถึงขึ้นใหม่จากสิทธิ์ StoreKit ปัจจุบันที่ตรวจสอบแล้ว การกู้คืนจนเสร็จไม่ได้รับประกันในตัวว่าจะมีสิทธิ์ Lifetime Pro อยู่สำหรับ Apple ID ปัจจุบัน
+          </p>
+        </section>
+
+        <section class="faq">
+          <h3>ข้อมูลรับรองและข้อมูลโควตาถูกเก็บไว้ที่ไหน?</h3>
+          <p>
+            ข้อมูลรับรอง OAuth ถูกเก็บไว้ในพวงกุญแจของ iPhone หรือ iPad และถูกใช้โดยตรงกับผู้ให้บริการที่เลือก วิดเจ็ตและหน้าจอต่าง ๆ บน Watch ได้รับเฉพาะข้อมูลที่ไม่มีข้อมูลรับรองเท่านั้น QuotaGlance ไม่มีแบ็กเอนด์ที่ผู้พัฒนาเป็นผู้ดูแล ไม่มีระบบวิเคราะห์ข้อมูล การติดตาม หรือ SDK โฆษณา อ่านนโยบายความเป็นส่วนตัวเพื่อดูคำอธิบายการจัดการข้อมูลปัจจุบันฉบับสมบูรณ์
+          </p>
+        </section>
+      </div>
+
+      <h2>นโยบาย</h2>
+      <ul>
+        <li><a href="/QuotaGlance/privacy/">นโยบายความเป็นส่วนตัวของ QuotaGlance</a></li>
+        <li><a href="/QuotaGlance/terms/">เงื่อนไขการใช้งานของ QuotaGlance</a></li>
+      </ul>
+
+      <h2>แจ้งให้ทราบว่าผลิตภัณฑ์นี้เป็นอิสระ</h2>
+      <p>
+        QuotaGlance เป็นผลิตภัณฑ์อิสระ ไม่มีความเกี่ยวข้องกับ ไม่ได้รับการรับรอง และไม่ได้รับการสนับสนุนจาก OpenAI หรือ Anthropic บริการของผู้ให้บริการ สิทธิ์ของบัญชี และความพร้อมใช้ฝั่งผู้ให้บริการอยู่ในการจัดการของผู้ให้บริการนั้น ๆ
+      </p>
+</section>
+
+</main>
 
     <footer>
       <p><a href="/QuotaGlance/">Back to QuotaGlance</a></p>

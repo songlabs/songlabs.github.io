@@ -84,10 +84,19 @@
     <h1>Support</h1>
     <p class="lead">WardrobeApp is a local-first iPhone wardrobe organizer that helps you add and edit clothing, then receive weather-aware outfit suggestions from items saved on your device.</p>
     <nav aria-label="Page links">
-      <a href="#english">English</a>
-      <a href="#simplified-chinese">简体中文</a>
-      <a href="privacy.html">Privacy Policy</a>
-    </nav>
+<a href="#english">English</a>
+<a href="#simplified-chinese">简体中文</a>
+<a href="#traditional-chinese">繁體中文</a>
+<a href="#japanese">日本語</a>
+<a href="#korean">한국어</a>
+<a href="#spanish">Español</a>
+<a href="#german">Deutsch</a>
+<a href="#french">Français</a>
+<a href="#portuguese">Português (Brasil)</a>
+<a href="#italian">Italiano</a>
+<a href="#thai">ไทย</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
   </header>
 
   <main class="wrap">
@@ -172,7 +181,374 @@
       <h3>如何删除本地数据？</h3>
       <p>你可以在应用内删除衣物和历史记录。删除 WardrobeApp 会从设备上移除当前版本保存在本地的数据。</p>
     </article>
-  </main>
+  <article class="card" id="traditional-chinese" lang="zh-Hant">
+      <div class="lang">繁體中文</div>
+      <h2>常見問題</h2>
+
+
+      <h3>是否需要帳號？</h3>
+      <p>不需要。WardrobeApp 不要求登入或建立帳號。</p>
+
+      <h3>如何新增衣物？</h3>
+      <p>開啟「衣櫃」，點按新增按鈕，然後拍攝照片或透過 Apple 系統 PhotosPicker 選擇圖片。僅當你主動拍照時才會請求相機權限；PhotosPicker 不需要完整照片圖庫存取權限。</p>
+
+      <h3>可以手動編輯衣物資訊嗎？</h3>
+      <p>可以。你可以手動編輯已儲存衣物的類別、顏色、季節、風格與備註等資訊。</p>
+
+      <h3>衣櫃資料與圖片儲存在哪裡？</h3>
+      <p>這些內容儲存在目前裝置的本機應用程式儲存空間中。WardrobeApp 不會自動上傳衣櫃資料或衣物圖片，也不提供雲端同步。1.14 版可由你選擇儲存或分享 PDF 備份。</p>
+
+      <h3>穿搭推薦如何運作？</h3>
+      <p>儲存所需的個人資料與衣櫃條目後，WardrobeApp 可以從本機衣櫃產生 1-3 套穿搭建議，並為每套建議顯示簡單理由。</p>
+
+      <h3>為什麼 WardrobeApp 會使用網路？</h3>
+      <p>自動選擇城市時，應用會請求使用期間的位置權限。獲准後，透過 Apple 的定位與反向地理編碼服務確定城市，並將保留兩位小數的座標存於本機用於天氣。你也可以手動選擇城市；手動搜尋城市同樣使用 Apple 地理編碼服務。應用會透過網路將目前或所選城市的座標傳給 Apple Weather，不附帶衣櫃資料、照片、個人資料或穿搭歷史。無法定位時，自動模式使用上次儲存的都市或東京。無法取得目前天氣時，今日推薦可使用明確標示的預設天氣；不會憑空產生無法取得的未來預報。Google Mobile Ads 與 Google 使用者訊息平台也會透過網路提供底部 Banner 廣告與隱私同意服務。只有在同意 SDK 顯示允許請求廣告時，應用才會啟用 Banner 請求；需要時，你可以從「設定」頁面重新開啟廣告隱私選項。</p>
+
+      <h3>如何在 1.14 版備份與恢復衣櫃？</h3>
+      <p>開啟「衣櫃」的 PDF 入口，匯出全部衣物或某一類別，再透過系統分享面板儲存原始 PDF。恢復時，從同一 PDF 頁面選擇匯入備份，選取原始檔案，核對預覽後確認。已有相同識別碼的衣物會被跳過，匯入不會取代現有衣物。</p>
+      <p>備份保留所選衣物的屬性、備註、識別碼與已儲存的圖片；若有原始圖片檔案，也會一併儲存。不包含穿著次數、上次穿著日期、穿著歷史、穿搭計畫或個人資料設定。其他需要保留的內容請另行儲存。匯出一個類別不等於備份整個衣櫃。</p>
+      <p>請保留原始 PDF，不要只保留列印、掃描或重新儲存的副本。恢復需要 PDF 內嵌的 Closetory 備份資料；早期僅供檢視的圖冊（包括 1.14 建置 17）不是可恢復的備份。其他 PDF 工具可能移除備份資料，即使可見頁面看起來沒有變化。PDF 未加密，也可能包含圖片中繼資料，請謹慎選擇儲存位置與接收者。</p>
+      <p>每個匯出 PDF 最多包含 1,000 件衣物、100 頁，檔案大小不超過 25 MiB，內嵌備份資料另有大小限制。大型圖片或大量衣物可能更早達到上限，可按類別分別匯出。參考圖片缺失或超過限制時，匯出會明確報錯，而不會悄悄省略該資料。</p>
+
+      <h3>如何匯入穿搭建議？</h3>
+      <p>開啟「每日穿搭」的 PDF 入口。衣櫃匯出檔案附有格式說明，要求使用完整衣物識別碼產生可選取文字的穿搭 PDF。你可以自行決定是否把檔案傳給他人或 AI 服務，應用不會自動呼叫該服務。匯入符合格式的 PDF 後，核對穿搭、匹配未知識別碼，再儲存。也可貼上規定格式的文字或完整衣物識別碼清單作為替代。任意排版或掃描 PDF 不受支援。儲存計畫不會將衣物標記為已穿著，也不會新增穿著歷史。</p>
+
+      <h3>刪除應用會同時刪除匯出的 PDF 嗎？</h3>
+      <p>儲存在本應用之外（例如 iCloud Drive）或已分享給其他應用、個人的 PDF，不會隨本應用移除。請到對應位置或聯絡接收者管理。刪除應用中的衣物，不會更新之前匯出的 PDF。</p>
+
+      <h3>如何刪除本機資料？</h3>
+      <p>你可以在應用內刪除衣物與歷史記錄。刪除 WardrobeApp 會從裝置上移除目前版本儲存在本機的資料。</p>
+</article>
+
+
+
+<article class="card" id="japanese" lang="ja">
+      <div class="lang">日本語</div>
+      <h2>よくあるご質問</h2>
+
+
+      <h3>アカウントは必要ですか</h3>
+      <p>いいえ。WardrobeApp はログインやアカウント作成を求めません。</p>
+
+      <h3>衣類の追加方法</h3>
+      <p>「クローゼット」を開いて追加ボタンをタップし、写真を撮るか、Apple のシステム PhotosPicker で画像を選択します。写真を撮る場合のみカメラの許可を求めます。PhotosPicker に写真ライブラリ全体のアクセス権は不要です。</p>
+
+      <h3>衣類情報を編集できますか</h3>
+      <p>はい。保存済みの衣類のカテゴリ、色、季節、スタイル、メモなどは手動で編集できます。</p>
+
+      <h3>クローゼットのデータと画像はどこに保存されますか</h3>
+      <p>お使いのデバイスのアプリ内ローカルストレージに保存されます。WardrobeApp はクローゼットのデータや衣類の画像を自動的にアップロードせず、クラウド同期も提供しません。バージョン 1.14 では PDF バックアップを保存・共有するかを選べます。</p>
+
+      <h3>コーデ提案の仕組み</h3>
+      <p>必要なプロフィールとクローゼットの項目を保存すると、WardrobeApp はローカルのクローゼットから 1〜3 件のコーデ案を、それぞれ簡単な理由付きで表示できます。</p>
+
+      <h3>WardrobeApp がネットワークを使う理由</h3>
+      <p>都市の自動選択では、使用中の位置情報の許可を求めます。許可後、Apple の位置情報と逆ジオコーディングサービスで都市を特定し、小数第2位まで丸めた座標を端末に保存して天気情報に使用します。都市を手動で選択することもでき、その場合も Apple のジオコーディングサービスを使います。アプリは現在または選択した都市の座標をネットワーク経由で Apple Weather に送信しますが、クローゼットのデータ、写真、プロフィール設定、コーデ履歴は添えません。位置情報を取得できない場合、自動モードは最後に保存した都市または東京を使用します。現在の天気を取得できない場合、当日の提案は既定の天気であることを明確に表示した上でそれを使用することがあります。取得できない将来の予報を作ることはしません。Google Mobile Ads と Google の User Messaging Platform は、下部バナー広告とプライバシー同意のためにネットワークを使用します。バナーの請求は、同意 SDK が広告請求の可否を許可した場合にのみ有効になります。必要なときは設定から広告に関するプライバシー設定を開き直せます。</p>
+
+      <h3>バージョン 1.14 でクローゼットをバックアップ・復元するには</h3>
+      <p>「クローゼット」の PDF 画面を開き、すべての衣類または特定カテゴリを書き出して、システム共有シートで元の PDF を保存します。復元は同じ PDF 画面でバックアップ読み込みを選び、その元のファイルを選択します。プレビューを確認して確定してください。既存の衣類識別子はスキップされ、読み込みによって既存の衣類が置き換わることはありません。</p>
+      <p>バックアップには、選択した衣類の特徴、メモ、識別子、保存済みの画像が含まれ、元の画像ファイルがある場合はそれも保存されます。着用の回数、最後に着た日、着用履歴、コーデプラン、プロフィール設定は含みません。他に必要的なものは別にご保管ください。1 カテゴリの書き出しはクローゼット全体のバックアップにはなりません。</p>
+      <p>印刷・スキャン・再保存したコピーではなく、元の PDF を保管してください。復元には PDF に埋め込まれた Closetory のバックアップデータが必要です。閲覧専用だった初期のカタログ（バージョン 1.14 ビルド 17 を含む）は復元可能なバックアップではありません。他の PDF ツールは、表示上のページが正常に見えても、そのデータを削除することがあります。PDF は暗号化されず、画像メタデータを含むことがあるため、保存先と送付先を慎重にお選びください。</p>
+      <p>書き出しは PDF 1 件あたり衣類 1,000 点、100 ページ、25 MiB までで、埋め込みバックアップデータには別の上限があります。画像が大きい場合や点数が多い場合は早めに上限に達することがあります。大きなクローゼットはカテゴリごとに分割してください。参照先の画像がない場合や上限を超えた場合は、データを黙って省略せず、エラーとして書き出しを停止します。</p>
+
+      <h3>コーデ提案の読み込み方法</h3>
+      <p>「今日のコーデ」の PDF 画面を開きます。クローゼットの書き出しファイルには、完全な衣類識別子を使って文字を選択できるコーデ PDF を作るための手順が含まれています。その PDF を他の人や AI サービスに送るかはご自身の判断で、アプリがそのサービスを呼び出すことはありません。対応する形式の PDF を読み込み、コーデを確認し、不明な識別子を割り当ててから保存します。文書化されたテキスト形式や、完全な衣類識別子のリストを貼り付ける方法も代替として使えます。任意のレイアウトやスキャン PDF には対応していません。保存したプランで衣類を着用済みとしてマークしたり、着用履歴を追加したりすることはありません。</p>
+
+      <h3>アプリを削除すると書き出した PDF も消えますか</h3>
+      <p>本アプリの外（例: iCloud Drive）に保存したコピーや、他のアプリ・他の人と共有済みの PDF は、本アプリを削除しても消えません。それぞれの場所または受け取り側で管理・削除してください。アプリ内の衣類を削除しても、以前に書き出した PDF は更新されません。</p>
+
+      <h3>ローカルデータの削除方法</h3>
+      <p>アプリ内でクローゼットの項目と履歴を削除できます。WardrobeApp を削除すると、このバージョンがデバイス内に保存したローカルデータも削除されます。</p>
+</article>
+
+
+
+<article class="card" id="korean" lang="ko">
+      <div class="lang">한국어</div>
+      <h2>자주 묻는 질문</h2>
+
+
+      <h3>계정이 필요한가요?</h3>
+      <p>아닙니다. WardrobeApp은 로그인이나 계정 생성을 요구하지 않습니다.</p>
+
+      <h3>의류를 추가하는 방법</h3>
+      <p>'클로젯'을 열고 추가 버튼을 탭한 다음 사진을 찍거나 Apple의 시스템 PhotosPicker로 이미지를 선택하세요. 사진을 찍기로 선택한 경우에만 카메라 권한을 요청합니다. PhotosPicker는 사진 보관함 전체 접근 권한이 필요하지 않습니다.</p>
+
+      <h3>의류 정보를 편집할 수 있나요?</h3>
+      <p>네. 저장한 의류의 카테고리, 색상, 계절, 스타일, 메모 등은 직접 편집할 수 있습니다.</p>
+
+      <h3>클로젯 데이터와 이미지는 어디에 저장되나요?</h3>
+      <p>사용 중인 기기의 앱 로컬 저장소에 저장됩니다. WardrobeApp은 클로젯 데이터나 의류 이미지를 자동으로 업로드하지 않으며 클라우드 동기화를 제공하지 않습니다. 1.14 버전에서는 PDF 백업을 저장하거나 공유할지 선택할 수 있습니다.</p>
+
+      <h3>코디 추천은 어떻게 동작하나요?</h3>
+      <p>필요한 프로필과 클로젯 항목을 저장하면 WardrobeApp이 로컬 클로젯에서 1~3가지 코디 제안을 각각 간단한 이유와 함께 보여 줄 수 있습니다.</p>
+
+      <h3>WardrobeApp이 네트워크를 사용하는 이유</h3>
+      <p>도시 자동 선택 모드에서는 사용 중 위치 접근 권한을 요청합니다. 허용되면 Apple의 위치 및 역지오코딩 서비스로 도시를 확인하고, 소수점 둘째 자리까지 반올림한 좌표를 기기에 저장해 날씨에 사용합니다. 도시를 직접 선택할 수도 있으며, 이 경우에도 Apple의 지오코딩 서비스를 사용합니다. 앱은 현재 또는 선택한 도시의 좌표를 네트워크로 Apple Weather에 보내지만 클로젯 데이터, 사진, 프로필 설정, 코디 이력은 함께 보내지 않습니다. 위치를 얻을 수 없으면 자동 모드가 마지막으로 저장한 도시 또는 도쿄를 사용합니다. 현재 날씨를 얻을 수 없으면 오늘 추천은 기본 날씨임을 명확히 표시한 뒤 이를 사용할 수 있으며, 얻을 수 없는 미래 예보를 만들어 내지는 않습니다. Google Mobile Ads와 Google의 User Messaging Platform은 하단 배너 광고와 개인정보 동의 때문에 네트워크를 사용합니다. 배너 요청은 동의 SDK가 광고 요청 가능성을 나타낼 때만 켜집니다. 필요할 때 설정에서 광고 관련 개인정보 선택을 다시 열 수 있습니다.</p>
+
+      <h3>1.14 버전에서 클로젯을 백업하고 복원하는 방법</h3>
+      <p>'클로젯'에서 PDF 화면을 열고 모든 의류나 한 카테고리를 내보낸 뒤 시스템 공유 시트로 원본 PDF를 저장하세요. 복원할 때는 같은 PDF 화면에서 백업 가져오기를 선택하고 원본 파일을 고른 뒤 미리보기를 확인하고 확정합니다. 이미 있는 의류 식별자는 건너뛰며, 가져오기로 기존 의류가 대체되지 않습니다.</p>
+      <p>백업에는 선택한 의류의 속성, 메모, 식별자, 저장된 이미지가 포함되고 원본 이미지 파일이 있으면 그것도 함께 저장됩니다. 착용 횟수, 마지막 착용일, 착용 이력, 코디 계획, 프로필 설정은 포함되지 않습니다. 별도로 필요한 내용은 따로 보관하세요. 한 카테고리를 내보내는 것은 클로젯 전체 백업이 아닙니다.</p>
+      <p>인쇄·스캔·재저장 사본이 아니라 원본 PDF를 보관하세요. 복원에는 PDF에 내장된 Closetory 백업 데이터가 필요합니다. 이전에 보기 전용으로 만든 카탈로그(1.14 빌드 17 포함)는 복원 가능한 백업이 아닙니다. 다른 PDF 도구는 보이는 페이지가 정상이라도 그 데이터를 제거할 수 있습니다. PDF는 암호화되지 않으며 이미지 메타데이터를 포함할 수 있으므로 저장 위치와 받는 대상을 신중하게 선택하세요.</p>
+      <p>내보내기는 PDF당 의류 1,000점, 100페이지, 25 MiB까지이며 내장 백업 데이터에는 별도 제한이 있습니다. 이미지가 크거나 의류가 많으면 더 일찍 제한에 도달할 수 있으니 큰 클로젯은 카테고리별로 나누세요. 참조 이미지가 없거나 제한을 넘으면 데이터를 조용히 생략하지 않고 오류로 내보내기를 멈춥니다.</p>
+
+      <h3>코디 제안 가져오는 방법</h3>
+      <p>'오늘의 코디'에서 PDF 화면을 여세요. 클로젯 내보내기 파일에는 완전한 의류 식별자로 텍스트 선택이 가능한 코디 PDF를 만드는 안내가 포함됩니다. 그 PDF를 다른 사람이나 AI 서비스로 보낼지는 사용자 선택이며 앱은 해당 서비스를 호출하지 않습니다. 지원 형식의 PDF를 가져온 뒤 코디를 확인하고 알 수 없는 식별자를 매칭한 후 저장하세요. 문서화된 텍스트 형식이나 완전한 의류 식별자 목록을 붙여넣는 방식도 대체 수단으로 사용할 수 있습니다. 임의 레이아웃이나 스캔 PDF는 지원되지 않습니다. 저장한 계획으로 의류를 착용 완료로 표시하거나 착용 이력을 추가하지 않습니다.</p>
+
+      <h3>앱을 삭제하면 내보낸 PDF도 삭제되나요?</h3>
+      <p>이 앱 밖(예: iCloud Drive)에 저장한 사본이나 다른 앱·다른 사람에게 공유한 PDF는 이 앱을 삭제해도 지워지지 않습니다. 해당 위치에서 또는 받는 쪽에서 관리·삭제하세요. 앱에서 의류를 삭제해도 이전에 내보낸 PDF는 갱신되지 않습니다.</p>
+
+      <h3>로컬 데이터 삭제 방법</h3>
+      <p>앱에서 클로젯 항목과 기록을 삭제하세요. WardrobeApp을 삭제하면 이 버전이 기기에 저장한 로컬 데이터가 제거됩니다.</p>
+</article>
+
+
+
+<article class="card" id="spanish" lang="es">
+      <div class="lang">Español</div>
+      <h2>Preguntas frecuentes</h2>
+
+
+      <h3>¿Necesito una cuenta?</h3>
+      <p>No. WardrobeApp no pide iniciar sesión ni crear una cuenta.</p>
+
+      <h3>¿Cómo añado ropa?</h3>
+      <p>Abre Armario, toca el botón de añadir y toma una foto o elige una imagen con el PhotosPicker del sistema de Apple. Solo se solicita acceso a la cámara cuando eliges tomar una foto. PhotosPicker no requiere acceso completo a la fototeca.</p>
+
+      <h3>¿Puedo editar la información de la ropa?</h3>
+      <p>Sí. Puedes editar a mano los detalles de la ropa guardada, como categoría, color, temporada, estilo y notas.</p>
+
+      <h3>¿Dónde se guardan mis datos del armario y las imágenes?</h3>
+      <p>Se guardan en el almacenamiento local de la app en tu dispositivo. WardrobeApp no sube automáticamente datos del armario ni imágenes de la ropa y no ofrece sincronización en la nube. En la versión 1.14 puedes elegir guardar o compartir una copia de seguridad en PDF.</p>
+
+      <h3>¿Cómo funcionan las sugerencias de ropa?</h3>
+      <p>Después de guardar el perfil y los elementos del armario que se requieren, WardrobeApp puede mostrar de 1 a 3 sugerencias de conjunto tomadas de tu armario local, con una razón sencilla para cada sugerencia.</p>
+
+      <h3>¿Por qué WardrobeApp usa la red?</h3>
+      <p>En el modo de ciudad automática, la app solicita acceso a la ubicación mientras está en uso. Tras el permiso, usa los servicios de ubicación y geocodificación inversa de Apple para determinar tu ciudad. Guarda localmente las coordenadas redondeadas a dos decimales y las usa para el clima. En su lugar, puedes elegir una ciudad a mano; la búsqueda manual de ciudades también usa el servicio de geocodificación de Apple. La app envía por red a Apple Weather las coordenadas de la ciudad actual o elegida, sin datos del armario, fotos, ajustes del perfil ni historial de conjuntos. Si no hay ubicación, el modo automático usa la última ciudad guardada o Tokio. Si no se dispone del clima actual, las sugerencias del día pueden usar un clima predeterminado claramente marcado; no se inventan pronósticos futuros no disponibles. Google Mobile Ads y la User Messaging Platform de Google también usan la red para los anuncios de banner inferiores y el consentimiento de privacidad. Las solicitudes de banners se activan solo cuando el SDK de consentimiento indica que se pueden solicitar anuncios. Cuando sea necesario, puedes volver a abrir tus opciones de privacidad publicitaria desde Ajustes.</p>
+
+      <h3>¿Cómo respaldo y restauro mi armario en la versión 1.14?</h3>
+      <p>Abre la opción PDF en Armario. Exporta todas las prendas o una categoría y guarda el PDF original con el panel de compartir del sistema. Para recuperar prendas, abre la misma pantalla de PDF, elige la acción de importar copia de seguridad y selecciona ese archivo original. Revisa la vista previa y confirma. Se omiten los identificadores de prendas ya existentes; la importación no reemplaza las prendas existentes.</p>
+      <p>La copia de seguridad conserva los atributos de las prendas elegidas, sus notas, identificadores e imágenes guardadas, incluidos los archivos de imagen originales cuando existen. No incluye recuentos de usos, fechas del último uso, historial de uso, planes de conjuntos ni ajustes del perfil. Guarda por separado lo demás que necesites. Exportar una categoría no respalda el resto del armario.</p>
+      <p>Conserva el PDF original, no una copia impresa, escaneada o vuelta a guardar. La recuperación requiere los datos de copia de seguridad de Closetory incrustados; los catálogos anteriores solo de visualización, incluido el de la versión 1.14 compilación 17, no son copias de seguridad recuperables. Otras herramientas de PDF pueden eliminar esos datos aunque las páginas visibles sigan viéndose bien. Los PDF no están cifrados y pueden contener metadatos de imagen, así que elige con cuidado dónde guardarlos y a quién enviarlos.</p>
+      <p>Las exportaciones están limitadas a 1.000 prendas, 100 páginas y 25 MiB por PDF, con un límite aparte para los datos de copia de seguridad incrustados. Los armarios grandes o los archivos de imagen pueden alcanzar el límite antes. Divide un armario grande por categorías. Si falta una imagen referenciada o se supera el límite, la exportación se detiene con un error en lugar de omitir esos datos sin avisar.</p>
+
+      <h3>¿Cómo importo sugerencias de conjuntos?</h3>
+      <p>Abre la opción PDF en Conjuntos del día. La exportación del armario incluye instrucciones para crear un PDF de conjuntos con texto seleccionable que use identificadores completos de las prendas. Si decides enviar ese PDF a otra persona o a un servicio de IA, compartir es tu decisión; la app no llama a ese servicio. Importa el PDF resultante admitido, revisa los conjuntos, asocia los identificadores desconocidos y guarda. Como alternativa, puedes pegar el formato de texto documentado o una lista de identificadores completos de prendas. No se admiten diseños arbitrarios ni PDF escaneados. Los planes guardados no marcan prendas como usadas ni añaden historial de uso.</p>
+
+      <h3>¿Eliminar la app también elimina un PDF exportado?</h3>
+      <p>Las copias guardadas fuera de esta app, por ejemplo en iCloud Drive, o compartidas con otra app o persona no se borran al eliminar esta app. Elimínalas o gestiónlas en ese lugar o con quien las recibió. Quitar una prenda de la app no actualiza un PDF exportado antes.</p>
+
+      <h3>¿Cómo elimino los datos locales?</h3>
+      <p>Elimina los elementos del armario y el historial dentro de la app. Al eliminar WardrobeApp se quitan del dispositivo los datos locales que guarda esta versión.</p>
+</article>
+
+
+
+<article class="card" id="german" lang="de">
+      <div class="lang">Deutsch</div>
+      <h2>Häufige Fragen</h2>
+
+
+      <h3>Brauche ich ein Konto?</h3>
+      <p>Nein. WardrobeApp verlangt weder eine Anmeldung noch das Anlegen eines Kontos.</p>
+
+      <h3>Wie füge ich Kleidung hinzu?</h3>
+      <p>Öffnen Sie die Garderobe, tippen Sie auf die Hinzufügen-Schaltfläche und machen Sie ein Foto oder wählen Sie ein Bild mit dem PhotosPicker des Systems von Apple. Auf die Kamera wird nur zugegriffen, wenn Sie ein Foto aufnehmen möchten. Der PhotosPicker benötigt keinen vollständigen Zugriff auf die Fotomediathek.</p>
+
+      <h3>Kann ich Kleidungsinformationen bearbeiten?</h3>
+      <p>Ja. Details gespeicherter Kleidungsstücke wie Kategorie, Farbe, Saison, Stil und Notizen können Sie manuell bearbeiten.</p>
+
+      <h3>Wo sind meine Garderobendaten und Bilder gespeichert?</h3>
+      <p>Sie werden im lokalen App-Speicher auf Ihrem Gerät gespeichert. WardrobeApp lädt weder Garderobendaten noch Bilder der Kleidungsstücke automatisch hoch und bietet keine Cloud-Synchronisierung. In Version 1.14 können Sie eine PDF-Sicherung speichern oder teilen.</p>
+
+      <h3>Wie funktionieren die Outfit-Vorschläge?</h3>
+      <p>Nachdem Sie das erforderliche Profil und die Garderobenobjekte gespeichert haben, zeigt WardrobeApp aus Ihrer lokalen Garderobe 1-3 Outfit-Vorschläge, jeweils mit einer einfachen Begründung.</p>
+
+      <h3>Warum nutzt WardrobeApp das Netzwerk?</h3>
+      <p>Im automatischen Stadtmodus bittet die App um Zugriff auf den Standort während der Nutzung. Nach der Erlaubnis ermittelt sie mit den Orts- und Reverse-Geocoding-Diensten von Apple Ihre Stadt. Sie speichert die auf zwei Nachkommastellen gerundeten Koordinaten lokal und verwendet sie für das Wetter. Sie können eine Stadt auch manuell wählen; die manuelle Stadtsuche nutzt ebenfalls den Geocoding-Dienst von Apple. An Apple Weather werden die Koordinaten der aktuellen oder gewählten Stadt über das Netzwerk übermittelt, ohne Garderobendaten, Fotos, Profileinstellungen oder Outfit-Verlauf. Ist kein Standort verfügbar, verwendet der automatische Modus die zuletzt gespeicherte Stadt oder Tokio. Ist das aktuelle Wetter nicht verfügbar, können die Vorschläge für heute mit klar gekennzeichnetem Standardwetter arbeiten; nicht verfügbare Zukunftsvorhersagen werden nicht erfunden. Google Mobile Ads und die User Messaging Platform von Google nutzen das Netzwerk ebenfalls für Banneranzeigen unten und für die Datenschutzzustimmung. Banner-Anfragen sind nur aktiviert, wenn das Zustimmungs-SDK anzeigt, dass Werbung angefragt werden darf. Falls erforderlich, können Sie in den Einstellungen Ihre Datenschutz-Entscheidungen zur Werbung erneut öffnen.</p>
+
+      <h3>Wie sichere ich meine Garderobe in Version 1.14 und stelle sie wieder her?</h3>
+      <p>Öffnen Sie die PDF-Funktion in der Garderobe. Exportieren Sie alle Kleidungsstücke oder eine Kategorie und bewahren Sie die ursprüngliche PDF über das System-Freigabefenster auf. Zum Wiederherstellen öffnen Sie dieselbe PDF-Ansicht, wählen die Aktion zum Importieren der Sicherung und dann jene Originaldatei. Prüfen Sie die Vorschau und bestätigen Sie. Vorhandene Kennungen von Kleidungsstücken werden übersprungen; der Import ersetzt keine vorhandenen Kleidungsstücke.</p>
+      <p>Die Sicherung enthält die Eigenschaften der gewählten Kleidungsstücke, deren Notizen, Kennungen und gespeicherten Bilder, einschließlich vorhandener Original-Bilddateien. Nicht enthalten sind Tragezählungen, letzte Tragedaten, der Trageverlauf, Outfit-Pläne und Profileinstellungen. Bewahren Sie alles andere, das Sie benötigen, separat auf. Der Export einer Kategorie ist keine Sicherung der gesamten Garderobe.</p>
+      <p>Behalten Sie die ursprüngliche PDF, nicht einen Ausdruck, Scan oder eine erneut gespeicherte Kopie. Zur Wiederherstellung sind die eingebetteten Closetory-Sicherungsdaten nötig; ältere reine Ansichtskataloge, einschließlich Version 1.14 Build 17, sind keine wiederherstellbaren Sicherungen. Andere PDF-Werkzeuge können diese Daten entfernen, auch wenn die sichtbaren Seiten weiterhin korrekt aussehen. PDFs sind nicht verschlüsselt und können Bild-Metadaten enthalten; wählen Sie Speicherort und Empfänger daher sorgfältig.</p>
+      <p>Exporte sind auf 1.000 Kleidungsstücke, 100 Seiten und 25 MiB je PDF begrenzt, für die eingebetteten Sicherungsdaten gilt eine eigene Grenze. Große Garderoben oder Bilddateien können die Grenze früher erreichen. Teilen Sie eine große Garderobe nach Kategorien. Fehlt ein referenziertes Bild oder wird die Grenze überschritten, bricht der Export mit einer Fehlermeldung ab, statt diese Daten stillschweigend wegzulassen.</p>
+
+      <h3>Wie importiere ich Outfit-Vorschläge?</h3>
+      <p>Öffnen Sie die PDF-Funktion in „Tägliches Outfit“. Der Garderobenexport enthält eine Anleitung für ein Outfit-PDF mit auswählbarem Text, das vollständige Kennungen von Kleidungsstücken verwendet. Ob Sie dieses PDF an eine andere Person oder einen KI-Dienst senden, entscheiden Sie selbst; die App ruft diesen Dienst nicht auf. Importieren Sie die daraus entstehende unterstützte PDF, prüfen Sie die Outfits, ordnen Sie unbekannte Kennungen zu und speichern Sie. Als Rückfallebene können Sie auch das dokumentierte Textformat oder eine Liste vollständiger Kennungen einfügen. Beliebige Layouts und gescannte PDFs werden nicht unterstützt. Gespeicherte Pläne markieren Kleidungsstücke nicht als getragen und fügen keinen Trageverlauf hinzu.</p>
+
+      <h3>Entfernt das Löschen der App auch ein exportiertes PDF?</h3>
+      <p>Außerhalb dieser App gespeicherte Kopien, etwa in iCloud Drive, oder an eine andere App oder Person freigegebene PDFs werden beim Löschen dieser App nicht gelöscht. Löschen oder verwalten Sie diese dort oder beim Empfänger. Wenn Sie ein Kleidungsstück aus der App entfernen, wird ein zuvor exportiertes PDF nicht aktualisiert.</p>
+
+      <h3>Wie lösche ich lokale Daten?</h3>
+      <p>Löschen Sie Garderobenobjekte und Verlauf in der App. Durch das Löschen von WardrobeApp werden die von dieser Version lokal gespeicherten Daten vom Gerät entfernt.</p>
+</article>
+
+
+
+<article class="card" id="french" lang="fr">
+      <div class="lang">Français</div>
+      <h2>Questions fréquentes</h2>
+
+
+      <h3>Ai-je besoin d’un compte ?</h3>
+      <p>Non. WardrobeApp n’exige ni connexion ni création de compte.</p>
+
+      <h3>Comment ajouter des vêtements ?</h3>
+      <p>Ouvrez Garde-robe, touchez le bouton d’ajout, puis prenez une photo ou choisissez une image avec le PhotosPicker du système d’Apple. L’accès à l’appareil photo n’est demandé que si vous choisissez de prendre une photo. Le PhotosPicker ne nécessite pas un accès complet à la photothèque.</p>
+
+      <h3>Puis-je modifier les informations d’un vêtement ?</h3>
+      <p>Oui. Vous pouvez modifier manuellement les détails des vêtements enregistrés, comme la catégorie, la couleur, la saison, le style et les notes.</p>
+
+      <h3>Où sont stockées mes données de garde-robe et mes images ?</h3>
+      <p>Elles sont stockées dans le stockage local de l’application sur votre appareil. WardrobeApp ne téléverse pas automatiquement les données de garde-robe ni les images des vêtements et ne propose pas de synchronisation cloud. Avec la version 1.14, vous pouvez choisir d’enregistrer ou de partager une sauvegarde PDF.</p>
+
+      <h3>Comment fonctionnent les suggestions de tenues ?</h3>
+      <p>Une fois le profil et les éléments de garde-robe requis enregistrés, WardrobeApp peut afficher 1 à 3 suggestions de tenues à partir de votre garde-robe locale, avec une raison simple pour chacune.</p>
+
+      <h3>Pourquoi WardrobeApp utilise-t-elle le réseau ?</h3>
+      <p>En mode ville automatique, l’application demande l’accès à la localisation pendant son utilisation. Après l’autorisation, elle utilise les services de localisation et de géocodage inverse d’Apple pour déterminer votre ville. Elle stocke en local les coordonnées arrondies à deux décimales et s’en sert pour la météo. Vous pouvez aussi choisir une ville manuellement ; la recherche manuelle de ville utilise également le service de géocodage d’Apple. L’application transmet par le réseau à Apple Weather les coordonnées de la ville actuelle ou choisie, sans données de garde-robe, photos, réglages du profil ni historique de tenues. Si la localisation est indisponible, le mode automatique utilise la dernière ville enregistrée ou Tokyo. Si la météo actuelle est indisponible, les suggestions du jour peuvent utiliser une météo par défaut clairement indiquée ; les prévisions futures indisponibles ne sont pas inventées. Google Mobile Ads et la User Messaging Platform de Google utilisent aussi le réseau pour les bannières publicitaires en bas et le consentement en matière de vie privée. Les demandes de bannières ne sont activées que lorsque le SDK de consentement indique que des publicités peuvent être demandées. Si nécessaire, vous pouvez rouvrir vos choix de confidentialité publicitaire depuis Réglages.</p>
+
+      <h3>Comment sauvegarder et restaurer ma garde-robe avec la version 1.14 ?</h3>
+      <p>Ouvrez la fonction PDF dans Garde-robe. Exportez tous les vêtements ou une catégorie, puis enregistrez le PDF d’origine via la feuille de partage du système. Pour récupérer des vêtements, ouvrez le même écran PDF, choisissez l’action d’importation de sauvegarde et sélectionnez ce fichier d’origine. Vérifiez l’aperçu puis confirmez. Les identifiants de vêtements déjà présents sont ignorés ; l’importation ne remplace pas les vêtements existants.</p>
+      <p>La sauvegarde conserve les attributs des vêtements choisis, leurs notes, leurs identifiants et les images enregistrées, y compris les fichiers image d’origine lorsqu’ils existent. Elle n’inclut pas les comptages de port, les dates de dernier port, l’historique de port, les plans de tenues ni les réglages du profil. Conservez séparément tout ce dont vous avez besoin par ailleurs. Exporter une catégorie ne sauvegarde pas le reste de la garde-robe.</p>
+      <p>Conservez le PDF d’origine, et non une copie imprimée, scannée ou ré-enregistrée. La récupération exige les données de sauvegarde Closetory intégrées au fichier ; les catalogues antérieurs purement consultables, y compris celui de la version 1.14 build 17, ne sont pas des sauvegardes récupérables. D’autres outils PDF peuvent supprimer ces données même si les pages visibles semblent correctes. Les PDF ne sont pas chiffrés et peuvent contenir des métadonnées d’image : choisissez donc soigneusement leur lieu de stockage et leurs destinataires.</p>
+      <p>Les exports sont limités à 1 000 vêtements, 100 pages et 25 Mio par PDF, avec une limite distincte pour les données de sauvegarde intégrées. Les grandes gardes-robes ou fichiers image peuvent atteindre la limite plus tôt. Divisez une grande garde-robe par catégorie. Si une image référencée manque ou si la limite est dépassée, l’exportation s’arrête avec une erreur au lieu d’omettre silencieusement ces données.</p>
+
+      <h3>Comment importer des suggestions de tenues ?</h3>
+      <p>Ouvrez la fonction PDF dans Tenues du jour. L’export de la garde-robe comprend les instructions d’un PDF de tenues au texte sélectionnable utilisant les identifiants complets des vêtements. Si vous choisissez d’envoyer ce PDF à une autre personne ou à un service d’IA, le partage relève de votre choix ; l’application n’appelle pas ce service. Importez le PDF obtenu pris en charge, passez les tenues en revue, associez les identifiants inconnus, puis enregistrez. En solution de repli, vous pouvez aussi coller le format de texte documenté ou une liste d’identifiants complets de vêtements. Les mises en page quelconques et les PDF numérisés ne sont pas pris en charge. Les plans enregistrés ne marquent pas les vêtements comme portés et n’ajoutent pas d’historique de port.</p>
+
+      <h3>Supprimer l’application supprime-t-elle un PDF exporté ?</h3>
+      <p>Les copies enregistrées hors de cette application, par exemple dans iCloud Drive, ou partagées avec une autre application ou une autre personne ne sont pas supprimées quand vous supprimez cette application. Supprimez-les ou gérez-les à cet endroit ou auprès du destinataire. Retirer un vêtement de l’application ne met pas à jour un PDF exporté précédemment.</p>
+
+      <h3>Comment supprimer les données locales ?</h3>
+      <p>Supprimez les éléments de la garde-robe et l’historique dans l’application. Supprimer WardrobeApp retire de l’appareil les données locales enregistrées par cette version.</p>
+</article>
+
+
+
+<article class="card" id="portuguese" lang="pt-BR">
+      <div class="lang">Português (Brasil)</div>
+      <h2>Perguntas frequentes</h2>
+
+
+      <h3>Preciso de uma conta?</h3>
+      <p>Não. O WardrobeApp não exige login nem criação de conta.</p>
+
+      <h3>Como adiciono roupas?</h3>
+      <p>Abra o Guarda-roupa, toque no botão de adicionar e tire uma foto ou escolha uma imagem com o PhotosPicker do sistema da Apple. O acesso à câmera é solicitado apenas quando você escolhe tirar uma foto. O PhotosPicker não exige acesso completo à fototeca.</p>
+
+      <h3>Posso editar as informações das roupas?</h3>
+      <p>Sim. Você pode editar manualmente os detalhes das roupas salvas, como categoria, cor, estação, estilo e notas.</p>
+
+      <h3>Onde ficam meus dados do guarda-roupa e as imagens?</h3>
+      <p>Eles ficam no armazenamento local do aplicativo no seu dispositivo. O WardrobeApp não envia automaticamente dados do guarda-roupa nem imagens das roupas e não oferece sincronização na nuvem. Na versão 1.14, você pode escolher salvar ou compartilhar um backup em PDF.</p>
+
+      <h3>Como funcionam as sugestões de looks?</h3>
+      <p>Depois de salvar o perfil e os itens do guarda-roupa necessários, o WardrobeApp pode mostrar de 1 a 3 sugestões de look a partir do seu guarda-roupa local, com um motivo simples para cada sugestão.</p>
+
+      <h3>Por que o WardrobeApp usa a rede?</h3>
+      <p>No modo de cidade automática, o aplicativo solicita acesso à localização enquanto está em uso. Após a permissão, ele usa os serviços de localização e geocodificação reversa da Apple para determinar sua cidade. Ele armazena localmente as coordenadas arredondadas para duas casas decimais e as usa no clima. Você também pode escolher uma cidade manualmente; a busca manual de cidades também usa o serviço de geocodificação da Apple. O aplicativo envia pela rede ao Apple Weather as coordenadas da cidade atual ou escolhida, sem dados do guarda-roupa, fotos, ajustes do perfil ou histórico de looks. Se a localização não estiver disponível, o modo automático usa a última cidade salva ou Tóquio. Se o clima atual não estiver disponível, as sugestões do dia podem usar um clima padrão claramente identificado; previsões futuras indisponíveis não são inventadas. O Google Mobile Ads e a User Messaging Platform da Google também usam a rede para os anúncios de banner na parte inferior e o consentimento de privacidade. As solicitações de banner são ativadas somente quando o SDK de consentimento indica que os anúncios podem ser solicitados. Quando necessário, você pode reabrir suas escolhas de privacidade de publicidade em Ajustes.</p>
+
+      <h3>Como faço backup e restauração do guarda-roupa na versão 1.14?</h3>
+      <p>Abra a ação de PDF no Guarda-roupa. Exporte todas as peças ou uma categoria e salve o PDF original pelo painel de compartilhamento do sistema. Para recuperar peças, abra a mesma tela de PDF, escolha a ação de importar backup e selecione esse arquivo original. Revise a pré-visualização e confirme. Identificadores de peças já existentes são ignorados; a importação não substitui peças existentes.</p>
+      <p>O backup preserva os atributos das peças escolhidas, as notas, os identificadores e as imagens salvas, incluindo os arquivos de imagem originais quando existem. Ele não inclui contagens de usos, datas do último uso, histórico de uso, planos de look nem ajustes do perfil. Guarde separadamente o mais que você precisar. Exportar uma categoria não faz backup do resto do guarda-roupa.</p>
+      <p>Guarde o PDF original, não uma cópia impressa, digitalizada ou regravada. A recuperação exige os dados de backup do Closetory incorporados; catálogos anteriores só de visualização, inclusive o da versão 1.14 build 17, não são backups recuperáveis. Outras ferramentas de PDF podem remover esses dados mesmo quando as páginas visuais continuam parecendo corretas. Os PDFs não são criptografados e podem conter metadados de imagem, então escolha com cuidado onde salvá-los e para quem enviá-los.</p>
+      <p>As exportações têm o limite de 1.000 peças, 100 páginas e 25 MiB por PDF, com um limite à parte para os dados de backup incorporados. Guarda-roupas grandes ou arquivos de imagem podem atingir o limite antes. Divida um guarda-roupa grande por categorias. Se faltar uma imagem referenciada ou o limite for ultrapassado, a exportação é interrompida com um erro, em vez de omitir silenciosamente esses dados.</p>
+
+      <h3>Como importo sugestões de looks?</h3>
+      <p>Abra a ação de PDF em Looks do dia. A exportação do guarda-roupa inclui instruções para um PDF de looks com texto selecionável usando identificadores completos das peças. Se você optar por enviar esse PDF a outra pessoa ou a um serviço de IA, o compartilhamento é escolha sua; o aplicativo não chama esse serviço. Importe o PDF compatível resultante, revise os looks, associe os identificadores desconhecidos e salve. Como alternativa, você pode colar o formato de texto documentado ou uma lista de identificadores completos das peças. Layouts arbitrários e PDFs digitalizados não são compatíveis. Os planos salvos não marcam peças como usadas nem adicionam histórico de uso.</p>
+
+      <h3>Excluir o aplicativo também exclui um PDF exportado?</h3>
+      <p>As cópias salvas fora deste aplicativo, por exemplo no iCloud Drive, ou compartilhadas com outro aplicativo ou pessoa não são apagadas quando você exclui este aplicativo. Exclua-as ou gerencie-as naquele local ou com quem as recebeu. Remover uma peça do aplicativo não atualiza um PDF exportado antes.</p>
+
+      <h3>Como excluo os dados locais?</h3>
+      <p>Exclua os itens do guarda-roupa e o histórico dentro do aplicativo. Excluir o WardrobeApp remove do dispositivo os dados locais salvos por esta versão.</p>
+</article>
+
+
+
+<article class="card" id="italian" lang="it">
+      <div class="lang">Italiano</div>
+      <h2>Domande frequenti</h2>
+
+
+      <h3>Serve un account?</h3>
+      <p>No. WardrobeApp non richiede accessi né creazione di un account.</p>
+
+      <h3>Come aggiungo capi?</h3>
+      <p>Apri Armadio, tocca il pulsante di aggiunta e scatta una foto o scegli un’immagine con il PhotosPicker di sistema di Apple. L’accesso alla fotocamera viene richiesto solo se scegli di scattare una foto. Il PhotosPicker non richiede l’accesso completo alla libreria fotografica.</p>
+
+      <h3>Posso modificare le informazioni dei capi?</h3>
+      <p>Sì. Puoi modificare a mano i dettagli dei capi salvati, come categoria, colore, stagione, stile e note.</p>
+
+      <h3>Dove sono archiviati i dati del mio armadio e le immagini?</h3>
+      <p>Sono archiviati nell’archiviazione locale dell’app sul dispositivo. WardrobeApp non carica automaticamente i dati dell’armadio né le immagini dei capi e non offre sincronizzazione cloud. Nella versione 1.14 puoi scegliere di salvare o condividere un backup PDF.</p>
+
+      <h3>Come funzionano i suggerimenti di outfit?</h3>
+      <p>Dopo aver salvato il profilo e gli elementi dell’armadio richiesti, WardrobeApp può mostrare da 1 a 3 suggerimenti di outfit dal tuo armadio locale, con un motivo semplice per ciascun suggerimento.</p>
+
+      <h3>Perché WardrobeApp usa la rete?</h3>
+      <p>Nella modalità città automatica, l’app richiede l’accesso alla posizione durante l’uso. Dopo il permesso, usa i servizi di localizzazione e geocodifica inversa di Apple per determinare la tua città. Salva localmente le coordinate arrotondate a due cifre decimali e le usa per il meteo. In alternativa puoi selezionare una città a mano; anche la ricerca manuale della città usa il servizio di geocodifica di Apple. L’app invia via rete ad Apple Weather le coordinate della città attuale o scelta, senza dati dell’armadio, foto, impostazioni del profilo o cronologia degli outfit. Se la posizione non è disponibile, la modalità automatica usa l’ultima città salvata o Tokyo. Se il meteo attuale non è disponibile, i suggerimenti di oggi possono usare un meteo predefinito chiaramente indicato; le previsioni future non disponibili non vengono inventate. Google Mobile Ads e la User Messaging Platform di Google usano la rete anche per i banner pubblicitari in basso e per il consenso sulla privacy. Le richieste di banner sono attivate solo quando l’SDK del consenso indica che è possibile richiedere annunci. Quando serve, puoi riaprire le scelte sulla privacy pubblicitaria in Impostazioni.</p>
+
+      <h3>Come eseguo il backup e il ripristino dell’armadio nella versione 1.14?</h3>
+      <p>Apri l’azione PDF in Armadio. Esporta tutti i capi o una categoria, poi salva il PDF originale con la finestra di condivisione di sistema. Per recuperare i capi, apri la stessa schermata PDF, scegli l’azione di importazione del backup e seleziona quel file originale. Controlla l’anteprima e conferma. Gli identificatori dei capi già esistenti vengono saltati; l’importazione non sostituisce i capi esistenti.</p>
+      <p>Il backup conserva gli attributi dei capi selezionati, le note, gli identificatori e le immagini salvate, inclusi i file immagine originali quando presenti. Non include conteggi degli utilizzi, date dell’ultimo utilizzo, cronologia degli utilizzi, piani di outfit né impostazioni del profilo. Conserva separatamente tutto ciò che ti serve altrove. Esportare una categoria non equivale a fare il backup di tutto l’armadio.</p>
+      <p>Conserva il PDF originale, non una copia stampata, scansionata o salvata di nuovo. Il ripristino richiede i dati di backup di Closetory incorporati; i cataloghi precedenti solo visivi, incluso quello della versione 1.14 build 17, non sono backup ripristinabili. Altri strumenti PDF possono rimuovere quei dati anche se le pagine visibili sembrano ancora corrette. I PDF non sono crittografati e possono contenere metadati delle immagini: scegli con attenzione dove salvarli e a chi inviarli.</p>
+      <p>Le esportazioni sono limitate a 1.000 capi, 100 pagine e 25 MiB per PDF, con un limite separato per i dati di backup incorporati. Un armadio ampio o file immagine di grandi dimensioni possono raggiungere prima il limite. Dividi un armadio ampio per categorie. Se manca un’immagine referenziata o il limite viene superato, l’esportazione si interrompe con un errore invece di omettere silenziosamente quei dati.</p>
+
+      <h3>Come importo i suggerimenti di outfit?</h3>
+      <p>Apri l’azione PDF in Outfit del giorno. L’esportazione dell’armadio include le istruzioni per un PDF di outfit con testo selezionabile che usa identificatori completi dei capi. Se scegli di inviare quel PDF a un’altra persona o a un servizio di IA, la condivisione è una tua decisione; l’app non chiama quel servizio. Importa il PDF supportato ottenuto, rivedi gli outfit, abbina gli identificatori sconosciuti e salva. In alternativa puoi incollare il formato di testo documentato o un elenco di identificatori completi dei capi. Layout arbitrari e PDF scansionati non sono supportati. I piani salvati non segnalano i capi come indossati né aggiungono cronologia degli utilizzi.</p>
+
+      <h3>Eliminando l’app viene eliminato anche un PDF esportato?</h3>
+      <p>Le copie salvate al di fuori di quest’app, ad esempio in iCloud Drive, o condivise con un’altra app o persona non vengono eliminate quando elimini quest’app. Eliminale o gestiscile in quel punto o presso chi le ha ricevute. Rimuovere un capo dall’app non aggiorna un PDF esportato in precedenza.</p>
+
+      <h3>Come elimino i dati locali?</h3>
+      <p>Elimina gli elementi dell’armadio e la cronologia nell’app. Eliminando WardrobeApp vengono rimossi dal dispositivo i dati locali salvati da questa versione.</p>
+</article>
+
+
+
+<article class="card" id="thai" lang="th">
+      <div class="lang">ไทย</div>
+      <h2>คำถามที่พบบ่อย</h2>
+
+
+      <h3>ต้องมีบัญชีไหม</h3>
+      <p>ไม่ต้อง WardrobeApp ไม่ขอเข้าสู่ระบบหรือให้สร้างบัญชี</p>
+
+      <h3>เพิ่มเสื้อผ้าอย่างไร</h3>
+      <p>เปิดตู้เสื้อผ้า แล้วแตะปุ่มเพิ่ม จากนั้นถ่ายรูปหรือเลือกภาพด้วย PhotosPicker ของระบบจาก Apple การขอสิทธิ์กล้องจะเกิดขึ้นเมื่อคุณเลือกถ่ายรูปเท่านั้น PhotosPicker ไม่ต้องใช้สิทธิ์เข้าถึงคลังรูปภาพทั้งหมด</p>
+
+      <h3>แก้ไขข้อมูลเสื้อผ้าได้ไหม</h3>
+      <p>ได้ คุณสามารถแก้ไขรายละเอียดของเสื้อผ้าที่บันทึกไว้ด้วยตนเองได้ เช่น หมวดหมู่ สี ฤดูกาล สไตล์ และบันทึกหมายเหตุ</p>
+
+      <h3>ข้อมูลตู้เสื้อผ้าและรูปภาพเก็บไว้ที่ไหน</h3>
+      <p>เก็บไว้ในพื้นที่เก็บข้อมูลภายในเครื่องของแอปบนอุปกรณ์ของคุณ WardrobeApp ไม่อัปโหลดข้อมูลตู้เสื้อผ้าหรือรูปภาพเสื้อผ้าโดยอัตโนมัติ และไม่ให้บริการซิงค์ผ่านคลาวด์ ในเวอร์ชัน 1.14 คุณสามารถเลือกบันทึกหรือแชร์ข้อมูลสำรองแบบ PDF ได้</p>
+
+      <h3>การแนะนำชุดทำงานอย่างไร</h3>
+      <p>หลังจากบันทึกโปรไฟล์และรายการในตู้เสื้อผ้าที่จำเป็นแล้ว WardrobeApp สามารถแนะนำชุดจากตู้เสื้อผ้าในเครื่องของคุณได้ 1 ถึง 3 ชุด พร้อมเหตุผลแบบง่ายของแต่ละชุด</p>
+
+      <h3>ทำไม WardrobeApp ถึงใช้เครือข่าย</h3>
+      <p>ในโหมดเลือกเมืองอัตโนมัติ แอปจะขอสิทธิ์เข้าถึงตำแหน่งระหว่างใช้งาน เมื่อได้รับอนุญาตแล้วจะใช้บริการตำแหน่งและการแปลงพิกัดย้อนกลับของ Apple เพื่อกำหนดเมืองของคุณ โดยเก็บพิกัดที่ปัดเป็นทศนิยมสองตำแหน่งไว้ในเครื่องและใช้กับข้อมูลสภาพอากาศ คุณเลือกเมืองเองได้เช่นกัน การค้นหาเมืองแบบกำหนดเองก็ใช้บริการจัดตำแหน่งเมืองของ Apple เช่นกัน แอปจะส่งพิกัดของเมืองปัจจุบันหรือเมืองที่เลือกไปยัง Apple Weather ผ่านเครือข่าย โดยไม่แนบข้อมูลตู้เสื้อผ้า รูปภาพ การตั้งค่าโปรไฟล์ หรือประวัติการใส่ชุด หากไม่สามารถระบุตำแหน่งได้ โหมดอัตโนมัติจะใช้เมืองที่บันทึกไว้ล่าสุดหรือโตเกียว หากไม่สามารถดึงสภาพอากาศปัจจุบันได้ คำแนะนำของวันอาจใช้ค่าสภาพอากาศเริ่มต้นซึ่งระบุไว้อย่างชัดเจน จะไม่แต่งค่าพยากรณ์ในอนาคตที่ดึงไม่ได้ขึ้นมา Google Mobile Ads และ User Messaging Platform ของ Google ใช้เครือข่ายสำหรับโฆษณาแบบแบนเนอร์ด้านล่างและระบบความยินยอมด้านความเป็นส่วนตัวด้วย คำขอแบนเนอร์จะเปิดใช้เมื่อ SDK ความยินยอมแจ้งว่าขอโฆษณาได้เท่านั้น เมื่อจำเป็น คุณสามารถเปิดเลือกความเป็นส่วนตัวด้านโฆษณาได้อีกครั้งจากการตั้งค่า</p>
+
+      <h3>สำรองและกู้คืนตู้เสื้อผ้าในเวอร์ชัน 1.14ได้อย่างไร</h3>
+      <p>เปิดเมนู PDF ในตู้เสื้อผ้า ส่งออกเสื้อผ้าทั้งหมดหรือหนึ่งหมวดหมู่ แล้วบันทึกไฟล์ PDF เดิมด้วยแผงแชร์ของระบบ หากต้องการกู้คืนเสื้อผ้า ให้เปิดหน้าจอ PDF เดิม เลือกนำเข้าข้อมูลสำรอง แล้วเลือกไฟล์เดิมนั้น ตรวจสอบตัวอย่างก่อนยืนยัน รายการที่มีรหัสระบุอยู่แล้วจะถูกข้าม และการนำเข้าจะไม่แทนที่เสื้อผ้าที่มีอยู่</p>
+      <p>ข้อมูลสำรองจะเก็บคุณสมบัติของเสื้อผ้าที่เลือก บันทึกหมายเหตุ รหัสระบุ และรูปภาพที่บันทึกไว้ รวมถึงไฟล์รูปภาพต้นฉบับหากมีอยู่ แต่ไม่รวมจำนวนครั้งที่ใส่ วันที่ใส่ล่าสุด ประวัติการใส่ แผนการแต่งชุด และการตั้งค่าโปรไฟล์ สิ่งอื่นที่ต้องการเก็บให้แยกสำรองเอง การส่งออกหนึ่งหมวดหมู่ไม่ใช่การสำรองตู้เสื้อผ้าทั้งหมด</p>
+      <p>ให้เก็บไฟล์ PDF ต้นฉบับไว้ ไม่ใช่สำเนาที่พิมพ์ สำเนาที่สแกน หรือสำเนาที่บันทึกซ้ำ การกู้คืนต้องอาศัยข้อมูลสำรอง Closetory ที่ฝังอยู่ในไฟล์ แคตตาล็อกแบบดูอย่างเดียวรุ่นเก่า รวมถึงเวอร์ชัน 1.14 บิลด์ 17 ไม่ใช่ข้อมูลสำรองที่กู้คืนได้ เครื่องมือ PDF อื่นอาจลบข้อมูลนั้นออกแม้หน้าตาที่มองเห็นจะยังถูกต้องอยู่ ไฟล์ PDF ไม่ได้เข้ารหัสและอาจมีข้อมูลกำกับของรูปภาพ จึงควรเลือกตำแหน่งจัดเก็บและผู้รับอย่างรอบคอบ</p>
+      <p>การส่งออกถูกจำกัดที่เสื้อผ้า 1,000 ชิ้น 100 หน้า และ 25 MiB ต่อไฟล์ PDF โดยข้อมูลสำรองที่ฝังไว้มีขีดจำกัดแยกต่างหาก ตู้เสื้อผ้าขนาดใหญ่หรือไฟล์รูปภาพอาจถึงขีดจำกัดได้เร็วขึ้น ให้แยกส่งออกตามหมวดหมู่หากตู้เสื้อผ้าใหญ่ หากไม่พบรูปภาพที่ถูกอ้างถึงหรือเกินขีดจำกัด การส่งออกจะหยุดพร้อมแจ้งข้อผิดพลาด แทนที่จะข้ามข้อมูลนั้นเงียบ ๆ</p>
+
+      <h3>นำเข้าคำแนะนำชุดได้อย่างไร</h3>
+      <p>เปิดเมนู PDF ในชุดวันนี้ ไฟล์ส่งออกของตู้เสื้อผ้าจะมีคำแนะนำสำหรับสร้าง PDF ชุดที่เลือกข้อความได้ โดยใช้รหัสระบุเสื้อผ้าแบบเต็ม หากคุณเลือกส่ง PDF นั้นให้คนอื่นหรือบริการ AI การแชร์เป็นสิทธิ์ของคุณเอง แอปจะไม่เรียกบริการนั้นเอง ให้นำเข้าไฟล์ PDF ที่ได้ซึ่งรองรับ ตรวจดูชุด จับคู่รหัสที่ไม่รู้จัก แล้วบันทึก ทางเลือกอื่นคือวางรูปแบบข้อความตามที่ระบุไว้หรือรายการรหัสระบุเสื้อผ้าแบบเต็ม ไม่รองรับเลย์เอาต์อิสระหรือ PDF ที่สแกนมา แผนบันทึกไว้จะไม่ทำเครื่องหมายว่าใส่เสื้อผ้าแล้วและไม่เพิ่มประวัติการใส่</p>
+
+      <h3>ลบแอปแล้ว PDF ที่ส่งออกจะถูกลบด้วยไหม</h3>
+      <p>สำเนาที่บันทึกไว้นอกแอปนี้ เช่นใน iCloud Drive หรือที่แชร์ให้แอปอื่นและบุคคลอื่น จะไม่ถูกลบไปด้วยเมื่อลบแอปนี้ ให้ลบหรือจัดการ ณ ตำแหน่งนั้นหรือกับผู้ที่ได้รับ การลบเสื้อผ้าออกจากแอปจะไม่อัปเดต PDF ที่ส่งออกไว้ก่อนหน้า</p>
+
+      <h3>ลบข้อมูลในเครื่องได้อย่างไร</h3>
+      <p>ลบรายการในตู้เสื้อผ้าและประวัติออกจากในแอป เมื่อลบ WardrobeApp ข้อมูลในเครื่องที่เวอร์ชันนี้เก็บไว้จะถูกลบออกจากอุปกรณ์ด้วย</p>
+</article>
+
+</main>
 
   <footer class="wrap">WardrobeApp Support</footer>
 </body>
