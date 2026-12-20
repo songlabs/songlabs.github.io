@@ -14,7 +14,7 @@
 <body>
 <header>
   <h1>PanPanDiet</h1>
-  <nav><a href="#ja">日本語</a><a lang="en" href="#en">English</a><a lang="zh-Hans" href="#zh-Hans">简体中文</a></nav>
+  <nav><a href="#ja">日本語</a><a lang="zh-Hans" href="#zh-Hans">简体中文</a><a lang="zh-Hant" href="#zh-Hant">繁體中文</a><a lang="en" href="#en">English</a><a lang="ko" href="#ko">한국어</a><a lang="es" href="#es">Español</a><a lang="es-MX" href="#es-MX">Español (México)</a><a lang="de" href="#de">Deutsch</a><a lang="fr" href="#fr">Français</a><a lang="pt-BR" href="#pt-BR">Português (Brasil)</a><a lang="it" href="#it">Italiano</a><a lang="th" href="#th">ไทย</a></nav>
 </header>
 <main>
   <section id="ja" lang="ja">
@@ -31,29 +31,12 @@
       <dd>食事の横のごみ箱をタップして確定すると、その記録と添付写真を削除できます。端末内の全記録はアプリを削除して消去します。健康データは「ヘルスケア」で管理します。</dd>
       <dt>言語を変えるには？</dt>
       <dd>「今日」の歯車から言語設定を開き、言語を選ぶかシステム設定に合わせてください。</dd>
+      <dt>記録をバックアップ・復元するには？</dt>
+      <dd>「設定」で「バックアップ」をタップすると、すぐにバックアップできます。アプリは毎日自動で1回バックアップします。最新のバックアップ1件のみを保持し、新しいバックアップは古いものを上書きします。「バックアップを復元」をタップして確認すると、そのバックアップを復元します。復元前に現在の記録をバックアップします。バックアップには日記のみが含まれ、写真は含まれません。</dd>
     </dl>
     <p>料理画像はイメージで、カロリーは推定値です。医療・栄養に関する助言ではありません。</p>
     <p>お問い合わせ：<a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。写真や健康情報は送らず、iOS のバージョンと操作手順をお知らせください。</p>
     <a href="privacy.html#ja">プライバシーポリシー</a>
-  </section>
-  <section id="en" lang="en">
-    <h2>Technical support</h2>
-    <p>PanPanDiet is a free iPhone food diary for logging meals and reviewing calorie intake and weight trends. No account is required.</p>
-    <dl>
-      <dt>Where are my meal photos processed?</dt>
-      <dd>Recognition runs on your iPhone. The app never sends photos off the device. If recognition is unavailable or misses a food, search for it, check the portion and log it manually.</dd>
-      <dt>Do I have to allow Health access?</dt>
-      <dd>No. You can log meals without it. To connect, tap the gear and request read access. Change permissions in the Health app. We don’t set weight-loss targets for known minors.</dd>
-      <dt>Why hasn’t my widget or Apple Watch updated?</dt>
-      <dd>Open PanPanDiet on your iPhone and check today’s entries. Widgets use a local summary. For Apple Watch, check that the watch is paired and the app is installed. Updates can take time.</dd>
-      <dt>How do I delete my data?</dt>
-      <dd>Tap the trash icon beside a meal and confirm to remove the entry and attached photo. Delete the app to clear its local diary. Manage Health data in the Health app.</dd>
-      <dt>How do I change the language?</dt>
-      <dd>Tap the gear on Today, open the language setting and choose a language or follow the system setting.</dd>
-    </dl>
-    <p>Dish images are illustrative and calories are estimates. The app does not provide medical or nutritional advice.</p>
-    <p>Contact <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a> with your iOS version and steps to reproduce the issue. Please leave out photos and health information.</p>
-    <a href="privacy.html#en">Privacy policy</a>
   </section>
   <section id="zh-Hans" lang="zh-Hans">
     <h2>技术支持</h2>
@@ -69,10 +52,222 @@
       <dd>点餐食旁的垃圾桶并确认，即可删除该记录和所附照片。删除 App 可清除本机日记。健康数据请在“健康”App 中管理。</dd>
       <dt>如何切换语言？</dt>
       <dd>点“今天”页的齿轮，在“应用语言”中选择所需语言或“跟随系统”。</dd>
+      <dt>如何备份和恢复记录？</dt>
+      <dd>在「设置」中点「备份」可立即备份；应用每天自动备份一次。只保留最新一份备份，新备份会覆盖旧备份。点「恢复备份」并确认后恢复该备份，恢复前会先备份当前记录。备份只含日记，不含照片。</dd>
     </dl>
     <p>餐图为示意图，热量为估算值，不构成医疗或营养建议。</p>
     <p>联系邮箱：<a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。请说明 iOS 版本和复现步骤，无需发送照片或健康信息。</p>
     <a href="privacy.html#zh-Hans">隐私政策</a>
+  </section>
+  <section id="zh-Hant" lang="zh-Hant">
+    <h2>技術支援</h2>
+    <p>PanPanDiet 是一款免費的 iPhone 飲食日記，用來記錄餐點、查看熱量攝取和體重趨勢，無需註冊帳號。</p>
+    <dl>
+      <dt>餐點照片在哪裡處理？</dt>
+      <dd>識別在 iPhone 本機進行，應用程式不會將照片傳出裝置。識別不可用或結果不準確時，可以手動搜尋食品，核對份量後記錄。</dd>
+      <dt>必須授權讀取健康資料嗎？</dt>
+      <dd>不用授權也能記錄餐點。需要連接時，點齒輪並要求讀取權限。可在「健康」App 調整權限。已知未成年時不生成減重預算。</dd>
+      <dt>小工具或 Apple Watch 沒有更新怎麼辦？</dt>
+      <dd>在 iPhone 上開啟 PanPanDiet，確認今天的記錄。小工具讀取本機摘要。請確認 Apple Watch 已配對並安裝手錶 App。更新可能需要一些時間。</dd>
+      <dt>如何刪除資料？</dt>
+      <dd>點餐點旁的垃圾桶並確認，即可刪除該記錄和所附照片。刪除 App 可清除本機日記。健康資料請在「健康」App 中管理。</dd>
+      <dt>如何切換語言？</dt>
+      <dd>點「今天」頁的齒輪，在「App 語言」中選擇所需語言或「跟隨系統」。</dd>
+      <dt>如何備份和回復記錄？</dt>
+      <dd>在「設定」中點「備份」可立即備份；應用程式每天自動備份一次。僅保留最新一份備份，新備份會覆蓋舊備份。點「回復備份」並確認後回復該備份，回復前會先備份目前記錄。備份只含日記，不含照片。</dd>
+    </dl>
+    <p>餐圖為示意圖，熱量為估算值，應用程式不提供醫療或營養建議。</p>
+    <p>聯絡信箱：<a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>。請說明 iOS 版本和複現步驟，無需發送照片或健康資訊。</p>
+    <a href="privacy.html#zh-Hant">隱私權政策</a>
+  </section>
+  <section id="en" lang="en">
+    <h2>Technical support</h2>
+    <p>PanPanDiet is a free iPhone food diary for logging meals and reviewing calorie intake and weight trends. No account is required.</p>
+    <dl>
+      <dt>Where are my meal photos processed?</dt>
+      <dd>Recognition runs on your iPhone. The app never sends photos off the device. If recognition is unavailable or misses a food, search for it, check the portion and log it manually.</dd>
+      <dt>Do I have to allow Health access?</dt>
+      <dd>No. You can log meals without it. To connect, tap the gear and request read access. Change permissions in the Health app. We don’t set weight-loss targets for known minors.</dd>
+      <dt>Why hasn’t my widget or Apple Watch updated?</dt>
+      <dd>Open PanPanDiet on your iPhone and check today’s entries. Widgets use a local summary. For Apple Watch, check that the watch is paired and the app is installed. Updates can take time.</dd>
+      <dt>How do I delete my data?</dt>
+      <dd>Tap the trash icon beside a meal and confirm to remove the entry and attached photo. Delete the app to clear its local diary. Manage Health data in the Health app.</dd>
+      <dt>How do I change the language?</dt>
+      <dd>Tap the gear on Today, open the language setting and choose a language or follow the system setting.</dd>
+      <dt>How do I back up and restore my records?</dt>
+      <dd>In Settings, tap Back up to create a backup immediately; the app also backs up automatically once a day. Only the most recent backup is kept, and a new backup overwrites the old one. Tap Restore backup and confirm to restore that backup; your current records are backed up first. Backups contain the diary only, not photos.</dd>
+    </dl>
+    <p>Dish images are illustrative and calories are estimates. The app does not provide medical or nutritional advice.</p>
+    <p>Contact <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a> with your iOS version and steps to reproduce the issue. Please leave out photos and health information.</p>
+    <a href="privacy.html#en">Privacy policy</a>
+  </section>
+  <section id="ko" lang="ko">
+    <h2>기술 지원</h2>
+    <p>PanPanDiet은 식사 기록과 칼로리 섭취 및 체중 추세를 확인할 수 있는 무료 iPhone 식이 일기입니다. 계정이 필요하지 않습니다.</p>
+    <dl>
+      <dt>식사 사진은 어디서 처리되나요?</dt>
+      <dd>인식은 iPhone에서 진행되며 앱은 사진을 기기 밖으로 보내지 않습니다. 인식을 사용할 수 없거나 음식을 찾지 못하는 경우 음식을 검색하고 분량을 확인한 후 직접 기록할 수 있습니다.</dd>
+      <dt>건강 접근 권한을 허용해야 하나요?</dt>
+      <dd>아니요. 권한 없이도 식사를 기록할 수 있습니다. 연결하려면 톱니바퀴를 탭하고 읽기 권한을 요청하세요. 권한은 건강 앱에서 변경할 수 있습니다. 알려진 미성년자에게는 체중 감량용 칼로리 목표를 제공하지 않습니다.</dd>
+      <dt>위젯이나 Apple Watch가 업데이트되지 않나요?</dt>
+      <dd>iPhone에서 PanPanDiet을 열고 오늘의 기록을 확인하세요. 위젯은 기기의 요약을 사용합니다. Apple Watch는 페어링 상태와 앱 설치 여부를 확인하세요. 반영되는 데 시간이 걸릴 수 있습니다.</dd>
+      <dt>데이터를 어떻게 삭제하나요?</dt>
+      <dd>식사 옆의 휴지통을 탭하고 확인하면 해당 기록과 첨부 사진이 삭제됩니다. 앱을 삭제하면 기기의 일기가 지워집니다. 건강 데이터는 건강 앱에서 관리하세요.</dd>
+      <dt>언어는 어떻게 변경하나요?</dt>
+      <dd>"오늘"의 톱니바퀴를 탭하고 앱 언어 설정을 열어 언어를 선택하거나 시스템 설정에 맞추세요.</dd>
+      <dt>기록을 어떻게 백업하고 복원하나요?</dt>
+      <dd>"설정"에서 "백업"을 탭하면 즉시 백업할 수 있고, 앱은 매일 자동으로 한 번 백업합니다. 최신 백업 한 부만 유지하며 새 백업이 이전 백업을 덮습니다. "백업 복원"을 탭하고 확인하면 해당 백업을 복원하며, 복원 전에 현재 기록을 먼저 백업합니다. 백업에는 일지만 포함되고 사진은 포함되지 않습니다.</dd>
+    </dl>
+    <p>요리 이미지는 예시이며 칼로리는 추정치입니다. 이 앱은 의학적 또는 영양학적 조언을 제공하지 않습니다.</p>
+    <p>문의: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>. iOS 버전과 문제 재현 절차를 알려주세요. 사진이나 건강 정보는 보내지 마세요.</p>
+    <a href="privacy.html#ko">개인정보 처리방침</a>
+  </section>
+  <section id="es" lang="es">
+    <h2>Soporte técnico</h2>
+    <p>PanPanDiet es un diario de comidas gratuito para iPhone con el que registrar tus comidas y revisar tu ingesta de calorías y las tendencias de peso. No requiere cuenta.</p>
+    <dl>
+      <dt>¿Dónde se procesan las fotos de mis comidas?</dt>
+      <dd>El reconocimiento se ejecuta en tu iPhone. La app nunca envía fotos fuera del dispositivo. Si el reconocimiento no está disponible o no identifica un alimento, búscalo, comprueba la cantidad y regístralo manualmente.</dd>
+      <dt>¿Es obligatorio permitir el acceso a Salud?</dt>
+      <dd>No. Puedes registrar comidas sin ese permiso. Para conectar, toca el engranaje y solicita el acceso de lectura. Cambia los permisos en la app Salud. No establecemos objetivos de pérdida de peso para menores conocidos.</dd>
+      <dt>¿Por qué no se ha actualizado mi widget o mi Apple Watch?</dt>
+      <dd>Abre PanPanDiet en tu iPhone y revisa los registros de hoy. Los widgets usan un resumen local. Para Apple Watch, comprueba que el reloj esté emparejado y la app instalada. Las actualizaciones pueden tardar.</dd>
+      <dt>¿Cómo elimino mis datos?</dt>
+      <dd>Toca el icono de basura junto a una comida y confirma para eliminar el registro y la foto adjunta. Elimina la app para borrar su diario local. Gestiona los datos de salud en la app Salud.</dd>
+      <dt>¿Cómo cambio el idioma?</dt>
+      <dd>Toca el engranaje en Hoy, abre la configuración de idioma y elige un idioma o sigue la configuración del sistema.</dd>
+      <dt>¿Cómo hago copias de seguridad y restauro mis registros?</dt>
+      <dd>En Ajustes, toca Copia de seguridad para hacer una copia de inmediato; la app también hace una copia automática una vez al día. Solo se conserva la copia más reciente y una nueva sobrescribe la anterior. Toca Restaurar copia y confirma para restaurarla; antes de restaurar se guarda una copia de los registros actuales. La copia incluye solo el diario, no las fotos.</dd>
+    </dl>
+    <p>Las imágenes de los platos son ilustrativas y las calorías son estimaciones. La app no ofrece asesoramiento médico ni nutricional.</p>
+    <p>Contacto: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>. Indica tu versión de iOS y los pasos para reproducir el problema. No envíes fotos ni información de salud.</p>
+    <a href="privacy.html#es">Política de privacidad</a>
+  </section>
+  <section id="es-MX" lang="es-MX">
+    <h2>Soporte técnico</h2>
+    <p>PanPanDiet es un diario de comidas gratuito para iPhone para registrar tus comidas y revisar tu ingesta de calorías y las tendencias de peso. No requiere cuenta.</p>
+    <dl>
+      <dt>¿Dónde se procesan las fotos de mis comidas?</dt>
+      <dd>El reconocimiento se realiza en tu iPhone. La app nunca envía fotos fuera del dispositivo. Si el reconocimiento no está disponible o no encuentra un alimento, búscalo, revisa la porción y regístralo manualmente.</dd>
+      <dt>¿Es obligatorio permitir el acceso a Salud?</dt>
+      <dd>No. Puedes registrar comidas sin ese permiso. Para conectar, toca el engranaje y solicita el acceso de lectura. Cambia los permisos en la app Salud. No establecemos metas de pérdida de peso para menores conocidos.</dd>
+      <dt>¿Por qué no se actualizan mi widget o mi Apple Watch?</dt>
+      <dd>Abre PanPanDiet en tu iPhone y revisa los registros de hoy. Los widgets usan un resumen local. Para Apple Watch, verifica que el reloj esté emparejado y la app instalada. Las actualizaciones pueden tardar un rato.</dd>
+      <dt>¿Cómo elimino mis datos?</dt>
+      <dd>Toca el ícono de la papelera junto a una comida y confirma para eliminar el registro y la foto adjunta. Borra la app para eliminar su diario local. Administra los datos de salud en la app Salud.</dd>
+      <dt>¿Cómo cambio el idioma?</dt>
+      <dd>Toca el engranaje en Hoy, abre la configuración de idioma y elige un idioma o sigue la del sistema.</dd>
+      <dt>¿Cómo respaldo y restauro mis registros?</dt>
+      <dd>En Ajustes, toca Copia de seguridad para guardar una copia al instante; la app también hace una copia automática una vez al día. Solo se conserva el respaldo más reciente y uno nuevo sobrescribe al anterior. Toca Restaurar copia y confirma para restaurarlo; antes de restaurar se guarda una copia de los registros actuales. El respaldo incluye solo el diario, no las fotos.</dd>
+    </dl>
+    <p>Las imágenes de los platillos son ilustrativas y las calorías son estimaciones. La app no da consejos médicos ni de nutrición.</p>
+    <p>Contacto: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>. Indica tu versión de iOS y los pasos para reproducir el problema. No envíes fotos ni información de salud.</p>
+    <a href="privacy.html#es-MX">Política de privacidad</a>
+  </section>
+  <section id="de" lang="de">
+    <h2>Technischer Support</h2>
+    <p>PanPanDiet ist ein kostenloses iPhone-Ernährungstagebuch zum Protokollieren von Mahlzeiten und zum Überprüfen der Kalorienaufnahme und der Gewichtsverläufe. Ein Konto ist nicht erforderlich.</p>
+    <dl>
+      <dt>Wo werden meine Essensfotos verarbeitet?</dt>
+      <dd>Die Erkennung läuft auf deinem iPhone. Die App sendet keine Fotos von deinem Gerät. Ist die Erkennung nicht verfügbar oder wird ein Lebensmittel nicht erkannt, suche es, prüfe die Portion und protokolliere es manuell.</dd>
+      <dt>Muss ich den Zugriff auf Health erlauben?</dt>
+      <dd>Nein. Du kannst Mahlzeiten auch ohne protokollieren. Für die Verbindung tippe auf das Zahnrad und bitte um Lesezugriff. Ändere Berechtigungen in der Health-App. Wir setzen für bekannte Minderjährige keine Kalorienziele zum Abnehmen fest.</dd>
+      <dt>Warum haben sich mein Widget oder meine Apple Watch nicht aktualisiert?</dt>
+      <dd>Öffne PanPanDiet auf deinem iPhone und prüfe die Einträge von heute. Widgets nutzen eine lokale Zusammenfassung. Prüfe bei der Apple Watch, ob sie gekoppelt ist und die App installiert ist. Aktualisierungen können etwas dauern.</dd>
+      <dt>Wie lösche ich meine Daten?</dt>
+      <dd>Tippe neben einer Mahlzeit auf das Papierkorb-Symbol und bestätige, um den Eintrag und das angehängte Foto zu löschen. Lösche die App, um ihr lokales Tagebuch zu leeren. Verwalte Health-Daten in der Health-App.</dd>
+      <dt>Wie ändere ich die Sprache?</dt>
+      <dd>Tippe auf das Zahnrad auf „Heute“, öffne die App-Spracheinstellung und wähle eine Sprache oder folge der Systemsprache.</dd>
+      <dt>Wie sichere ich meine Einträge und stelle sie wieder her?</dt>
+      <dd>In den Einstellungen auf „Sichern“ tippen, um sofort eine Sicherung zu erstellen; die App sichert zusätzlich einmal täglich automatisch. Es wird nur die neueste Sicherung aufbewahrt, eine neue überschreibt die alte. Auf „Sicherung wiederherstellen“ tippen und bestätigen, um diese Sicherung wiederherzustellen; zuvor werden die aktuellen Einträge gesichert. Die Sicherung enthält nur das Tagebuch, keine Fotos.</dd>
+    </dl>
+    <p>Die Bilder der Gerichte sind Illustrationen und Kalorien sind Schätzungen. Die App bietet keine medizinische oder ernährungswissenschaftliche Beratung.</p>
+    <p>Kontakt: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>. Nenne deine iOS-Version und die Schritte zur Reproduktion des Problems. Bitte ohne Fotos und Gesundheitsinformationen.</p>
+    <a href="privacy.html#de">Datenschutzerklärung</a>
+  </section>
+  <section id="fr" lang="fr">
+    <h2>Assistance technique</h2>
+    <p>PanPanDiet est un journal alimentaire gratuit pour iPhone qui permet de noter vos repas et de consulter vos apports caloriques et vos tendances de poids. Aucun compte n’est requis.</p>
+    <dl>
+      <dt>Où mes photos de repas sont-elles traitées ?</dt>
+      <dd>La reconnaissance s’exécute sur votre iPhone. L’app n’envoie jamais de photos hors de l’appareil. Si la reconnaissance est indisponible ou ne trouve pas un aliment, cherchez-le, vérifiez la portion et notez-le manuellement.</dd>
+      <dt>Faut-il autoriser l’accès à Santé ?</dt>
+      <dd>Non. Vous pouvez noter vos repas sans cet accès. Pour connecter, touchez l’engrenage et demandez l’accès en lecture. Modifiez les autorisations dans l’app Santé. Nous ne fixons pas d’objectifs de perte de poids pour les mineurs connus.</dd>
+      <dt>Pourquoi mes widgets ou mon Apple Watch ne se mettent-ils pas à jour ?</dt>
+      <dd>Ouvrez PanPanDiet sur votre iPhone et vérifiez les entrées du jour. Les widgets utilisent un récapitulatif local. Pour Apple Watch, vérifiez que la montre est associée et que l’app est installée. Les mises à jour peuvent prendre du temps.</dd>
+      <dt>Comment supprimer mes données ?</dt>
+      <dd>Touchez l’icône corbeille à côté d’un repas et confirmez pour supprimer l’entrée et la photo jointe. Supprimez l’app pour effacer son journal local. Gérez les données de santé dans l’app Santé.</dd>
+      <dt>Comment changer la langue ?</dt>
+      <dd>Touchez l’engrenage sur Aujourd’hui, ouvrez la langue de l’app et choisissez une langue ou suivez la langue du système.</dd>
+      <dt>Comment sauvegarder et restaurer mes données ?</dt>
+      <dd>Dans Réglages, touchez « Sauvegarder » pour sauvegarder immédiatement ; l’app effectue aussi une sauvegarde automatique une fois par jour. Seule la sauvegarde la plus récente est conservée, une nouvelle remplace l’ancienne. Touchez « Restaurer une sauvegarde » et confirmez pour restaurer cette sauvegarde ; les données actuelles sont sauvegardées avant la restauration. La sauvegarde ne contient que le journal, pas les photos.</dd>
+    </dl>
+    <p>Les images des plats sont illustratives et les calories sont des estimations. L’app ne fournit pas de conseils médicaux ou nutritionnels.</p>
+    <p>Contact : <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>. Indiquez votre version d’iOS et les étapes pour reproduire le problème. Merci de ne pas envoyer de photos ni d’informations de santé.</p>
+    <a href="privacy.html#fr">Politique de confidentialité</a>
+  </section>
+  <section id="pt-BR" lang="pt-BR">
+    <h2>Suporte técnico</h2>
+    <p>O PanPanDiet é um diário alimentar gratuito para iPhone para registrar refeições e acompanhar a ingestão de calorias e as tendências de peso. Não requer conta.</p>
+    <dl>
+      <dt>Onde minhas fotos de refeições são processadas?</dt>
+      <dd>O reconhecimento roda no seu iPhone. O app nunca envia fotos para fora do aparelho. Se o reconhecimento não estiver disponível ou não encontrar um alimento, pesquise, verifique a porção e registre manualmente.</dd>
+      <dt>Preciso permitir o acesso à Saúde?</dt>
+      <dd>Não. Você pode registrar refeições sem esse acesso. Para conectar, toque na engrenagem e solicite o acesso de leitura. Altere as permissões no app Saúde. Não criamos metas de perda de peso para menores conhecidos.</dd>
+      <dt>Por que meu widget ou Apple Watch não atualizou?</dt>
+      <dd>Abra o PanPanDiet no seu iPhone e verifique os registros de hoje. Os widgets usam um resumo local. Para o Apple Watch, verifique se o relógio está emparelhado e o app instalado. As atualizações podem demorar.</dd>
+      <dt>Como excluo meus dados?</dt>
+      <dd>Toque no ícone de lixeira ao lado de uma refeição e confirme para excluir o registro e a foto anexada. Exclua o app para limpar o diário local. Gerencie os dados de saúde no app Saúde.</dd>
+      <dt>Como mudo o idioma?</dt>
+      <dd>Toque na engrenagem em Hoje, abra o idioma do app e escolha um idioma ou siga o idioma do sistema.</dd>
+      <dt>Como faço backup e restauro meus registros?</dt>
+      <dd>Em Ajustes, toque em Fazer backup para criar um backup na hora; o app também faz um backup automático uma vez por dia. Apenas o backup mais recente é mantido, e um novo substitui o antigo. Toque em Restaurar backup e confirme para restaurá-lo; os registros atuais são salvos antes de restaurar. O backup inclui apenas o diário, não as fotos.</dd>
+    </dl>
+    <p>As imagens dos pratos são ilustrativas e as calorias são estimativas. O app não fornece aconselhamento médico ou nutricional.</p>
+    <p>Contato: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>. Informe sua versão do iOS e os passos para reproduzir o problema. Não envie fotos nem informações de saúde.</p>
+    <a href="privacy.html#pt-BR">Política de privacidade</a>
+  </section>
+  <section id="it" lang="it">
+    <h2>Assistenza tecnica</h2>
+    <p>PanPanDiet è un diario alimentare gratuito per iPhone per registrare i pasti e consultare l’apporto calorico e le tendenze del peso. Non richiede un account.</p>
+    <dl>
+      <dt>Dove vengono elaborate le foto dei miei pasti?</dt>
+      <dd>Il riconoscimento viene eseguito sul tuo iPhone. L’app non invia mai foto fuori dal dispositivo. Se il riconoscimento non è disponibile o non trova un alimento, cercalo, controlla la porzione e registralo manualmente.</dd>
+      <dt>Devo consentire l’accesso a Salute?</dt>
+      <dd>No. Puoi registrare i pasti anche senza. Per collegare, tocca l’ingranaggio e richiedi l’accesso in lettura. Modifica le autorizzazioni nell’app Salute. Non stabiliamo obiettivi di perdita di peso per i minori noti.</dd>
+      <dt>Perché il widget o Apple Watch non si aggiornano?</dt>
+      <dd>Apri PanPanDiet sul tuo iPhone e controlla le voci di oggi. I widget usano un riepilogo locale. Per Apple Watch, controlla che l’orologio sia abbinato e che l’app sia installata. Gli aggiornamenti possono richiedere tempo.</dd>
+      <dt>Come elimino i miei dati?</dt>
+      <dd>Tocca l’icona del cestino accanto a un pasto e conferma per eliminare la voce e la foto allegata. Elimina l’app per cancellare il diario locale. Gestisci i dati sanitari nell’app Salute.</dd>
+      <dt>Come cambio la lingua?</dt>
+      <dd>Tocca l’ingranaggio su Oggi, apri la lingua dell’app e scegli una lingua o segui la lingua di sistema.</dd>
+      <dt>Come eseguo il backup e il ripristino dei miei dati?</dt>
+      <dd>In Impostazioni, tocca Backup per eseguire subito un backup; l’app ne esegue anche uno automatico una volta al giorno. Viene mantenuto solo il backup più recente e uno nuovo sovrascrive quello precedente. Tocca Ripristina backup e conferma per ripristinarlo; prima del ripristino i dati attuali vengono salvati. Il backup contiene solo il diario, non le foto.</dd>
+    </dl>
+    <p>Le immagini dei piatti sono illustrative e le calorie sono stime. L’app non fornisce consigli medici o nutrizionali.</p>
+    <p>Contatti: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a>. Indica la tua versione di iOS e i passaggi per riprodurre il problema. Non inviare foto né informazioni sanitarie.</p>
+    <a href="privacy.html#it">Informativa sulla privacy</a>
+  </section>
+  <section id="th" lang="th">
+    <h2>ฝ่ายสนับสนุนด้านเทคนิค</h2>
+    <p>PanPanDiet เป็นไดอารีอาหารฟรีบน iPhone สำหรับบันทึกมื้ออาหารและดูปริมาณแคลอรีที่รับเข้าและแนวโน้ม น้ำหนัก ไม่ต้องมีบัญชี</p>
+    <dl>
+      <dt>รูปถ่ายอาหารถูกประมวลผลที่ไหน?</dt>
+      <dd>การรู้จำประมวลผลบน iPhone ของคุณ แอปไม่เคยส่งรูปออกนอกเครื่อง หากใช้การรู้จำไม่ได้หรือไม่พบอาหาร ให้ค้นหา ตรวจสอบขนาด แล้วบันทึกด้วยตนเอง</dd>
+      <dt>ต้องอนุญาตการเข้าถึงสุขภาพหรือไม่?</dt>
+      <dd>ไม่ต้องอนุญาตก็บันทึกมื้ออาหารได้ หากต้องการเชื่อมต่อ ให้แตะเฟืองและขอสิทธิ์การอ่าน เปลี่ยนสิทธิ์ในแอปสุขภาพ เราไม่กำหนดเป้าหมายการลดน้ำหนักสำหรับผู้ใช้ที่ทราบว่าเป็นผู้เยาว์</dd>
+      <dt>วิดเจ็ตหรือ Apple Watch ไม่อัปเดตทำไม?</dt>
+      <dd>เปิด PanPanDiet บน iPhone ของคุณและตรวจสอบรายการของวันนี้ วิดเจ็ตใช้สรุปข้อมูลในเครื่อง สำหรับ Apple Watch ตรวจสอบว่าจับคู่ไว้และติดตั้งแอปแล้ว การอัปเดตอาจใช้เวลาสักครู่</dd>
+      <dt>จะลบข้อมูลอย่างไร?</dt>
+      <dd>แตะไอคอนถังขยะข้างมื้ออาหารและยืนยันเพื่อลบบันทึกและรูปที่แนบ ลบแอปเพื่อล้างไดอารีในเครื่อง จัดการข้อมูลสุขภาพในแอปสุขภาพ</dd>
+      <dt>จะเปลี่ยนภาษาอย่างไร?</dt>
+      <dd>แตะเฟืองบนหน้า "วันนี้" เปิดภาษาของแอปแล้วเลือกภาษาหรือใช้ภาษาของระบบ</dd>
+      <dt>สำรองและกู้คืนบันทึกอย่างไร?</dt>
+      <dd>ในการตั้งค่า แตะ "สำรองข้อมูล" เพื่อสำรองได้ทันที แอปสำรองข้อมูลอัตโนมัติวันละครั้งด้วย จะเก็บข้อมูลสำรองล่าสุดเพียงรายการเดียว ข้อมูลสำรองใหม่จะเขียนทับรายการเดิม แตะ "กู้คืนข้อมูลสำรอง" และยืนยันเพื่อกู้คืน ข้อมูลปัจจุบันจะได้รับการสำรองก่อนกู้คืน ข้อมูลสำรองมีเฉพาะไดอารี ไม่รวมรูปภาพ</dd>
+    </dl>
+    <p>รูปอาหารเป็นเพียงภาพประกอบและแคลอรีเป็นการประมาณ แอปไม่ให้คำแนะนำทางการแพทย์หรือโภชนาการ</p>
+    <p>ติดต่อ: <a href="mailto:songlabs.dev@gmail.com">songlabs.dev@gmail.com</a> กรุณาแจ้งเวอร์ชัน iOS และขั้นตอนการเกิดปัญหา ไม่ต้องส่งรูปหรือข้อมูลสุขภาพ</p>
+    <a href="privacy.html#th">นโยบายความเป็นส่วนตัว</a>
   </section>
 </main>
 </body>
